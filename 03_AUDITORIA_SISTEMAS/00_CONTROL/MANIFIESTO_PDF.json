@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-26",
+  "files": [
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-00_INDICE.pdf",
+      "pages": 1,
+      "sha256": "f40954dc1095d1c2dddbcccdba309476c93a5172035e21f6c782d95e66f51547"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-01_FICHA_INSTITUCIONAL.pdf",
+      "pages": 1,
+      "sha256": "a7ceb363a8a01fe183e76deb6842637e8b01790eea2c597bcac2853a64fa23a9"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02_DOCUMENTACION_LEGAL.pdf",
+      "pages": 1,
+      "sha256": "b969d3cc5d821b4d504fa6549b9bd0b1132832274696b3e9793813c54f75710e"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-03_ORGANIZACION_Y_FUNCIONES.pdf",
+      "pages": 1,
+      "sha256": "dd1101f52e8374c644f107d9dd346426e893c73f9ef86e7bea8a9a1df32ef90b"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-04_SERVICIOS_Y_DESARROLLO.pdf",
+      "pages": 1,
+      "sha256": "9bdc8f64bd05e1eaa07924972d13ce6c841c8a6d42de8cc1ad325c4ab168fc6c"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-05_INVENTARIO.pdf",
+      "pages": 1,
+      "sha256": "02374280d97870ac8bd9cfb60f7e110c2b85c1eb96854554a147690511ba89b3"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-06_ARQUITECTURA.pdf",
+      "pages": 1,
+      "sha256": "44babffd4aef33bbdbba7ee7d68347ab7be856eaf30e15a1db1954f54caeabda"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-07_CRITERIOS_Y_APLICABILIDAD.pdf",
+      "pages": 1,
+      "sha256": "3816ad980e81c549b59d1bceb6e2c55c18b9295df54d43a2df34723ba8235861"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-08_TITULARIDAD_Y_PROVEEDORES.pdf",
+      "pages": 1,
+      "sha256": "0fa38a0f2d1065fe6ba795a93fcbf8cf48d49b614386998c764e92565e88b54c"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-09_ANTECEDENTES_SEGURIDAD.pdf",
+      "pages": 1,
+      "sha256": "2a0d3f544989c9ac49d233c946d11e59a4e43ba79632cf7e7e0b264c2a0bd2f6"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-00_INDICE.pdf",
+      "pages": 1,
+      "sha256": "60f68ebc3545204b927d80c36375af49d21ff74cbed7f40aed93cc2b53230940"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-01_ENCARGO_Y_ALCANCE.pdf",
+      "pages": 1,
+      "sha256": "86a1aadd3dc6ceb99e2bae0b909f46caec8a0137e5f50a08e58eae7c0f792be3"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-02_PARTICIPACION_Y_CONFIDENCIALIDAD.pdf",
+      "pages": 1,
+      "sha256": "0f5275974e4e976183f5e22cd511507eab31b99b264f578039b646ee46e0c7b0"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-03_MEMORANDUM_PLANIFICACION.pdf",
+      "pages": 1,
+      "sha256": "c99dd34c2e572ecc4913a41ae57462d3980a70e624a94fdacfbc829a4daf5acd"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-04_RELEVAMIENTO.pdf",
+      "pages": 1,
+      "sha256": "22955c0c0404360472df93d1843762790964223c65af16fc932e259c3e1a6976"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-05_RIESGOS.pdf",
+      "pages": 2,
+      "sha256": "e0e8a6b1e67b22f861e2bd7fca6a8be7ec029f903e9b2152916b4fb54d325647"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-06_CONTROL_INTERNO.pdf",
+      "pages": 1,
+      "sha256": "4cabdae48d3d7bf81d8267a1d5792ee2a695a37f2c37984c6c74a303a15a71c5"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.pdf",
+      "pages": 5,
+      "sha256": "ffaf5060492644b4607388ad9a267ea763ae6997da053d1307bebe3c54d9cbc8"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-08_EQUIPO_Y_CRONOGRAMA.pdf",
+      "pages": 1,
+      "sha256": "1e5c4a39f3d784f54d5654230d4a61d394a6e7e872b93981c1a79d8c5c22770e"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-09_EVIDENCIA_Y_REFERENCIAS.pdf",
+      "pages": 1,
+      "sha256": "1a32e24f90638416dbeb1fb1f94d74233319a46d269e9ee0fd92f6d5d196b5eb"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-10_LABORATORIO.pdf",
+      "pages": 1,
+      "sha256": "b2e534a237fe9f206ef98c02192d4ad3011bcc0e04665aa9f779ee781151b4b1"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-11_REVISION_DEL_PLAN.pdf",
+      "pages": 1,
+      "sha256": "e2a99d596792f8a5322741711a3356e0ca8175548fe9c25780bdd2f835bc108a"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.pdf",
+      "pages": 11,
+      "sha256": "b0a4c9ec1ad30325d2baa69dfbe06177a5fe962934c0ec270a46b3b831243a7a"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/LEGAJO_PLANIFICACION.pdf",
+      "pages": 18,
+      "sha256": "dac27e524bb2115695dcff72fce7aa6eeb784025806a2449701f3400ac68fb6e"
+    }
+  ]
+}
