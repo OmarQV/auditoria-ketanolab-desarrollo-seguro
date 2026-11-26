@@ -1,33 +1,21 @@
-# Arquitectura de los sistemas de referencia
-
-| Control del documento | Información |
-|---|---|
-| Referencia | LP-06 |
-| Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
-| Preparación | Alex David Tola Julián |
-| Fecha de referencia | 12/11/2026 |
-| Estado | Elaborado para el encargo académico |
+# Arquitectura de las aplicaciones
 
 ## Chiqui Market
 
-Navegador → HTTPS y Nginx → Laravel/PHP-FPM → PostgreSQL. La aplicación gestiona archivos y genera registros. La base de datos y los archivos privados no se sirven directamente al visitante. Solo el contenido público del catálogo tiene acceso público previsto.
+Navegador → HTTPS y Nginx → Laravel y PHP-FPM → PostgreSQL.
+
+La aplicación administra catálogo, pedidos, inventario, archivos y bitácoras. El contenido público del catálogo se separa de los documentos privados. La base de datos y los servicios internos se aíslan del acceso directo de visitantes.
 
 ## VíaPass
 
-Navegador → Next.js sobre Node.js en Vercel → autenticación y datos en Supabase. Las lecturas respetan la identidad del usuario. El cobro se ejecuta como operación autorizada y atómica; conserva tarifa, evento y movimiento para conciliación.
+Navegador → Next.js y Node.js → Supabase Auth y PostgreSQL.
 
-| Frontera de confianza | Control que debe comprobarse |
+Las consultas se autorizan según el titular y los permisos del operador. El cobro conserva la tarifa aplicada, el identificador del evento y el movimiento de saldo. La operación debe ser atómica y evitar duplicados.
+
+| Frontera | Control |
 |---|---|
-| Navegador a aplicación | Identidad, validación y autorización en servidor |
-| Aplicación a datos | Privilegios, restricciones y contexto de usuario |
-| Usuario a archivos | Descarga privada o pública conforme a su clasificación |
-| Construcción a demostración | Versión, secretos y ambientes separados |
-| Cliente a proveedor gestionado | Opciones de configuración observables y responsabilidad compartida |
-
-## Cobertura de infraestructura
-
-Nginx propio se examina en Chiqui Market. En VíaPass se inspecciona la configuración accesible del proyecto Vercel/Supabase; no se da por auditado el sistema operativo interno del proveedor. Las versiones de diseño se encuentran en las especificaciones; las instaladas se incorporarán al inventario.
-
-## Diagramas vigentes
-
-Los diagramas Mermaid de los dos README técnicos son la representación de diseño. INF-01 los contrastará con el despliegue recibido; cualquier diferencia se registra en el inventario y en la cédula correspondiente.
+| Usuario y aplicación | Identidad, validación y autorización |
+| Aplicación y datos | Privilegios, restricciones y contexto de usuario |
+| Usuario y archivos | Acceso conforme a clasificación y pertenencia |
+| Prueba y demostración | Datos y credenciales separados |
+| Aplicación y proveedor | Configuración observable y responsabilidades definidas |

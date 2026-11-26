@@ -1,16 +1,6 @@
-# Evaluación preliminar del control interno
+# Evaluación de controles
 
-| Control del documento | Información |
-|---|---|
-| Referencia | PL-06 |
-| Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
-| Preparación | Responsables de los seis programas |
-| Fecha de referencia | 12/11/2026 |
-| Estado | Elaborado para el encargo académico |
-
-## Instrumento de relevamiento
-
-La lista identifica controles a comprobar. Su estado inicial es no evaluado; una respuesta verbal se identifica como declaración hasta contrastarla. No se presupone que una función del framework esté correctamente configurada.
+La evaluación contrasta el diseño y la operación observada de controles con evidencia documental y técnica.
 
 | Pregunta o control | Evidencia requerida | Procedimiento |
 |---|---|---|
@@ -25,10 +15,4 @@ La lista identifica controles a comprobar. Su estado inicial es no evaluado; una
 | ¿Configuración y ambientes separados? | Exportación, versión y comportamiento | INF-01 a INF-04 |
 | ¿Registros suficientes y datos limitados? | Evento trazado y muestra de registros | ACC-05, DAT-05, INF-05 |
 
-## Conclusiones permitidas
-
-Conforme dentro de la muestra; deficiencia comprobada; no aplicable con fundamento; no evaluado por falta de evidencia. Se valora por separado el diseño del control y su operación observada. El resultado alimenta la matriz de riesgos y no se convierte automáticamente en un hallazgo.
-
-## Alcance organizacional
-
-Los procedimientos GOB corresponden a documentación empresarial y acuerdos del encargo. Los restantes se ejecutan sobre laboratorios identificados. Esta lista no representa una evaluación completa de todos los controles generales de TI de Ketanolab.
+Los resultados se clasifican como conformes dentro de la muestra, deficiencias comprobadas, no aplicables con fundamento o limitaciones de evaluación. La información empresarial y los resultados de laboratorio conservan su objeto de identificación.

@@ -1,18 +1,6 @@
-# Programas de auditoría por responsable
+# Programas de auditoría
 
-| Control del documento | Información |
-|---|---|
-| Referencia | PL-07 |
-| Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
-| Preparación | Cada auditor; consolida Omar Quispe Vargas |
-| Fecha de referencia | 12/11/2026 |
-| Estado | Elaborado para el encargo académico |
-
-## Regla de ejecución
-
-Cada procedimiento genera una cédula LC con preparador, revisor, fecha, objeto, muestra, versión, pasos, resultado esperado/observado y evidencia. El listado es el programa aprobado por el equipo para preparar el trabajo; no registra pruebas ejecutadas.
-
-En A se cubre el proceso comercial completo. En B se seleccionan casos del proceso de peaje y autorización, sin auditar módulos inexistentes. ENT se examina con sus propias fuentes. Toda exclusión lleva justificación.
+Los procedimientos identifican responsable, revisor, objeto, criterio y evidencia. Se registra la muestra, la versión examinada y la comparación entre resultado esperado y observado.
 
 ## Programa ACC
 

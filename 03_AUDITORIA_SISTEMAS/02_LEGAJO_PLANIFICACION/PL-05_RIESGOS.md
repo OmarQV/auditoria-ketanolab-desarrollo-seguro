@@ -1,18 +1,10 @@
-# Matriz inicial de riesgos
-
-| Control del documento | Información |
-|---|---|
-| Referencia | PL-05 |
-| Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
-| Preparación | Amílcar Quispe Santos |
-| Fecha de referencia | 12/11/2026 |
-| Estado | Matriz de planificación con valoraciones provisionales |
+# Matriz de riesgos de planificación
 
 ## Método de valoración
 
-La matriz es una hipótesis de planificación; los escenarios no son hallazgos. Se adopta una escala de probabilidad de 1 a 5 (rara, poco probable, posible, probable y muy probable) e impacto de 1 a 5 (limitado, menor, moderado, mayor y grave). El riesgo es P × I.
+Los escenarios corresponden a la planificación de riesgos. Se adopta una escala de probabilidad de 1 a 5 (rara, poco probable, posible, probable y muy probable) e impacto de 1 a 5 (limitado, menor, moderado, mayor y grave). El riesgo es P × I.
 
-Prioridades: 1–4 bajo; 5–9 medio; 10–16 alto; 17–25 crítico. Es una escala interna del ejercicio, no una fórmula exigida por ISO ni equivalente a CVSS. El impacto toma la consecuencia del proceso y los datos realmente incluidos.
+Prioridades: 1–4 bajo; 5–9 medio; 10–16 alto; 17–25 crítico. La escala se aplica al contexto del encargo. El impacto toma la consecuencia del proceso y los datos realmente incluidos.
 
 | ID | Objeto | Escenario | P | I | Nivel |
 | --- | --- | --- | --- | --- | --- |
@@ -48,4 +40,4 @@ Prioridades: 1–4 bajo; 5–9 medio; 10–16 alto; 17–25 crítico. Es una esc
 
 ## Actualización y riesgo residual
 
-Cada resultado validado incorpora evidencia, causa, tratamiento, responsable y prioridad revisada. El estado y eficacia del control son inicialmente no evaluados. El riesgo residual se valora al comprobar los controles existentes o la corrección, sin reducirlo por la sola redacción del manual.
+Cada resultado validado incorpora evidencia, causa, tratamiento, responsable y prioridad revisada. El riesgo residual se valora al comprobar los controles existentes o la corrección, sin reducirlo por la sola redacción del manual.

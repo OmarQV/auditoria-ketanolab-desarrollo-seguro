@@ -9,7 +9,7 @@
 | Coordinador | Omar Quispe Vargas |
 | Aplicación principal | Chiqui Market, e-commerce Laravel/PHP |
 | Aplicación complementaria | VíaPass, peaje simulado Node.js/Supabase |
-| Documentos actuales | Diez del permanente y doce de planificación, con PDF individuales e integrados |
+| Documentos actuales | Diez del permanente y doce de planificación, con Word y PDF individuales e integrados |
 | Construcción y despliegue | Especificaciones listas para encargados que designará Omar |
 | Trabajo de campo | Treinta procedimientos previstos; aún sin ejecución registrada |
 | Entrega final | Informe, riesgos, correcciones verificadas y Manual de Desarrollo Seguro |
@@ -36,8 +36,8 @@
 02_EQUIPO/                seis guías individuales
 03_AUDITORIA_SISTEMAS/
   00_CONTROL/             índice control documental y verificación
-  01_LEGAJO_PERMANENTE/   diez documentos MD y PDF más PDF integrado
-  02_LEGAJO_PLANIFICACION/doce documentos MD y PDF más PDF integrado
+  01_LEGAJO_PERMANENTE/   diez documentos y sus Word y PDF integrados
+  02_LEGAJO_PLANIFICACION/doce documentos y sus Word y PDF integrados
   03_LEGAJO_CORRIENTE/    áreas de ejecución y plantillas
   04_LEGAJO_RESUMEN/      productos de cierre
 04_AVANCES/               presentaciones históricas
@@ -97,4 +97,8 @@ Los documentos legales, secretos y evidencia restringida no se publican por el h
 
 ## Formato del cartapacio
 
-Los PDF no muestran versión documental ni fecha de emisión. La fecha de referencia es **12/11/2026**. Las referencias y marcas de auditoría se imprimen en **rojo #C00000**, sin círculo, conforme a la [regla de formato](03_AUDITORIA_SISTEMAS/00_CONTROL/FORMATO_Y_MARCAS.md). Las fechas de hechos y las versiones técnicas de software conservan su función de evidencia.
+Los entregables son Word editables y PDF en tamaño carta. Las esquinas superior e inferior muestran únicamente el código del papel en rojo y negrita, a 14 puntos. No hay numeración de páginas, folios, encabezados corporativos ni referencias a archivos de trabajo en la impresión.
+
+- [Word del permanente](03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.docx)
+- [Word de planificación](03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/LEGAJO_PLANIFICACION.docx)
+- [Regla de formato](03_AUDITORIA_SISTEMAS/00_CONTROL/FORMATO_Y_MARCAS.md)

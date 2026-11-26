@@ -1,12 +1,4 @@
-# Asignaciones esfuerzo y secuencia de trabajo
-
-| Control del documento | Información |
-|---|---|
-| Referencia | PL-08 |
-| Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
-| Preparación | Omar Quispe Vargas |
-| Fecha de referencia | 12/11/2026 |
-| Estado | Elaborado para el encargo académico |
+# Equipo y secuencia de trabajo
 
 ## Presupuesto inicial de auditoría
 
@@ -19,7 +11,7 @@
 | Alex David Tola Julián | INF | 32 |
 | José Luis Gutiérrez Morales | GOB | 28 |
 
-Total: 190 horas de equipo. Son horas previstas, no ejecutadas. La construcción y despliegue por encargados designados se planifica aparte. Cada auditor registra fecha, tarea, tiempo y producto; el coordinador revisa diferencias.
+Total: 190 horas de equipo. La construcción y despliegue por encargados designados se planifica aparte. Cada auditor registra fecha, tarea, tiempo y producto; el coordinador revisa diferencias.
 
 ## Secuencia por hitos
 
@@ -31,8 +23,8 @@ Total: 190 horas de equipo. Son horas previstas, no ejecutadas. La construcción
 | H4 | Hallazgos y correcciones seleccionadas | Evidencia validada y riesgos revisados |
 | H5 | Nuevas pruebas, informe y manual | Versión corregida disponible |
 
-Las fechas se fijan con el calendario de la materia antes del trabajo de campo; el plan no atribuye una fecha de entrega que no haya sido comunicada.
+La ejecución sigue la secuencia de hitos del encargo y la disponibilidad de los laboratorios.
 
 ## Coordinación
 
-Omar controla alcance y entregas. Amílcar consolida riesgos y calidad. José Luis Quispe integra el manual técnico; todos aportan sus reglas y fuentes. La carpeta de equipo contiene la defensa individual y los cinco papeles previstos de cada auditor.
+Omar controla alcance y entregas. Amílcar consolida riesgos y calidad. José Luis Quispe integra el manual técnico; todos aportan sus reglas y fuentes.

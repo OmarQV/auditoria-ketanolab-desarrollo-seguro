@@ -1,32 +1,13 @@
-# Inventario inicial de objetos y activos
+# Inventario del alcance
 
-| Control del documento | Información |
-|---|---|
-| Referencia | LP-05 |
-| Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
-| Preparación | Alex David Tola Julián y Jhamil Calixto Mamani Quea |
-| Fecha de referencia | 12/11/2026 |
-| Estado | Elaborado para el encargo académico |
+| Objeto | Identificación | Componentes |
+|---|---|---|
+| Empresa | ENT | Información institucional, funciones y documentación del desarrollo |
+| Chiqui Market | LAB-A | Código Laravel, usuarios, tiendas, catálogo, pedidos y datos sintéticos |
+| Datos de Chiqui Market | LAB-A | PostgreSQL, relaciones, inventario y movimientos |
+| Infraestructura propia | LAB-A | Nginx, PHP-FPM, contenedores y archivos |
+| VíaPass | LAB-B | Aplicación Node.js, cuentas, vehículos y transacciones de prueba |
+| Servicios de VíaPass | LAB-B | Supabase Auth, PostgreSQL y despliegue de aplicación |
+| Evidencia de auditoría | Gestión del encargo | Cédulas, registros y resultados por objeto examinado |
 
-## Clasificación del inventario
-
-ENT identifica información empresarial; LAB-A y LAB-B identifican laboratorios. REF identifica criterios externos. La tabla registra el estado de diseño, sin afirmar instalación o titularidad no comprobadas.
-
-| Objeto | Clase | Responsable de seguimiento | Estado registrado |
-|---|---|---|---|
-| Documentación de Ketanolab | ENT | José Luis Gutiérrez | Contexto comunicado y recepción documental |
-| Chiqui Market | LAB-A | Omar coordina construcción | Especificación emitida |
-| Base PostgreSQL de Chiqui | LAB-A | Jhamil | Diseño; versión efectiva al entregar |
-| Nginx y contenedores propios | LAB-A | Alex | Diseño; configuración al entregar |
-| VíaPass | LAB-B | Omar coordina construcción | Especificación emitida |
-| Supabase y datos de prueba | LAB-B | Jhamil | Proyecto a provisionar por encargado |
-| Despliegue Vercel | LAB-B | Alex | Sin URL ni despliegue acreditados |
-| Repositorio y expediente | Gestión del encargo | Omar | Estructura y documentos preparados |
-
-## Actualización al recibir el laboratorio
-
-Para cada activo registrar identificador, propósito, titular, encargado, ubicación, entorno, versión exacta, commit o digest, clasificación, dependencias y copia de recuperación. La copia del inventario utilizada en una prueba se conserva junto a la cédula.
-
-## Referencias
-
-LP-06 arquitectura, PL-10 aceptación del laboratorio y procedimientos SUM-01 e INF-01. Los documentos legales y las credenciales reales se mantienen fuera de la publicación del expediente.
+El inventario técnico de cada prueba identifica componente, responsable, entorno, versión instalada, commit o despliegue y dependencia. Los objetos ENT, LAB-A y LAB-B conservan su clasificación en las cédulas y hallazgos.

@@ -1,6 +1,6 @@
 # Auditoría de sistemas y cartapacio
 
-El expediente se presenta en orden permanente, planificación, corriente y resumen. Los dos primeros legajos tienen documentos individuales y PDF integrados. El corriente y el resumen contienen instrucciones y plantillas para el trabajo futuro.
+El expediente se presenta en orden permanente, planificación, corriente y resumen. Los dos primeros legajos tienen documentos individuales y Word y PDF integrados. El corriente y el resumen contienen instrucciones y plantillas para el trabajo futuro.
 
 | Orden | Legajo | Estado documental |
 |---|---|---|
@@ -22,7 +22,7 @@ flowchart LR
 
 ## Para imprimir
 
-Usar LEGAJO_PERMANENTE.pdf y LEGAJO_PLANIFICACION.pdf en sus carpetas respectivas. Los PDF individuales permiten reponer una sección. No incluyen certificados legales no recibidos ni páginas de ejecución simuladas como terminadas.
+Usar los Word o PDF integrados de cada legajo. Los documentos son tamaño carta y conservan solo el código en las esquinas superior e inferior. Los archivos individuales permiten reponer un documento.
 
 ## Para trabajar
 

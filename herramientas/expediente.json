@@ -10,63 +10,63 @@
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-01_FICHA_INSTITUCIONAL.md",
       "code": "LP-01",
-      "title": "Ficha institucional y antecedentes",
+      "title": "Información institucional",
       "author": "José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02_DOCUMENTACION_LEGAL.md",
       "code": "LP-02",
-      "title": "Registro de documentación legal",
+      "title": "Documentación institucional",
       "author": "Omar Quispe Vargas y José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-03_ORGANIZACION_Y_FUNCIONES.md",
       "code": "LP-03",
-      "title": "Organización funcional propuesta",
+      "title": "Organización funcional de referencia",
       "author": "José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-04_SERVICIOS_Y_DESARROLLO.md",
       "code": "LP-04",
-      "title": "Servicios y proceso de desarrollo",
+      "title": "Servicios y desarrollo de software",
       "author": "José Luis Quispe Vargas y José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-05_INVENTARIO.md",
       "code": "LP-05",
-      "title": "Inventario inicial de objetos y activos",
+      "title": "Inventario del alcance",
       "author": "Alex David Tola Julián y Jhamil Calixto Mamani Quea",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-06_ARQUITECTURA.md",
       "code": "LP-06",
-      "title": "Arquitectura de los sistemas de referencia",
+      "title": "Arquitectura de las aplicaciones",
       "author": "Alex David Tola Julián",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-07_CRITERIOS_Y_APLICABILIDAD.md",
       "code": "LP-07",
-      "title": "Marco de criterios y aplicabilidad",
+      "title": "Criterios de auditoría",
       "author": "José Luis Gutiérrez Morales y Amílcar Quispe Santos",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-08_TITULARIDAD_Y_PROVEEDORES.md",
       "code": "LP-08",
-      "title": "Titularidad licencias y proveedores",
+      "title": "Titularidad y servicios tecnológicos",
       "author": "José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-09_ANTECEDENTES_SEGURIDAD.md",
       "code": "LP-09",
-      "title": "Antecedentes y trazabilidad del contexto",
+      "title": "Antecedentes del encargo",
       "author": "Omar Quispe Vargas y Alex David Tola Julián",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
@@ -80,81 +80,83 @@
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-01_ENCARGO_Y_ALCANCE.md",
       "code": "PL-01",
-      "title": "Definición del encargo y alcance",
+      "title": "Objetivo y alcance del encargo",
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-02_PARTICIPACION_Y_CONFIDENCIALIDAD.md",
       "code": "PL-02",
-      "title": "Participación revisión y confidencialidad",
+      "title": "Responsabilidades y confidencialidad",
       "author": "Todos los integrantes; integra Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-03_MEMORANDUM_PLANIFICACION.md",
       "code": "PL-03",
-      "title": "Memorándum de planificación de auditoría",
+      "title": "Memorándum de planificación",
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-04_RELEVAMIENTO.md",
       "code": "PL-04",
-      "title": "Solicitud de información y guía de relevamiento",
+      "title": "Relevamiento de información",
       "author": "José Luis Gutiérrez Morales",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-05_RIESGOS.md",
       "code": "PL-05",
-      "title": "Matriz inicial de riesgos",
+      "title": "Matriz de riesgos de planificación",
       "author": "Amílcar Quispe Santos",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-06_CONTROL_INTERNO.md",
       "code": "PL-06",
-      "title": "Evaluación preliminar del control interno",
+      "title": "Evaluación de controles",
       "author": "Responsables de los seis programas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md",
       "code": "PL-07",
-      "title": "Programas de auditoría por responsable",
+      "title": "Programas de auditoría",
       "author": "Cada auditor; consolida Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-08_EQUIPO_Y_CRONOGRAMA.md",
       "code": "PL-08",
-      "title": "Asignaciones esfuerzo y secuencia de trabajo",
+      "title": "Equipo y secuencia de trabajo",
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-09_EVIDENCIA_Y_REFERENCIAS.md",
       "code": "PL-09",
-      "title": "Gestión de evidencia y referencias cruzadas",
+      "title": "Evidencia y referencias de auditoría",
       "author": "Amílcar Quispe Santos",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-10_LABORATORIO.md",
       "code": "PL-10",
-      "title": "Especificación y recepción de laboratorios",
+      "title": "Configuración y recepción de laboratorios",
       "author": "Alex David Tola Julián José Luis Quispe Vargas y Jhamil Calixto Mamani Quea",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-11_REVISION_DEL_PLAN.md",
       "code": "PL-11",
-      "title": "Revisión y control de cambios del plan",
+      "title": "Supervisión del plan",
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     }
   ],
   "reference_date": "2026-11-12",
-  "audit_reference_color": "#C00000"
+  "audit_reference_color": "#C00000",
+  "paper_size": "LETTER",
+  "corner_code_size_pt": 14
 }

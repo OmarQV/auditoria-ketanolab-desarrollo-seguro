@@ -1,13 +1,10 @@
 {
   "active_markdown": 60,
-  "local_links": 167,
+  "local_links": 191,
   "pdf_files": 24,
-  "red_reference_instances": 514,
-  "errors": [],
-  "date": "2026-11-26",
-  "reference_date": "2026-11-12",
-  "audit_reference_color": "#C00000",
-  "individual_documents": 22,
-  "planned_procedures": 30,
-  "team_members": 6
+  "word_files": 24,
+  "verified_corner_codes": 112,
+  "paper_size": "LETTER",
+  "corner_code_size_pt": 14,
+  "errors": []
 }

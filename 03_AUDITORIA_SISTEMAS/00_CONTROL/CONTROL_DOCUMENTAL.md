@@ -4,11 +4,11 @@ Fecha de referencia del expediente: 12/11/2026. Responsable de integración: Oma
 
 ## Fuentes e identificación
 
-El Markdown es el original editable de los documentos LP/PL. Los PDF registran referencia, fecha de referencia y página, sin versión documental ni fecha de emisión. Los integrados se forman a partir de los PDF individuales en orden de índice. Los originales legales recibidos se conservan sin sustituirlos por textos elaborados por el equipo. Las fechas de acuerdos, fuentes y hechos conservan su valor real.
+Las fuentes del repositorio generan documentos Word editables. Los PDF se exportan del mismo Word para conservar la maquetación. Todos los papeles usan tamaño carta y muestran solo su código rojo, en negrita y 14 puntos, en las esquinas superior e inferior. No llevan numeración, marca corporativa, líneas ni leyendas en esas posiciones.
 
-## Regla visual de referencias y marcas
+Las copias de impresión contienen título y contenido sustantivo. Las rutas, nombres de archivos de trabajo, instrucciones de edición y textos de seguimiento se mantienen fuera del entregable impreso. El índice identifica documentos por código, sin folios. Las fechas reales y los documentos institucionales conservan su fuente.
 
-Las referencias de auditoría y las marcas se imprimen en rojo #C00000, tanto en encabezados y pies como en tablas y cuerpo. Se utiliza texto rojo sin círculo. La [convención de formato](FORMATO_Y_MARCAS.md) define los códigos y las marcas individuales para los documentos futuros.
+La [regla de formato](FORMATO_Y_MARCAS.md) se aplica a los documentos futuros. Antes de regenerar desde las fuentes, se deben incorporar los cambios que se hayan realizado directamente en Word.
 
 ## Estados del expediente
 

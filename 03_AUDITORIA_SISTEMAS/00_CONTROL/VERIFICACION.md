@@ -1,25 +1,11 @@
-# Verificación del formato documental
+# Verificación de entregables
 
-Fecha: 26/11/2026. Objeto: estructura, navegación y documentos preparados para impresión.
+Se prepararon veintidós documentos individuales y dos integrados en Word editable y PDF. Ambos formatos utilizan tamaño carta. El PDF se exportó desde el Word correspondiente.
 
-## Cobertura
+La verificación controla integridad, enlaces, tamaño de papel, códigos de las esquinas, ausencia de numeración y ausencia de rutas de archivos de trabajo. Se verifican también el color rojo, la negrita y el tamaño de catorce puntos de los códigos del Word, así como su apariencia en el PDF.
 
-- Diez documentos del legajo permanente y doce del legajo de planificación.
-- Veintidós PDF individuales y dos integrados con índice, referencias y foliación global.
-- Integrado permanente de once páginas e integrado de planificación de dieciocho páginas.
-- Seis guías individuales y treinta procedimientos previstos en el programa.
-- Especificaciones de Chiqui Market y VíaPass con versiones de diseño diferenciadas de las instaladas.
+Los documentos de impresión se simplificaron a título y contenido sustantivo. Se eliminaron bloques de control, notas editoriales, campos de seguimiento y líneas decorativas. El índice contiene referencias y documentos, sin folios.
 
-## Comprobaciones del formato
+Los integrados contienen diez páginas del permanente y dieciocho de planificación. Estos valores se registran únicamente para control técnico; no se imprimen como numeración en los documentos.
 
-Los PDF se abrieron y sus páginas se renderizaron para revisión visual. Se corrigieron saltos de página que dejaban apartados aislados; las preguntas de relevamiento y las cédulas de programa conservan separación legible. El organigrama aparece identificado como modelo funcional para validar.
-
-La verificación programática controla enlaces locales activos, cierre de bloques de código, presencia de texto en cada página, cantidad de páginas y huellas de los PDF contra el manifiesto. El archivo histórico se excluye del control de navegación vigente porque conserva referencias de su fecha original.
-
-El formato no muestra versión documental ni fecha de emisión. Utiliza fecha de referencia 12/11/2026 y referencias y marcas en rojo #C00000. Se comprueba el color de las referencias en las instrucciones gráficas de cada PDF, además de su apariencia visual.
-
-## Límites de esta verificación
-
-Esta revisión acredita preparación documental y legibilidad. No acredita construcción, despliegue, ejecución de auditoría, hallazgos ni aceptación del propietario. NIT y matrícula SEPREC se incorporan como copias originales al recibirse. No se generaron números, certificados ni firmas para sustituirlos.
-
-El resultado de los controles automáticos se registra en VERIFICACION.json. El manifiesto de PDF identifica los archivos efectivamente emitidos.
+El manifiesto registra las huellas de los cuarenta y ocho entregables. El resultado de los controles automáticos está en VERIFICACION.json. Esta comprobación corresponde al formato documental, no a la ejecución de las pruebas de auditoría.

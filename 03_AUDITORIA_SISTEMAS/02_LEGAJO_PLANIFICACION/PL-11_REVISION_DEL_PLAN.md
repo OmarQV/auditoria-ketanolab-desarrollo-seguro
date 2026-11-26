@@ -1,36 +1,15 @@
-# Revisión y control de cambios del plan
+# Supervisión del plan
 
-| Control del documento | Información |
+| Aspecto | Criterio de supervisión |
 |---|---|
-| Referencia | PL-11 |
-| Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
-| Preparación | Omar Quispe Vargas |
-| Fecha de referencia | 12/11/2026 |
-| Estado | Elaborado para el encargo académico |
+| Alcance | Objetos, componentes y límites definidos |
+| Programas | Responsable, revisor, criterio y evidencia por procedimiento |
+| Laboratorios | Versión identificada y recorrido funcional reproducible |
+| Participación | Funciones de construcción y evaluación identificadas |
+| Evidencia | Fuente, suficiencia y relación con la conclusión |
+| Recursos | Esfuerzo, secuencia y disponibilidad del equipo |
+| Cierre | Hallazgos, correcciones y entregables sustentados |
 
-## Decisiones registradas
+Los cambios del plan registran fecha, solicitante, motivo, componente afectado, efecto sobre recursos y decisión del coordinador. Un cambio técnico durante las pruebas conserva el estado anterior y define los procedimientos que deben repetirse.
 
-El 26/11/2026 Omar confirmó las dos aplicaciones, sus tecnologías, la distribución de los seis auditores y la organización por legajos. El comercio electrónico toma el nombre Chiqui Market y el laboratorio vehicular se denomina VíaPass.
-
-## Revisión antes de ejecutar
-
-| Aspecto | Criterio de revisión |
-|---|---|
-| Alcance | Sistemas, entornos y límites explícitos |
-| Programa | Cada procedimiento tiene responsable, criterio y evidencia |
-| Laboratorio | Entrega aceptada con versión y datos sintéticos |
-| Organización | Empresa real y modelos elaborados diferenciados |
-| Documentos legales | Origen y registro de los anexos recibidos |
-| Cronograma | Hitos y disponibilidad del equipo acordados |
-
-## Cambios posteriores
-
-Registrar fecha, solicitante, motivo, componente afectado, efecto en horas y programas y decisión del coordinador. Un cambio de versión durante las pruebas requiere conservar la evidencia del estado anterior y definir qué casos deben repetirse.
-
-## Cierre de revisión del plan
-
-Revisor: __________________   Fecha: __________________
-
-Observación y resolución: ___________________________________________
-
-La confirmación del equipo no representa una firma de aceptación del propietario. La recepción del laboratorio y los acuerdos del encargo se conservan como registros separados.
+La supervisión verifica que cada resultado esté sustentado y que los comentarios recibidos sean tratados sin alterar la evidencia original.

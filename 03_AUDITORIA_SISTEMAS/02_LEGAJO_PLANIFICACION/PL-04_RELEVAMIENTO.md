@@ -1,36 +1,22 @@
-# Solicitud de información y guía de relevamiento
+# Relevamiento de información
 
-| Control del documento | Información |
-|---|---|
-| Referencia | PL-04 |
-| Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
-| Preparación | José Luis Gutiérrez Morales |
-| Fecha de referencia | 12/11/2026 |
-| Estado | Elaborado para el encargo académico |
-
-## Información para preparar el encargo
-
-| Fuente | Solicitud | Destino |
+| Información | Fuente | Uso |
 |---|---|---|
-| Propietario | Copias de NIT y matrícula SEPREC | LP-02, anexos restringidos |
-| Propietario | Servicios, personas y responsables por función | LP-01, LP-03 y LP-04 |
-| Propietario | Documentos de seguridad, contratos y prácticas comunicadas | GOB-02 a GOB-05 |
-| Encargado de Chiqui Market | Código, versiones, configuración y recorrido de compra | PL-10 y programas técnicos |
-| Encargado de VíaPass | Código, migraciones, políticas y recorrido de cargo | PL-10 y programas técnicos |
+| Identificación institucional | Propietario y documentos legales | Conocimiento de la empresa |
+| Servicios y funciones | Interlocutor de la empresa | Comprensión del proceso |
+| Seguridad y acuerdos | Responsables y documentos aplicables | Evaluación organizacional |
+| Código y configuración | Encargados de los laboratorios | Pruebas técnicas |
+| Datos y recuperación | Responsables técnicos | Integridad y continuidad |
 
-## Guía de entrevista
+## Entrevista
 
-1. ¿Qué funciones cumple la empresa y quién toma las decisiones de desarrollo y acceso?
-2. ¿Qué reglas escritas o prácticas de seguridad existen y cómo se comunican?
-3. ¿Quién controla repositorios, hosting, dominios y servicios contratados?
-4. ¿Cómo se incorporan y retiran colaboradores y sus accesos?
-5. ¿Cómo se definen requisitos, revisan cambios y aprueban entregas?
-6. ¿Qué información de clientes se maneja y qué acuerdos regulan su uso?
-7. ¿Qué se respalda y qué recuperación se ha comprobado?
-8. ¿Qué relación tendrán estos laboratorios con futuras prácticas de desarrollo?
+1. ¿Qué servicios presta la empresa y cómo se distribuyen las responsabilidades?
+2. ¿Qué reglas de seguridad se aplican y cómo se comunican?
+3. ¿Quién controla repositorios, cuentas, hosting y dominios?
+4. ¿Cómo se incorporan y retiran colaboradores y accesos?
+5. ¿Cómo se revisan los cambios y se aprueban las entregas?
+6. ¿Qué información de clientes se maneja y bajo qué acuerdos?
+7. ¿Qué se respalda y cómo se comprueba la recuperación?
+8. ¿Cómo se registran y atienden los incidentes?
 
-## Registro del relevamiento
-
-Cada acta identifica fecha, asistentes, preguntas y respuestas, documentos recibidos y acuerdos con responsable. Las respuestas se atribuyen al interlocutor; una afirmación declarada se contrasta antes de concluir que un control opera eficazmente.
-
-La guía se emite preparada; no representa una entrevista ya realizada.
+El acta identifica fecha, participantes, respuestas, documentos recibidos y acuerdos. Las declaraciones se contrastan con evidencia para evaluar el funcionamiento de los controles.
