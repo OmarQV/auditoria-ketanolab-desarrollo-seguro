@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Avance 1 · Auditoría Ketanolab</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  :root {
+    --navy: #0f2a44; --teal: #0e7c86; --teal-l: #d9f0f1; --ink: #1d2733; --mute: #5b6b7b;
+    --line: #d6dde4; --bg: #ffffff; --soft: #f4f7f9; --amber: #b7791f; --amber-l: #fdf3e1;
+    --red: #b83232; --red-l: #fbe9e9; --green: #2f855a; --green-l: #e6f4ea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: "Segoe UI", Calibri, Arial, sans-serif; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.55in 0.7in 0.5in; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-size: 13pt; font-weight: 600; color: var(--teal); letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: 30pt; color: var(--navy); line-height: 1.15; margin-top: 4px; }
+  h2 { font-size: 15pt; color: var(--navy); margin-bottom: 6px; }
+  p, li, td, th { font-size: 13.5pt; line-height: 1.4; }
+  .lead { font-size: 15pt; color: var(--mute); margin-top: 8px; }
+  .foot { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.25in; display: flex; justify-content: space-between; font-size: 10pt; color: var(--mute); border-top: 1px solid var(--line); padding-top: 6px; }
+  .body { flex: 1; margin-top: 22px; display: flex; gap: 26px; }
+  .col { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--soft); border-radius: 10px; padding: 14px 18px; border-left: 5px solid var(--teal); }
+  .card.amber { border-left-color: var(--amber); background: var(--amber-l); }
+  .card.red { border-left-color: var(--red); background: var(--red-l); }
+  .card.green { border-left-color: var(--green); background: var(--green-l); }
+  ul { padding-left: 20px; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 7px 10px; font-size: 12.5pt; }
+  td { padding: 6px 10px; border-bottom: 1px solid var(--line); font-size: 12.5pt; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--soft); }
+  .tag { display: inline-block; font-size: 10.5pt; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: var(--teal-l); color: var(--teal); }
+  .tag.amber { background: var(--amber-l); color: var(--amber); }
+  .num { font-weight: 700; color: var(--teal); }
+
+  /* Portada */
+  .cover { background: var(--navy); color: #fff; justify-content: center; }
+  .cover .kicker { color: #7fd3da; }
+  .cover h1 { color: #fff; font-size: 34pt; max-width: 11in; }
+  .cover .lead { color: #c9d6e2; }
+  .cover .team { margin-top: 34px; display: grid; grid-template-columns: repeat(3, auto); gap: 6px 40px; font-size: 13pt; color: #e6edf3; }
+  .cover .team b { color: #7fd3da; font-weight: 600; }
+  .cover .meta { margin-top: 30px; font-size: 12pt; color: #9fb3c6; }
+
+  /* Cadena de correlación */
+  .chain { display: flex; align-items: stretch; gap: 0; margin-top: 4px; }
+  .chain .step { flex: 1; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .chain .step b { display: block; font-size: 11pt; color: var(--teal); text-transform: uppercase; letter-spacing: .05em; }
+  .chain .step span { font-size: 12.5pt; }
+  .chain .arrow { align-self: center; color: var(--teal); font-size: 20pt; padding: 0 6px; }
+
+  /* Barras de avance */
+  .bar-row { display: grid; grid-template-columns: 3.3in 1fr 0.7in; align-items: center; gap: 12px; margin: 7px 0; }
+  .bar-row .label { font-size: 13pt; }
+  .bar { height: 16px; background: var(--line); border-radius: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--teal); border-radius: 8px; }
+  .bar-row .pct { font-size: 13pt; font-weight: 700; text-align: right; color: var(--navy); }
+  .total { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--navy); }
+  .total .big { font-size: 34pt; font-weight: 700; color: var(--teal); }
+  .phases { display: flex; gap: 6px; margin-top: 8px; }
+  .phases div { flex: 1; text-align: center; padding: 8px 4px; border-radius: 6px; font-size: 11.5pt; background: var(--soft); border: 1px solid var(--line); }
+  .phases div.done { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .phases div.now { background: var(--teal-l); border-color: var(--teal); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- 1. Portada -->
+<section class="slide cover">
+  <div class="kicker">Auditoría de Sistemas · Avance 1</div>
+  <h1>Auditoría de seguridad de la información al desarrollo de software de Ketanolab S.R.L.</h1>
+  <p class="lead">y propuesta de un Manual de Desarrollo Seguro basado en ISO/IEC 27001:2022 y 27002:2022</p>
+  <div class="team">
+    <div><b>Auditor líder</b> · Omar Quispe Vargas</div>
+    <div><b>D1</b> · José Luis Gutiérrez Morales</div>
+    <div><b>D2</b> · José Luis Quispe Vargas</div>
+    <div><b>D3</b> · Alex David Tola Julián</div>
+    <div><b>D4–D5</b> · Jhamil Calixto Mamani Quea</div>
+    <div><b>Riesgos</b> · Amílcar Quispe Santos</div>
+  </div>
+  <div class="meta">La Paz, 24 de noviembre de 2026 · Información confidencial de la empresa auditada: se presenta solo a nivel general</div>
+</section>
+
+<!-- 2. Empresa y problema -->
+<section class="slide">
+  <div class="kicker">1 · Empresa y problema</div>
+  <h1>Una empresa que desarrolla software, sin reglas de seguridad escritas</h1>
+  <div class="body">
+    <div class="col">
+      <div class="card">
+        <h2>Ketanolab S.R.L. · La Paz</h2>
+        <ul>
+          <li>Desarrollo de software a medida: apps móviles y web, desde 2012</li>
+          <li>Asesoría en visión computacional y modelo de negocio</li>
+          <li>Su propietario asesora emprendimientos de software en la UMSA</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h2>Problema</h2>
+        <ul>
+          <li><b>No tiene políticas, normas ni procedimientos</b> de seguridad documentados</li>
+          <li>La seguridad depende de las personas, no de un proceso</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card amber">
+        <h2>¿Por qué ahora? Incidentes de 2026</h2>
+        <ul>
+          <li><b>Bolivia, nov. 2026:</b> el Gobierno confirma ataques y filtración de datos de entidades del Estado</li>
+          <li><b>Cadena de suministro:</b> librerías npm muy usadas (Axios, «Shai-Hulud») publicadas con código malicioso</li>
+          <li><b>Apps hechas con IA:</b> bases de datos expuestas por falta de control de acceso</li>
+          <li><b>Caídas de la nube:</b> AWS, Azure, Google Cloud y Cloudflare</li>
+        </ul>
+      </div>
+      <p class="lead" style="font-size:13.5pt">La mayoría de estos ataques no son sofisticados: aprovechan configuraciones por defecto, accesos sin control y dependencias no revisadas.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Auditoría Ketanolab · Avance 1</span><span>2</span></div>
+</section>
+
+<!-- 3. Tipo de auditoría y alcance -->
+<section class="slide">
+  <div class="kicker">2 · Tipo de auditoría y alcance</div>
+  <h1>Auditoría de diagnóstico (análisis de brechas) al ciclo de desarrollo</h1>
+  <div class="body">
+    <div class="col">
+      <table>
+        <tr><th colspan="2">Definición</th></tr>
+        <tr><td><b>Tipo</b></td><td>Auditoría de sistemas, de seguridad de la información, de diagnóstico y cumplimiento</td></tr>
+        <tr><td><b>Carácter</b></td><td>Académica, con autorización del propietario. No es certificación ISO</td></tr>
+        <tr><td><b>Técnicas</b></td><td>Entrevista, inspección documental, revisión de configuraciones y código, observación. <b>Sin pruebas intrusivas</b></td></tr>
+        <tr><td><b>Medición</b></td><td>Nivel de madurez 0–5 por dominio</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2>Muestra: 2 proyectos de software + infraestructura</h2>
+        <ul>
+          <li><b>Proyecto A:</b> sistema de cobro automatizado de peaje (en piloto)</li>
+          <li><b>Proyecto B:</b> NuSimi, app móvil de diccionarios de lenguas nativas (código abierto)</li>
+          <li><b>Infraestructura:</b> servidor, dominio, repositorios y cuentas de la empresa</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Qué se revisa en cada proyecto</h2>
+        <p>Arquitectura · <i>backend</i> y <i>frontend</i> · base de datos · control de acceso y autenticación (2FA) · código fuente y secretos · dependencias · ambientes y despliegue · respaldos</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Auditoría Ketanolab · Avance 1</span><span>3</span></div>
+</section>
+
+<!-- 4. Criterios -->
+<section class="slide">
+  <div class="kicker">3 · Criterios</div>
+  <h1>Normas y controles que usamos</h1>
+  <div class="body" style="flex-direction:column; gap:12px">
+    <table>
+      <tr><th style="width:24%">Dominio</th><th style="width:40%">Controles ISO/IEC 27002:2022</th><th>Qué verificamos</th></tr>
+      <tr><td><b>D1</b> Gobierno y políticas</td><td>5.1 · 5.2 · 5.9 · 5.31 · 5.32 · 5.34</td><td>Políticas, roles, inventario de activos, propiedad del código, datos personales</td></tr>
+      <tr><td><b>D2</b> Desarrollo seguro</td><td><b>8.25 – 8.33</b> · 8.4 · 8.8</td><td>Ciclo de vida, código seguro, pruebas, ambientes, cambios, dependencias</td></tr>
+      <tr><td><b>D3</b> Infraestructura y accesos</td><td>5.15 – 5.18 · 5.23 · 8.5 · 8.9 · 8.15 · 8.24</td><td>Cuentas, 2FA, servidores, TLS, nube, registros</td></tr>
+      <tr><td><b>D4–D5</b> Personas y continuidad</td><td>6.1 – 6.7 · 5.19 – 5.22 · 5.24 – 5.30 · 8.13</td><td>Confidencialidad, proveedores, respaldos, incidentes</td></tr>
+    </table>
+    <p style="font-size:12.5pt; color:var(--mute)"><b style="color:var(--navy)">Marco:</b> ISO/IEC 27001:2022 (cláusulas 4–10 y Anexo A) · ISO/IEC 27005 (riesgos) · COBIT 2019 (APO12, APO13, BAI03, DSS05) · OWASP Top 10, ASVS y MASVS (web y móvil) · NIST SSDF · Ley 164 y Ley 1322 (Bolivia)</p>
+  </div>
+  <div class="foot"><span>Auditoría Ketanolab · Avance 1</span><span>4</span></div>
+</section>
+
+<!-- 5. Metodología y organización -->
+<section class="slide">
+  <div class="kicker">4 · Metodología y organización</div>
+  <h1>Todo está correlacionado: de la norma al manual</h1>
+  <div class="body" style="flex-direction:column; gap:18px">
+    <div>
+      <h2>Cadena de trabajo (ejemplo real del dominio D3)</h2>
+      <div class="chain">
+        <div class="step"><b>Control</b><span>ISO 27002 8.24 Uso de criptografía</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Papel de trabajo</b><span>PT-D3-01 Servidor, dominio y TLS</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Evidencia</b><span>Certificado presentado por el servidor</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Hallazgo</b><span>Certificado no corresponde al dominio</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Regla del manual</b><span>R-37: HTTPS con certificado propio</span></div>
+      </div>
+    </div>
+    <div style="display:flex; gap:26px">
+      <div class="col">
+        <h2>Fases (5 semanas)</h2>
+        <div class="phases">
+          <div class="done">1 Planificación</div>
+          <div class="now">2 Levantamiento</div>
+          <div class="now">3 Pruebas</div>
+          <div>4 Riesgos e informe</div>
+          <div class="now">5 Manual</div>
+        </div>
+      </div>
+      <div class="col">
+        <h2>Organización del equipo</h2>
+        <p>Un responsable por dominio · repositorio privado con carpetas por dominio, plantillas de papeles de trabajo y fichas de hallazgo · revisión cruzada de calidad</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Auditoría Ketanolab · Avance 1</span><span>5</span></div>
+</section>
+
+<!-- 6. Hallazgos preliminares -->
+<section class="slide">
+  <div class="kicker">5 · Resultados preliminares</div>
+  <h1>Primeras observaciones (fuentes públicas, por validar con la empresa)</h1>
+  <div class="body" style="flex-direction:column; gap:10px">
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:47%">Observación</th><th style="width:20%">Control ISO 27002</th><th>Riesgo</th></tr>
+      <tr><td class="num">1</td><td>No existen políticas ni procedimientos de seguridad documentados</td><td>5.1 · 5.2</td><td>Seguridad dependiente de personas</td></tr>
+      <tr><td class="num">2</td><td>Servidor web activo con página por defecto y versión del software visible</td><td>8.8 · 8.9</td><td>Facilita buscar vulnerabilidades conocidas</td></tr>
+      <tr><td class="num">3</td><td>Certificado HTTPS que no corresponde al dominio de la empresa</td><td>8.24</td><td>Alertas al usuario, posible servidor compartido</td></tr>
+      <tr><td class="num">4</td><td>Código fuente en una cuenta personal, no corporativa</td><td>8.4 · 5.15</td><td>Pérdida de control del código si la persona se va</td></tr>
+      <tr><td class="num">5</td><td>Archivo de configuración local versionado en un repositorio público</td><td>8.4 · 8.28</td><td>Posible exposición de rutas o secretos</td></tr>
+    </table>
+    <p style="font-size:12pt; color:var(--mute)">Obtenidas solo con consultas públicas (DNS, cabeceras HTTP, perfiles públicos). Detalles técnicos reservados por confidencialidad. La revisión de los proyectos A y B continúa con acceso autorizado.</p>
+  </div>
+  <div class="foot"><span>Auditoría Ketanolab · Avance 1</span><span>6</span></div>
+</section>
+
+<!-- 7. Manual -->
+<section class="slide">
+  <div class="kicker">6 · Entregable principal</div>
+  <h1>Manual de Desarrollo Seguro KL-MDS-01 (borrador v1)</h1>
+  <div class="body">
+    <div class="col">
+      <div class="card">
+        <h2>Estructura</h2>
+        <ul>
+          <li><b>60 reglas codificadas</b> (R-01…) por fase: idea → requisitos → diseño → código → dependencias → pruebas → despliegue → operación → entrega</li>
+          <li>Guías por tipo: web y APIs, móvil, Firebase/Supabase, visión computacional e IA</li>
+          <li>Checklist de entrega y respuesta a incidentes en una página</li>
+          <li>Correspondencia con <b>ISO 27002 8.25 – 8.33</b> y OWASP</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card green">
+        <h2>Para qué le sirve a la empresa</h2>
+        <ul>
+          <li><b>Desarrollar:</b> reglas obligatorias en cada proyecto</li>
+          <li><b>Asesorar:</b> diagnóstico de 20 preguntas y 3 niveles de exigencia para emprendimientos (MVP, con clientes, con datos sensibles)</li>
+          <li><b>Exigir:</b> a proveedores y <i>freelancers</i></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Además</h2>
+        <p>Matriz de riesgos · Declaración de Aplicabilidad (93 controles) · políticas base · hoja de ruta de 12 meses</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Auditoría Ketanolab · Avance 1</span><span>7</span></div>
+</section>
+
+<!-- 8. Avance -->
+<section class="slide">
+  <div class="kicker">7 · Estado y próximos pasos</div>
+  <h1>Avance de la auditoría</h1>
+  <div class="body">
+    <div class="col" style="flex:1.25">
+      <div class="bar-row"><span class="label">Planificación (contexto, alcance, roles)</span><div class="bar"><i style="width:80%"></i></div><span class="pct">80 %</span></div>
+      <div class="bar-row"><span class="label">Levantamiento de información</span><div class="bar"><i style="width:40%"></i></div><span class="pct">40 %</span></div>
+      <div class="bar-row"><span class="label">Pruebas de controles</span><div class="bar"><i style="width:15%"></i></div><span class="pct">15 %</span></div>
+      <div class="bar-row"><span class="label">Matriz de riesgos y SoA</span><div class="bar"><i style="width:10%"></i></div><span class="pct">10 %</span></div>
+      <div class="bar-row"><span class="label">Manual de desarrollo seguro</span><div class="bar"><i style="width:50%"></i></div><span class="pct">50 %</span></div>
+      <div class="bar-row"><span class="label">Informe final</span><div class="bar"><i style="width:0%"></i></div><span class="pct">0 %</span></div>
+      <div class="total"><span class="big">≈ 33 %</span><span style="font-size:13.5pt; color:var(--mute)">avance global ponderado por fase</span></div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2>Próximos pasos</h2>
+        <ul>
+          <li>Entrevista con el propietario y acceso guiado a los proyectos A y B</li>
+          <li>Papeles de trabajo por dominio (D1–D5)</li>
+          <li>Validar hallazgos con la empresa</li>
+          <li>Matriz de riesgos y Declaración de Aplicabilidad</li>
+          <li>Manual v2 con los hallazgos de los proyectos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Auditoría Ketanolab · Avance 1</span><span>8</span></div>
+</section>
+
+</body>
+</html>
