@@ -37,3 +37,15 @@ desktop.ini
 *.zip
 *.rar
 *.7z
+
+
+# Estructura de auditoría 2026-11-26
+03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/anexos_restringidos/*
+!03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/anexos_restringidos/README.md
+01_SOFTWARES/**/node_modules/
+01_SOFTWARES/**/vendor/
+01_SOFTWARES/**/.next/
+01_SOFTWARES/**/storage/logs/
+__pycache__/
+*.pyc
+tmp/
