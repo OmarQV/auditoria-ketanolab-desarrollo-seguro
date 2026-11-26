@@ -5,8 +5,7 @@
 | Referencia | PL-01 |
 | Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
 | Preparación | Omar Quispe Vargas |
-| Emisión documental | 26/11/2026 |
-| Versión | 1.0 |
+| Fecha de referencia | 12/11/2026 |
 | Estado | Definición preparada para documentar la aceptación del encargo |
 
 ## Objeto
@@ -23,7 +22,7 @@ Revisión documental, inspección de código y configuración y pruebas funciona
 
 ## Período y destinatarios
 
-La fecha documental de inicio es 26/11/2026. El período técnico se define por los commits y despliegues recibidos y examinados; la fecha de cierre se acuerda con el calendario de la materia. El informe y manual se entregan al propietario y al docente.
+La fecha de referencia del plan es 12/11/2026. El período técnico se define por los commits y despliegues recibidos y examinados; la fecha de cierre se acuerda con el calendario de la materia. El informe y manual se entregan al propietario y al docente.
 
 ## Productos y aceptación
 

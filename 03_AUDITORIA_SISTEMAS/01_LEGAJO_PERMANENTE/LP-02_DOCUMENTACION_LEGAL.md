@@ -5,8 +5,7 @@
 | Referencia | LP-02 |
 | Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
 | Preparación | Omar Quispe Vargas y José Luis Gutiérrez Morales |
-| Emisión documental | 26/11/2026 |
-| Versión | 1.0 |
+| Fecha de referencia | 12/11/2026 |
 | Estado | Registro preparado para incorporación de copias legales |
 
 ## Propósito

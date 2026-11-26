@@ -5,8 +5,7 @@
 | Referencia | PL-07 |
 | Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
 | Preparación | Cada auditor; consolida Omar Quispe Vargas |
-| Emisión documental | 26/11/2026 |
-| Versión | 1.0 |
+| Fecha de referencia | 12/11/2026 |
 | Estado | Elaborado para el encargo académico |
 
 ## Regla de ejecución

@@ -94,3 +94,7 @@ Los encargados de construcción se designan aparte. Cada auditor registra versi�
 5. Presentar los cambios para revisión; identificar dominio y prueba en el mensaje del commit.
 
 Los documentos legales, secretos y evidencia restringida no se publican por el hecho de estar en este repositorio. El [control documental](03_AUDITORIA_SISTEMAS/00_CONTROL/CONTROL_DOCUMENTAL.md) explica su custodia. Los [antecedentes](00_DOCUMENTACION/99_ANTECEDENTES/README.md) y [avances anteriores](04_AVANCES/README.md) se conservan con su fecha.
+
+## Formato del cartapacio
+
+Los PDF no muestran versión documental ni fecha de emisión. La fecha de referencia es **12/11/2026**. Las referencias y marcas de auditoría se imprimen en **rojo #C00000**, sin círculo, conforme a la [regla de formato](03_AUDITORIA_SISTEMAS/00_CONTROL/FORMATO_Y_MARCAS.md). Las fechas de hechos y las versiones técnicas de software conservan su función de evidencia.

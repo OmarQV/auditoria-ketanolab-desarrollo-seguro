@@ -5,8 +5,7 @@
 | Referencia | PL-05 |
 | Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
 | Preparación | Amílcar Quispe Santos |
-| Emisión documental | 26/11/2026 |
-| Versión | 1.0 |
+| Fecha de referencia | 12/11/2026 |
 | Estado | Matriz de planificación con valoraciones provisionales |
 
 ## Método de valoración

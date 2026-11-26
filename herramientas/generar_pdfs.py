@@ -17,6 +17,9 @@ CONFIG=json.loads((ROOT/'herramientas/expediente.json').read_text(encoding='utf-
 PAGE_W,PAGE_H=A4
 MARGIN=46
 WIDTH=PAGE_W-2*MARGIN
+AUDIT_RED=colors.HexColor('#C00000')
+REFERENCE_DATE=CONFIG.get('reference_date','2026-11-12')
+AUDIT_REFERENCE=re.compile(r'\b(?:(?:LP|PL|LR|LC|EV|PT|H|RT|PA|ACC|COD|SUM|DAT|INF|GOB|R)(?:-[A-Z0-9]+)+|R\d{2,3})\b')
 FONT_FILES=[
     (Path('C:/Windows/Fonts/arial.ttf'),Path('C:/Windows/Fonts/arialbd.ttf')),
     (Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'),Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')),
@@ -44,7 +47,9 @@ def inline(s):
     s=re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',s)
     s=s.replace('`','').replace('–','-').replace('—','-').replace('‑','-')
     s=html.escape(s)
-    return re.sub(r'\*\*([^*]+)\*\*',r'<b>\1</b>',s)
+    s=re.sub(r'\*\*([^*]+)\*\*',r'<b>\1</b>',s)
+    s=AUDIT_REFERENCE.sub(lambda m:f'<font color="#C00000"><b>{m.group(0)}</b></font>',s)
+    return re.sub(r'<b>([VDIR✓✗])</b>',r'<font color="#C00000"><b>\1</b></font>',s)
 
 def p(s,style='body'):
     return Paragraph(inline(s),STYLE[style])
@@ -54,7 +59,7 @@ def table(rows):
     if metadata:
         values={r[0]:r[1] for r in rows[1:]}
         rows=[['Control documental','Identificación y responsabilidad'],
-              ['Referencia',f"{values['Referencia']} · Versión {values['Versión']} · Emisión {values['Emisión documental']}"],
+              ['Referencia',f"{values['Referencia']} · Fecha de referencia {values['Fecha de referencia']}"],
               ['Encargo','Ketanolab · Chiqui Market y VíaPass'],
               ['Preparación',values['Preparación']],['Estado',values['Estado']]]
     cols=len(rows[0])
@@ -74,7 +79,7 @@ def table(rows):
         widths=[32,52,WIDTH-32-52-21-21-68,21,21,68]
     else:
         widths=[WIDTH/cols]*cols
-    data=[[p(cell,'head' if i==0 else 'cell') for cell in row] for i,row in enumerate(rows)]
+    data=[[p(f'**{cell}**' if rows[0][0]=='Marca' and i>0 and j==0 else cell,'head' if i==0 else 'cell') for j,cell in enumerate(row)] for i,row in enumerate(rows)]
     t=Table(data,colWidths=widths,repeatRows=1,hAlign='LEFT',splitByRow=1)
     t.setStyle(TableStyle([
         ('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e9ecef')),
@@ -157,12 +162,16 @@ def page_decoration(code,title):
         c.setFillColor(colors.black)
         c.setFont('AuditBold',8.5)
         c.drawString(MARGIN,PAGE_H-28,'KETANOLAB  |  AUDITORÍA ACADÉMICA DE SISTEMAS')
-        c.setFont('Audit',8)
+        c.setFillColor(AUDIT_RED if code!='ÍNDICE' else colors.black)
+        c.setFont('AuditBold',9)
         c.drawRightString(PAGE_W-MARGIN,PAGE_H-28,code)
         c.setStrokeColor(colors.HexColor('#b7bdc3'))
         c.setLineWidth(.4);c.line(MARGIN,42,PAGE_W-MARGIN,42)
+        c.setFillColor(AUDIT_RED if code!='ÍNDICE' else colors.black)
+        c.setFont('AuditBold',8.5)
+        c.drawString(MARGIN,29,code)
+        c.setFillColor(colors.black)
         c.setFont('Audit',7.8)
-        c.drawString(MARGIN,29,f'{code}  ·  Emisión 26/11/2026  ·  Versión 1.0')
         c.drawRightString(PAGE_W-MARGIN,29,f'Página {doc.page}')
         c.restoreState()
     return draw
@@ -188,7 +197,8 @@ def binder(entries,name):
     for entry,reader in zip(entries,documents):
         index_rows.append([entry['code'],entry['title'],str(page)])
         page+=len(reader.pages)
-    flow=[p(title,'title'),p('Índice de impresión','h2'),p('Ketanolab S.R.L. · Chiqui Market y VíaPass · 26 de noviembre de 2026'),
+    date_label='/'.join(reversed(REFERENCE_DATE.split('-')))
+    flow=[p(title,'title'),p('Índice de impresión','h2'),p(f'Ketanolab S.R.L. · Chiqui Market y VíaPass · Fecha de referencia {date_label}'),
         p('Documentos elaborados para el encargo académico. Las fuentes empresariales, los modelos y los planes se identifican en cada sección. Los anexos legales originales se incorporan por separado al recibirse.'),
         table(index_rows),Spacer(1,10),p('Orden: índice de impresión, documentos individuales y anexos restringidos bajo custodia. El folio global figura al pie; cada documento conserva su referencia y página interna.','small')]
     doc=SimpleDocTemplate(str(index_path),pagesize=A4,leftMargin=MARGIN,rightMargin=MARGIN,topMargin=53,bottomMargin=54,title=title)
@@ -223,7 +233,7 @@ def main():
         manifest.append(binder(entries,name))
     control=ROOT/'03_AUDITORIA_SISTEMAS/00_CONTROL'
     control.mkdir(parents=True,exist_ok=True)
-    (control/'MANIFIESTO_PDF.json').write_text(json.dumps({'date':CONFIG['date'],'files':manifest},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (control/'MANIFIESTO_PDF.json').write_text(json.dumps({'reference_date':REFERENCE_DATE,'audit_reference_color':'#C00000','files':manifest},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'individual_documents':len(CONFIG['documents']),'pdf_files':len(manifest),'binders':manifest[-2:]},ensure_ascii=True))
 
 if __name__=='__main__': main()

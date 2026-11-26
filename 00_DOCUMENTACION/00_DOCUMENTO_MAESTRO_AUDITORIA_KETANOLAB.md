@@ -1,7 +1,6 @@
 ---
 title: Documento maestro de la auditoría de Ketanolab
-date: 2026-11-26
-version: "1.0"
+reference_date: 2026-11-12
 ---
 
 # Documento maestro de la auditoría de sistemas

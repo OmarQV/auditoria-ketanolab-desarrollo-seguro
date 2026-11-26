@@ -1,6 +1,6 @@
 # Legajo Permanente
 
-Documentos individuales emitidos el 26/11/2026 en Markdown y PDF. Las copias legales originales se incorporan como anexos restringidos cuando se reciban.
+Documentos individuales en Markdown y PDF con fecha de referencia 12/11/2026. Las copias legales originales se incorporan como anexos restringidos cuando se reciban.
 
 | Referencia | Editable | Para imprimir |
 | --- | --- | --- |

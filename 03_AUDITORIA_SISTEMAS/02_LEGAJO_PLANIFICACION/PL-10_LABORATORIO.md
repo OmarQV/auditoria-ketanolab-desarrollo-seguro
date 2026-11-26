@@ -5,8 +5,7 @@
 | Referencia | PL-10 |
 | Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
 | Preparación | Alex David Tola Julián José Luis Quispe Vargas y Jhamil Calixto Mamani Quea |
-| Emisión documental | 26/11/2026 |
-| Versión | 1.0 |
+| Fecha de referencia | 12/11/2026 |
 | Estado | Elaborado para el encargo académico |
 
 ## Diseño confirmado

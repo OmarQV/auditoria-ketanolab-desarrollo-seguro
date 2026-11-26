@@ -5,8 +5,7 @@
 | Referencia | PL-09 |
 | Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
 | Preparación | Amílcar Quispe Santos |
-| Emisión documental | 26/11/2026 |
-| Versión | 1.0 |
+| Fecha de referencia | 12/11/2026 |
 | Estado | Elaborado para el encargo académico |
 
 ## Identificación
@@ -30,7 +29,11 @@ Las capturas muestran contexto suficiente y ocultan secretos o datos personales 
 
 ## Referencias y marcas
 
-Programa PL-07 → cédula LC → evidencia EV → hallazgo H cuando corresponda → acción PA → nueva prueba RT → informe y regla del manual. Marcas: V verificado; D diferencia; I indagación; R referencia. La marca I no acredita funcionamiento.
+Programa PL-07 → cédula LC → evidencia EV → hallazgo H cuando corresponda → acción PA → nueva prueba RT → informe y regla del manual. Las referencias y marcas se presentan en rojo #C00000 en todos los PDF, incluidos encabezados, pies, tablas y texto, sin necesidad de círculo.
+
+Marcas: **V** verificado con evidencia; **D** diferencia identificada; **I** indagación con el responsable; **R** referencia cruzada.
+
+La marca **I** no acredita funcionamiento. Las referencias LP-03, PL-07 o LC-ACC-03 identifican documentos; las marcas **V**, **D**, **I** y **R** identifican el tipo de trabajo registrado. El color rojo no cambia su significado.
 
 ## Revisión
 

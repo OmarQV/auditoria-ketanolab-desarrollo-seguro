@@ -5,8 +5,7 @@
 | Referencia | LP-07 |
 | Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
 | Preparación | José Luis Gutiérrez Morales y Amílcar Quispe Santos |
-| Emisión documental | 26/11/2026 |
-| Versión | 1.0 |
+| Fecha de referencia | 12/11/2026 |
 | Estado | Elaborado para el encargo académico |
 
 ## Criterios de evaluación

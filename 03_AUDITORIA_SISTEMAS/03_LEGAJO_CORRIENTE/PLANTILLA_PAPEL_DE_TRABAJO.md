@@ -2,6 +2,8 @@
 
 Plantilla sin ejecución. Copiar en la carpeta del responsable y completar con trabajo real.
 
+Aplicar la [regla visual](../00_CONTROL/FORMATO_Y_MARCAS.md): referencia de la cédula y referencias cruzadas en rojo #C00000. Las marcas **V**, **D**, **I** y **R** llevan su leyenda y se imprimen en rojo. El formato no incluye versión documental ni fecha de emisión; la fecha de ejecución es la real de la prueba.
+
 | Campo | Registro |
 |---|---|
 | Código y título | |

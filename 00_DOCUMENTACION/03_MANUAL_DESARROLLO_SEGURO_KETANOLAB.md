@@ -1,7 +1,6 @@
 ---
 title: "KETANOLAB · Manual de desarrollo seguro de software"
-date: 2026-11-26
-version: "1.1 (borrador de referencia)"
+reference_date: 2026-11-12
 tags:
   - auditoria/ketanolab
   - auditoria/entregable
@@ -10,7 +9,7 @@ tags:
 
 # Manual de desarrollo seguro de software
 
-**Ketanolab S.R.L. · Código KL-MDS-01 · Versión 1.1 (borrador de referencia)**
+**Ketanolab S.R.L. · Código KL-MDS-01 · Borrador de referencia**
 
 | Control del documento | |
 |---|---|

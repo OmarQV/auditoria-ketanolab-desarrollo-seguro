@@ -5,8 +5,7 @@
 | Referencia | PL-06 |
 | Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
 | Preparación | Responsables de los seis programas |
-| Emisión documental | 26/11/2026 |
-| Versión | 1.0 |
+| Fecha de referencia | 12/11/2026 |
 | Estado | Elaborado para el encargo académico |
 
 ## Instrumento de relevamiento

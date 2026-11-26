@@ -5,8 +5,7 @@
 | Referencia | LP-09 |
 | Encargo | Ketanolab y aplicaciones de referencia Chiqui Market y VíaPass |
 | Preparación | Omar Quispe Vargas y Alex David Tola Julián |
-| Emisión documental | 26/11/2026 |
-| Versión | 1.0 |
+| Fecha de referencia | 12/11/2026 |
 | Estado | Elaborado para el encargo académico |
 
 ## Secuencia del expediente

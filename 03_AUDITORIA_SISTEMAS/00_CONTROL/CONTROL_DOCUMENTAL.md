@@ -1,10 +1,14 @@
 # Control documental del encargo
 
-Fecha de emisión de la estructura: 26/11/2026. Responsable de integración: Omar Quispe Vargas. Las asignaciones de preparación y revisión son de trabajo académico, no firmas ya emitidas por los integrantes.
+Fecha de referencia del expediente: 12/11/2026. Responsable de integración: Omar Quispe Vargas. Las asignaciones de preparación y revisión son de trabajo académico, no firmas ya emitidas por los integrantes.
 
-## Fuente y versión
+## Fuentes e identificación
 
-El Markdown es el original editable de los documentos LP/PL. Los PDF se generan desde ese original y registran referencia, emisión y página. Los integrados se forman a partir de los PDF individuales en orden de índice. Los originales legales recibidos se conservan sin sustituirlos por textos elaborados por el equipo.
+El Markdown es el original editable de los documentos LP/PL. Los PDF registran referencia, fecha de referencia y página, sin versión documental ni fecha de emisión. Los integrados se forman a partir de los PDF individuales en orden de índice. Los originales legales recibidos se conservan sin sustituirlos por textos elaborados por el equipo. Las fechas de acuerdos, fuentes y hechos conservan su valor real.
+
+## Regla visual de referencias y marcas
+
+Las referencias de auditoría y las marcas se imprimen en rojo #C00000, tanto en encabezados y pies como en tablas y cuerpo. Se utiliza texto rojo sin círculo. La [convención de formato](FORMATO_Y_MARCAS.md) define los códigos y las marcas individuales para los documentos futuros.
 
 ## Estados del expediente
 

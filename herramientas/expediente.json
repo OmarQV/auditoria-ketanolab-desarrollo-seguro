@@ -1,5 +1,4 @@
 {
-  "date": "2026-11-26",
   "documents": [
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-00_INDICE.md",
@@ -155,5 +154,7 @@
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     }
-  ]
+  ],
+  "reference_date": "2026-11-12",
+  "audit_reference_color": "#C00000"
 }

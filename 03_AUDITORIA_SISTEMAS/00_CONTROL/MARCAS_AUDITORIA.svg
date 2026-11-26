@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="190" viewBox="0 0 840 190" role="img" aria-labelledby="title desc">
+  <title id="title">Referencias y marcas de auditoría en rojo</title>
+  <desc id="desc">Los códigos LP-03, PL-07, LC-ACC-03 y las marcas V, D, I y R se muestran en rojo C00000.</desc>
+  <rect width="840" height="190" fill="white"/>
+  <g font-family="Arial, sans-serif">
+    <text x="24" y="32" font-size="18" font-weight="700" fill="black">Referencias y marcas de auditoría</text>
+    <g fill="#C00000" font-size="27" font-weight="700">
+      <text x="24" y="83">LP-03</text><text x="184" y="83">PL-07</text><text x="344" y="83">LC-ACC-03</text>
+      <text x="24" y="141">V</text><text x="224" y="141">D</text><text x="424" y="141">I</text><text x="624" y="141">R</text>
+    </g>
+    <g fill="black" font-size="13">
+      <text x="24" y="168">Verificado</text><text x="224" y="168">Diferencia</text><text x="424" y="168">Indagación</text><text x="624" y="168">Referencia</text>
+    </g>
+  </g>
+</svg>

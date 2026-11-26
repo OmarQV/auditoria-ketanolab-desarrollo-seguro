@@ -1,6 +1,6 @@
 ---
 title: Contexto de Ketanolab
-date: 2026-11-26
+reference_date: 2026-11-12
 ---
 
 # Contexto de Ketanolab
