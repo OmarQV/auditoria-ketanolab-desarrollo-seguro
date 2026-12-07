@@ -188,6 +188,41 @@
       "title": "Supervisión y aprobación del plan",
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-01.md",
+      "code": "LC-DAT-01",
+      "title": "Restricciones, relaciones y datos sintéticos",
+      "author": "Jhamil Calixto Mamani Quea",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-02.md",
+      "code": "LC-DAT-02",
+      "title": "Inventario, saldos, total de pedido y movimiento transaccional",
+      "author": "Jhamil Calixto Mamani Quea",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-03.md",
+      "code": "LC-DAT-03",
+      "title": "Cargo único de paso",
+      "author": "Jhamil Calixto Mamani Quea",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-04.md",
+      "code": "LC-DAT-04",
+      "title": "Copia consistente",
+      "author": "Jhamil Calixto Mamani Quea",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-05.md",
+      "code": "LC-DAT-05",
+      "title": "Restauración y aceptación",
+      "author": "Jhamil Calixto Mamani Quea",
+      "legajo": "03_LEGAJO_CORRIENTE"
     }
   ],
   "reference_date": "2026-12-07",

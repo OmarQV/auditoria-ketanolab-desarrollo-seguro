@@ -21,11 +21,11 @@ Estados: Por iniciar → En ejecución → En revisión → Con observaciones / 
 | LC-SUM-03 | Amílcar Quispe Santos | José Luis Quispe Vargas | Por iniciar | | | | | |
 | LC-SUM-04 | Amílcar Quispe Santos | José Luis Quispe Vargas | Por iniciar | | | | | |
 | LC-SUM-05 | Amílcar Quispe Santos | José Luis Quispe Vargas | Por iniciar | | | | | |
-| LC-DAT-01 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Por iniciar | | | | | |
-| LC-DAT-02 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Por iniciar | | | | | |
-| LC-DAT-03 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Por iniciar | | | | | |
-| LC-DAT-04 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Por iniciar | | | | | |
-| LC-DAT-05 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Por iniciar | | | | | |
+| LC-DAT-01 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Ejecución técnica terminada; pendiente de entrega al revisor | LAB-A y LAB-B, ambos modos; 4 bases, 24 tablas, 18 FK, 43 ensayos por base | Cédula Word/PDF y evidencias del dominio DAT | Sin hallazgo; ausencia de unicidad de event_id en vulnerable es intencional (VP-04) | | 07/12/2026 |
+| LC-DAT-02 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Ejecución técnica terminada; pendiente de entrega al revisor | LAB-A y LAB-B, ambos modos; 20 casos dirigidos | Cédula Word/PDF y evidencias del dominio DAT | 20 resultados coinciden con lo previsto; desviación CM-04 en vulnerable, referida a LC-COD-03 | | 07/12/2026 |
+| LC-DAT-03 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Ejecución técnica terminada; pendiente de entrega al revisor | LAB-B, ambos modos; 6 solicitudes HTTP y 2 ensayos SQL por modo | Cédula Word/PDF y evidencias del dominio DAT | Vulnerable: 4 cargos adicionales sobre E1; corregido: sin cargos adicionales. Propuesta DAT-H01 sin validar. No se probó concurrencia | | 07/12/2026 |
+| LC-DAT-04 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Ejecución técnica terminada; pendiente de entrega al revisor | LAB-A y LAB-B, ambos modos; 4 copias con integridad ok | Cédula Word/PDF y evidencias del dominio DAT | 24 conteos y 16 totales iguales al original; copias en destino aislado | | 07/12/2026 |
+| LC-DAT-05 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Ejecución técnica terminada; pendiente de entrega al revisor | LAB-A y LAB-B, ambos modos; 25 registros de la prueba | Cédula Word/PDF y evidencias del dominio DAT | Restauración conciliada en tres estados; tiempos medidos en destino aislado | | 07/12/2026 |
 | LC-INF-01 | Alex David Tola Julián | Omar Quispe Vargas | Por iniciar | | | | | |
 | LC-INF-02 | Alex David Tola Julián | Omar Quispe Vargas | Por iniciar | | | | | |
 | LC-INF-03 | Alex David Tola Julián | Omar Quispe Vargas | Por iniciar | | | | | |
