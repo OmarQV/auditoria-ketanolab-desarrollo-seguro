@@ -4,12 +4,18 @@ Distribución del equipo actualizada para la planificación del 07/12/2026. Cada
 
 | Integrante | Rol | Guía individual |
 | --- | --- | --- |
-| Omar Quispe Vargas | Auditor líder y auditor de accesos | [Tareas y defensa](01_OMAR_QUISPE_VARGAS.md) |
-| José Luis Quispe Vargas | Auditor de código y aplicación | [Tareas y defensa](02_JOSE_LUIS_QUISPE_VARGAS.md) |
-| Amílcar Quispe Santos | Auditor de dependencias y analista de riesgos | [Tareas y defensa](03_AMILCAR_QUISPE_SANTOS.md) |
-| Jhamil Calixto Mamani Quea | Auditor de datos y continuidad | [Tareas y defensa](04_JHAMIL_CALIXTO_MAMANI_QUEA.md) |
-| Alex David Tola Julián | Auditor de infraestructura y arquitectura | [Tareas y defensa](05_ALEX_DAVID_TOLA_JULIAN.md) |
-| José Luis Gutiérrez Morales | Auditor de gobierno y documentación | [Tareas y defensa](06_JOSE_LUIS_GUTIERREZ_MORALES.md) |
+| Omar Quispe Vargas | Auditor líder y auditor de accesos | [Instrucciones de fase 3](01_OMAR_QUISPE_VARGAS.md) |
+| José Luis Quispe Vargas | Auditor de código y aplicación | [Instrucciones de fase 3](02_JOSE_LUIS_QUISPE_VARGAS.md) |
+| Amílcar Quispe Santos | Auditor de dependencias y analista de riesgos | [Instrucciones de fase 3](03_AMILCAR_QUISPE_SANTOS.md) |
+| Jhamil Calixto Mamani Quea | Auditor de datos y continuidad | [Instrucciones de fase 3](04_JHAMIL_CALIXTO_MAMANI_QUEA.md) |
+| Alex David Tola Julián | Auditor de infraestructura y arquitectura | [Instrucciones de fase 3](05_ALEX_DAVID_TOLA_JULIAN.md) |
+| José Luis Gutiérrez Morales | Auditor de gobierno y documentación | [Instrucciones de fase 3](06_JOSE_LUIS_GUTIERREZ_MORALES.md) |
+
+## Arranque de fase 3
+
+Cada archivo individual especifica qué ejecutar en sus cinco procedimientos, qué evidencia entregar, las dependencias y el revisor. Antes de empezar, completar las condiciones de la [guía común](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_GUIA_FASE_3.md). Usar la [misma cédula](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/PLANTILLA_PAPEL_DE_TRABAJO.md) y registrar el avance en el [control de ejecución](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md).
+
+La instalación y las cuentas son las del repositorio técnico separado; los papeles y soportes publicables se entregan en este expediente. Las cinco asignaciones de cada persona no representan cinco hallazgos obligatorios.
 
 ## Parejas
 

@@ -6,7 +6,7 @@ El expediente se presenta en orden permanente, planificación, corriente y resum
 |---|---|---|
 | 1 | [Permanente](01_LEGAJO_PERMANENTE/README.md) | Quince documentos, carátula e integrado; fuentes SIAT/SEPREC incorporadas a su registro |
 | 2 | [Planificación](02_LEGAJO_PLANIFICACION/README.md) | Doce documentos emitidos; aceptación del encargo y recepción técnica se registran al producirse |
-| 3 | [Corriente](03_LEGAJO_CORRIENTE/README.md) | Áreas y plantillas listas; sin pruebas ejecutadas |
+| 3 | [Corriente](03_LEGAJO_CORRIENTE/README.md) | Guía de ejecución, seis instrucciones, plantillas y control de treinta procedimientos; sin ejecución acreditada |
 | 4 | [Resumen](04_LEGAJO_RESUMEN/README.md) | Índice de productos de cierre |
 
 ```mermaid
@@ -29,3 +29,5 @@ Usar los Word o PDF integrados de cada legajo. Los documentos son tamaño carta 
 ## Para trabajar
 
 Leer PL-07, recibir el laboratorio según PL-10 y crear cada cédula en su área LC. Conservar evidencia original y revisión. Los enlaces y metadatos de cada documento permiten relacionar el cartapacio físico con el expediente digital.
+
+[Empezar fase 3](03_LEGAJO_CORRIENTE/00_GUIA_FASE_3.md) · [Plantilla común](03_LEGAJO_CORRIENTE/PLANTILLA_PAPEL_DE_TRABAJO.md) · [Control de ejecución](03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md)

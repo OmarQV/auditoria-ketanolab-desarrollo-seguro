@@ -26,6 +26,9 @@
 | Examinar el comercio electrónico | [Chiqui Market](01_SOFTWARES/01_CHIQUI_MARKET/README.md) |
 | Examinar el laboratorio vehicular | [VíaPass](01_SOFTWARES/02_VIAPASS/README.md) |
 | Auditar y defender tu trabajo | [Guía individual del equipo](02_EQUIPO/README.md) |
+| Empezar la fase 3 | [Guía común, preparación y entrega](03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_GUIA_FASE_3.md) |
+| Documentar una prueba | [Plantilla común de cédula](03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/PLANTILLA_PAPEL_DE_TRABAJO.md) |
+| Registrar el trabajo de campo | [Control de los 30 procedimientos](03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md) |
 | Imprimir carátulas e índices | [Aperturas del cartapacio y sus legajos](03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/README.md) |
 | Imprimir el permanente | [PDF integrado](03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.pdf) |
 | Imprimir la planificación | [PDF integrado](03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/LEGAJO_PLANIFICACION.pdf) |
@@ -82,7 +85,8 @@ El código y sus modos vulnerable y corregido se conservan en el repositorio té
 - [x] Seis guías con roles, tareas, revisor y defensa individual.
 - [x] Documentos y PDF del permanente y planificación.
 - [x] Modelo funcional de organigrama identificado para validación.
-- [x] Áreas y plantillas del legajo corriente.
+- [x] Instrucciones de fase 3 para cada integrante, guía de arranque y plantillas uniformes.
+- [x] Control de treinta procedimientos con estado inicial Por iniciar.
 - [x] Registro de los certificados SIAT y SEPREC recibidos, con custodia local de originales.
 - [ ] Incorporación de la copia NIT en LP-02-NIT.
 - [ ] Validación del organigrama y acuerdos del relevamiento.

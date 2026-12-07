@@ -49,6 +49,10 @@ Los documentos SEPREC y SIAT se conservan íntegros bajo custodia local y se pub
 
 Cada responsable prepara cinco procedimientos, con evidencia y conclusión. Los revisores están en PL-02 y en las guías individuales. La cantidad de hallazgos depende de los resultados y las causas se consolidan.
 
+## Inicio de la ejecución
+
+La fase 3 cuenta con [guía de arranque](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_GUIA_FASE_3.md), instrucciones por integrante, plantilla común de cédula e índice de evidencia. El [control de ejecución](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md) enumera los treinta procedimientos con estado inicial Por iniciar. Cada autor registra su trabajo real y lo entrega al revisor de PL-02; la disponibilidad de estas instrucciones no acredita ejecución.
+
 ## Productos de cierre planificados
 
 Informe, matriz de hallazgos y riesgos, comentarios recibidos, Manual de Desarrollo Seguro, acciones con responsable y plazo, nuevas pruebas y acta de entrega. Las fases de ejecución e informe no se presentan como realizadas por la emisión de LP/PL.

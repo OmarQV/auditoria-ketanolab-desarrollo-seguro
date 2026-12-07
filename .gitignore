@@ -55,3 +55,7 @@ __pycache__/
 /Portafolio_Ketanolab_ilustradofinSinnombes (1).pdf
 /Portafolio_MEDIPLUS_transcripcion.pdf
 tmp/
+
+# Originales de evidencia de fase 3: custodia local
+03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/EVIDENCIA_RESTRINGIDA/*
+!03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/EVIDENCIA_RESTRINGIDA/README.md
