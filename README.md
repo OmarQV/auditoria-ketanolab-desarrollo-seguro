@@ -12,7 +12,8 @@
 | Repositorio técnico | [ketanolab-apps](https://github.com/Alex-David-Tola-Julian/ketanolab-apps), baseline 93a6733 |
 | Documentación institucional | Certificación SIAT y certificado SEPREC recibidos; originales con custodia local |
 | NIT | 250832024 consignado en SIAT; correlativo reservado para incorporar la copia NIT |
-| Fase Conocer | Quince documentos LP, más carátula, en Word y PDF individuales e integrado |
+| Fase Conocer | Quince documentos LP, más carátula; integrado de dieciséis hojas |
+| Fase Planificar | Doce documentos PL, más carátula; treinta procedimientos y 190 horas previstas |
 | Construcción y despliegue | Dos laboratorios locales disponibles; demostración estática separada |
 | Trabajo de campo | Treinta procedimientos previstos; aún sin ejecución registrada |
 | Entrega final | Informe, riesgos, correcciones verificadas y Manual de Desarrollo Seguro |
@@ -22,8 +23,8 @@
 | Si vas a | Lee |
 |---|---|
 | Entender el encargo | [Documento maestro](00_DOCUMENTACION/00_DOCUMENTO_MAESTRO_AUDITORIA_KETANOLAB.md) |
-| Construir el comercio electrónico | [Chiqui Market](01_SOFTWARES/01_CHIQUI_MARKET/README.md) |
-| Construir el laboratorio vehicular | [VíaPass](01_SOFTWARES/02_VIAPASS/README.md) |
+| Examinar el comercio electrónico | [Chiqui Market](01_SOFTWARES/01_CHIQUI_MARKET/README.md) |
+| Examinar el laboratorio vehicular | [VíaPass](01_SOFTWARES/02_VIAPASS/README.md) |
 | Auditar y defender tu trabajo | [Guía individual del equipo](02_EQUIPO/README.md) |
 | Imprimir carátulas e índices | [Aperturas del cartapacio y sus legajos](03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/README.md) |
 | Imprimir el permanente | [PDF integrado](03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.pdf) |
@@ -35,8 +36,8 @@
 ```text
 00_DOCUMENTACION/          contexto propuesta manual fuentes y antecedentes
 01_SOFTWARES/
-  01_CHIQUI_MARKET/        especificación y src/ para construcción
-  02_VIAPASS/             especificación y src/ para construcción
+  01_CHIQUI_MARKET/        ficha de conexión al repositorio técnico
+  02_VIAPASS/             ficha de conexión al repositorio técnico
 02_EQUIPO/                seis guías individuales
 03_AUDITORIA_SISTEMAS/
   00_CONTROL/             índice control documental y verificación
@@ -53,8 +54,7 @@ herramientas/             regeneración de PDF y verificaciones
 ```mermaid
 flowchart LR
   A[Conocer empresa y activos] --> B[Planificar riesgos y pruebas]
-  B --> C[Recibir aplicaciones funcionales]
-  C --> D[Ejecutar y documentar]
+  B --> D[Ejecutar y documentar]
   D --> E[Validar hallazgos]
   E --> F[Corregir y repetir pruebas]
   F --> G[Entregar informe y manual]
@@ -73,19 +73,21 @@ El permanente conserva el contexto. La planificación define qué comprobar. El 
 | Alex David Tola Julián | Auditor de infraestructura y arquitectura | P3 | INF-01 a 05 |
 | José Luis Gutiérrez Morales | Auditor de gobierno y documentación | P3 | GOB-01 a 05 |
 
-Los encargados de construcción se designan aparte. Cada auditor registra versión, procedimiento, evidencia y conclusión. Las revisiones cruzadas están en PL-02. Cinco papeles por persona son una meta de cobertura; los hallazgos dependen de resultados comprobados.
+El código y sus modos vulnerable y corregido se conservan en el repositorio técnico separado. Cada auditor registra versión, procedimiento, evidencia y conclusión. Las revisiones cruzadas están en PL-02. Cinco papeles por persona son una meta de cobertura; los hallazgos dependen de resultados comprobados.
 
 ## Qué está preparado
 
 - [x] Dos aplicaciones, tecnologías y alcance confirmados por el equipo.
-- [x] Especificaciones para construcción y entrega técnica.
+- [x] Fichas tecnológicas sincronizadas con el baseline recibido 93a6733.
 - [x] Seis guías con roles, tareas, revisor y defensa individual.
 - [x] Documentos y PDF del permanente y planificación.
 - [x] Modelo funcional de organigrama identificado para validación.
 - [x] Áreas y plantillas del legajo corriente.
-- [ ] Incorporación de copias originales de NIT y SEPREC por Omar.
+- [x] Registro de los certificados SIAT y SEPREC recibidos, con custodia local de originales.
+- [ ] Incorporación de la copia NIT en LP-02-NIT.
 - [ ] Validación del organigrama y acuerdos del relevamiento.
-- [ ] Aplicaciones construidas, desplegadas y recibidas para auditar.
+- [x] Dos laboratorios locales disponibles en el repositorio técnico.
+- [ ] Registrar la recepción y condiciones de la instalación que se usará en cada prueba.
 - [ ] Pruebas, hallazgos, correcciones y nuevas pruebas ejecutados.
 - [ ] Informe final y manual revisado con resultados.
 
@@ -93,7 +95,7 @@ Los encargados de construcción se designan aparte. Cada auditor registra versi�
 
 1. Leer el documento maestro y la guía individual; revisar PL-07 y el criterio de aceptación PL-10.
 2. Antes de editar, actualizar la rama de trabajo y coordinar documentos compartidos con su responsable.
-3. Construir aplicaciones dentro de src/ de cada sistema, sin Git anidado; entregar versiones y configuración reproducibles.
+3. Obtener el baseline del repositorio técnico separado y registrar versión, modo e instalación de cada prueba según PL-10.
 4. Crear cédulas en el área LC correspondiente solo al ejecutar; conservar reportes originales y referencias.
 5. Presentar los cambios para revisión; identificar dominio y prueba en el mensaje del commit.
 

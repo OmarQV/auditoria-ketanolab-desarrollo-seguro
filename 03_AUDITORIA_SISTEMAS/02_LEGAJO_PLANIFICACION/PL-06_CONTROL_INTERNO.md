@@ -1,18 +1,26 @@
-# Evaluación de controles
+# Matriz de criterios y controles
 
-La evaluación contrasta el diseño y la operación observada de controles con evidencia documental y técnica.
+## Criterios operacionales
 
-| Pregunta o control | Evidencia requerida | Procedimiento |
+| Código | Control esperado | Evidencia de comprobación |
 |---|---|---|
-| ¿Funciones y responsables definidos? | Documento o acta atribuida | GOB-01, GOB-02 |
-| ¿Roles y pertenencia limitan recursos? | Matriz y pruebas con dos titulares | ACC-01, ACC-03, DAT-02 |
-| ¿Sesiones y privilegios controlados? | Configuración y casos permitidos/denegados | ACC-02, ACC-04 |
-| ¿Entradas y transacciones validadas? | Código y respuesta a casos controlados | COD-01, COD-02, COD-05 |
-| ¿Archivos y errores protegidos? | Reglas, descargas y respuestas | COD-03, COD-04 |
-| ¿Dependencias y secretos revisados? | Lockfiles, avisos y reportes | SUM-01 a SUM-03 |
-| ¿Cambios revisados y versionados? | Solicitud, revisión y construcción | SUM-04, SUM-05 |
-| ¿Datos íntegros y recuperables? | Restricciones, conciliación y restauración | DAT-01, DAT-03, DAT-04 |
-| ¿Configuración y ambientes separados? | Exportación, versión y comportamiento | INF-01 a INF-04 |
-| ¿Registros suficientes y datos limitados? | Evento trazado y muestra de registros | ACC-05, DAT-05, INF-05 |
+| C-01 | La entrada del usuario no altera una consulta de autenticación | Consulta parametrizada y prueba de credencial inválida |
+| C-02 | Cada rol accede a los recursos que le corresponden | Cuenta/recurso propio y ajeno; respuesta del servidor |
+| C-03 | Los privilegios se asignan desde funciones autorizadas | Cambio de rol y operación de titular/operador |
+| C-04 | Sesión y mutaciones se verifican, con cierre efectivo | Token, método de cambio y acceso posterior al logout |
+| C-05 | Precio y tarifa proceden del dato autorizado | Petición modificada y total persistido |
+| C-06 | La salida no ejecuta HTML de una reseña | Dato guardado, DOM y representación corregida |
+| C-07 | CSV neutraliza entradas con prefijo de fórmula | Exportación con texto de prueba y contenido del archivo |
+| C-08 | Un evento de paso genera un único cargo | Restricción, conteo y variación del saldo |
+| C-09 | Restricciones y recuperación preservan integridad | Consultas, copia, restauración y conciliación |
+| C-10 | Exposición, cabeceras y ambientes responden al alcance | Configuración, rutas y respuestas verificadas |
+| C-11 | Componentes y versiones tienen procedencia verificable | Inventario, lockfile, runtime y avisos aplicables |
+| C-12 | El trabajo conserva versión, autor, revisión y trazabilidad | Cambio, papel, evidencia, conclusión y acción |
 
-Los resultados se clasifican como conformes dentro de la muestra, deficiencias comprobadas, no aplicables con fundamento o limitaciones de evaluación. La información empresarial y los resultados de laboratorio conservan su objeto de identificación.
+## Relación con las referencias
+
+Las materias de autenticación, autorización, entradas, salidas y lógica de negocio se contrastan con requisitos seleccionados de OWASP ASVS 5.0.0. La gestión de acceso, configuración, respaldo, cambios, pruebas y documentación se relaciona con los controles pertinentes de ISO/IEC 27002:2022. El marco metodológico se identifica en LP-07.
+
+## Registro de evaluación
+
+En cada papel se distingue diseño del control y funcionamiento observado. Las categorías de conclusión son: conforme en la cobertura examinada, deficiencia sustentada, no aplicable con fundamento o no evaluado por limitación identificada. La selección y el criterio específico se registran antes de concluir.

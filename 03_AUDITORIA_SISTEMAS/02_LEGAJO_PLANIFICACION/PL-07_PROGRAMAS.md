@@ -1,271 +1,69 @@
 # Programas de auditoría
 
-Los procedimientos identifican responsable, revisor, objeto, criterio y evidencia. Se registra la muestra, la versión examinada y la comparación entre resultado esperado y observado.
-
-## Programa ACC
-
-Responsable: Omar Quispe Vargas. Revisión: Alex David Tola Julián.
-
-### LC-ACC-01 Matriz de roles
-
-Objeto: A y B. Correspondencia ISO 27002: 5.15, 5.18, 8.3.
-
-Procedimiento: Comparar las operaciones permitidas para comprador/vendedor/administrador en A y titular/operador/administrador en B; ensayar una operación permitida y una denegada por rol.
-
-Evidencia: Matriz esperada y respuestas por cuenta.
-
-### LC-ACC-02 Autenticación y sesiones
-
-Objeto: A y B. Correspondencia ISO 27002: 8.5.
-
-Procedimiento: Comprobar inicio, cierre, expiración y recuperación de sesión; verificar MFA donde se haya definido como requisito, distinguiendo aplicación y cuentas del hosting.
-
-Evidencia: Configuración y solicitudes antes y después del cierre.
-
-### LC-ACC-03 Acceso entre titulares
-
-Objeto: A y B. Correspondencia ISO 27002: 8.3, 8.28.
-
-Procedimiento: Crear recursos de dos tiendas o titulares; intentar consultar y modificar el recurso ajeno con una cuenta ordinaria; repetir con el titular legítimo.
-
-Evidencia: Petición/respuesta y autorización de servidor.
-
-### LC-ACC-04 Privilegios y cambios de permisos
-
-Objeto: A y B. Correspondencia ISO 27002: 8.2, 5.18.
-
-Procedimiento: Identificar administradores y ensayar un cambio de rol desde una cuenta sin privilegios; comparar con un cambio autorizado y su registro.
-
-Evidencia: Matriz de administradores y registros de cambios.
-
-### LC-ACC-05 Trazabilidad de operaciones
-
-Objeto: A y B. Correspondencia ISO 27002: 8.15.
-
-Procedimiento: Seguir un pedido y un paso de peaje desde la cuenta hasta el registro y el reporte; comprobar autor, fecha, importe e identificador.
-
-Evidencia: Cadena de identificadores y bitácoras.
-
-## Programa COD
-
-Responsable: José Luis Quispe Vargas. Revisión: Jhamil Calixto Mamani Quea.
-
-### LC-COD-01 Validación en servidor
-
-Objeto: A y B. Correspondencia ISO 27002: 8.26, 8.28.
-
-Procedimiento: Enviar campos faltantes, cantidades negativas, precios alterados e identificadores inválidos en el entorno de prueba; comprobar rechazo sin corromper datos.
-
-Evidencia: Casos, respuestas y referencia al código.
-
-### LC-COD-02 Consultas y persistencia
-
-Objeto: A principal; B seleccionado. Correspondencia ISO 27002: 8.28.
-
-Procedimiento: Revisar consultas, ORM y funciones SQL usadas por los recorridos críticos; confirmar parametrización y ausencia de concatenación insegura; contrastar un caso controlado.
-
-Evidencia: Archivo/línea/commit y resultado reproducible.
-
-### LC-COD-03 Archivos y descargas
-
-Objeto: A. Correspondencia ISO 27002: 8.3, 8.28.
-
-Procedimiento: Revisar tipos, tamaño y ruta de adjuntos; comprobar que un archivo privado no sea accesible por otro usuario y que no se ejecute como código.
-
-Evidencia: Reglas de carga y pruebas de descarga.
-
-### LC-COD-04 Salidas y errores
-
-Objeto: A y B. Correspondencia ISO 27002: 8.28, 8.15.
-
-Procedimiento: Revisar codificación de salidas y mensajes de error; comprobar que la respuesta pública no exponga secretos y que el registro interno permita diagnóstico.
-
-Evidencia: Salida HTML/API y registro redactado.
-
-### LC-COD-05 Lógica de pedidos y cobros
-
-Objeto: A y B. Correspondencia ISO 27002: 8.26, 8.28.
-
-Procedimiento: Confirmar cálculo de precio/tarifa en servidor, estados válidos y transacciones; repetir una solicitud de compra o paso con igual clave de idempotencia.
-
-Evidencia: Dos solicitudes y un único movimiento esperado.
-
-## Programa SUM
-
-Responsable: Amílcar Quispe Santos. Revisión: Omar Quispe Vargas.
-
-### LC-SUM-01 Inventario y archivos de bloqueo
-
-Objeto: A y B. Correspondencia ISO 27002: 8.8, 8.32.
-
-Procedimiento: Inventariar PHP, Node, paquetes y contenedores; relacionar archivos lock con el commit de la versión examinada; comprobar instalación reproducible.
-
-Evidencia: Inventario, lockfiles y versiones reales.
-
-### LC-SUM-02 Avisos de seguridad aplicables
-
-Objeto: A y B. Correspondencia ISO 27002: 8.8.
-
-Procedimiento: Ejecutar composer audit/npm audit sobre copia identificada; validar cada alerta contra el aviso del mantenedor, versión instalada y contexto de uso.
-
-Evidencia: Reportes originales y análisis de aplicabilidad.
-
-### LC-SUM-03 Secretos y variables
-
-Objeto: A y B. Correspondencia ISO 27002: 5.17, 8.4.
-
-Procedimiento: Revisar configuración e historial autorizado con detección de secretos; verificar si los valores son reales o ejemplos y qué contexto puede leerlos.
-
-Evidencia: Reporte redactado y clasificación de resultados.
-
-### LC-SUM-04 Construcción y revisión de cambios
-
-Objeto: A y B. Correspondencia ISO 27002: 8.25, 8.29, 8.32.
-
-Procedimiento: Inspeccionar permisos del pipeline, revisiones y ejecución de pruebas; seguir un cambio desde solicitud hasta construcción identificada.
-
-Evidencia: Configuración y ejecución de CI del cambio.
-
-### LC-SUM-05 Versiones y entrega
-
-Objeto: A y B. Correspondencia ISO 27002: 8.31, 8.32.
-
-Procedimiento: Comparar baseline, corrección y despliegue; revisar separación de entornos y evidencia de aprobación de entrega.
-
-Evidencia: Commits, etiquetas y registro del despliegue.
-
-## Programa DAT
-
-Responsable: Jhamil Calixto Mamani Quea. Revisión: José Luis Gutiérrez Morales.
-
-### LC-DAT-01 Modelo e integridad de datos
-
-Objeto: A y B. Correspondencia ISO 27002: 8.26, 8.28.
-
-Procedimiento: Revisar claves, restricciones y relaciones; probar referencias inválidas y reglas de cantidad/saldo sin afectar datos ajenos al laboratorio.
-
-Evidencia: Esquema y resultados de restricciones.
-
-### LC-DAT-02 Privilegios y RLS
-
-Objeto: A y B. Correspondencia ISO 27002: 8.2, 8.3.
-
-Procedimiento: En A revisar el rol de conexión y la autorización de aplicación; en B probar grants y RLS con dos titulares, usuario sin sesión y operador; separar pruebas administrativas.
-
-Evidencia: Privilegios, políticas y resultados por identidad.
-
-### LC-DAT-03 Concurrencia y conciliación
-
-Objeto: A y B. Correspondencia ISO 27002: 8.26, 8.28.
-
-Procedimiento: Ejecutar operaciones simultáneas sobre stock y saldo en muestra controlada; conciliar movimientos con saldo final y detectar duplicados.
-
-Evidencia: Estado inicial/final, solicitudes y conciliación.
-
-### LC-DAT-04 Copia y restauración
-
-Objeto: A y B. Correspondencia ISO 27002: 8.13.
-
-Procedimiento: Generar una copia y restaurar en un destino de prueba; comprobar estructura y registros seleccionados; inventariar archivos que no estén cubiertos por la copia de base.
-
-Evidencia: Bitácora, tiempos y comprobación de recuperación.
-
-### LC-DAT-05 Conservación y registros
-
-Objeto: A y B. Correspondencia ISO 27002: 5.34, 8.15.
-
-Procedimiento: Revisar datos sintéticos, retención y registros de cambios; comprobar que no se almacenen credenciales ni información sensible innecesaria.
-
-Evidencia: Modelo de conservación y muestra de registros.
-
-## Programa INF
-
-Responsable: Alex David Tola Julián. Revisión: José Luis Quispe Vargas.
-
-### LC-INF-01 Arquitectura y exposición
-
-Objeto: A y B. Correspondencia ISO 27002: 5.9, 8.20.
-
-Procedimiento: Contrastar diagrama con configuración de despliegue y rutas autorizadas; identificar los componentes propios y gestionados.
-
-Evidencia: Diagrama, inventario y configuración del proyecto.
-
-### LC-INF-02 Nginx y contenedores
-
-Objeto: A. Correspondencia ISO 27002: 8.9, 8.20.
-
-Procedimiento: Revisar raíz pública, permisos, servicios expuestos y configuración de contenedores; comprobar que base de datos y archivos privados no sean públicos.
-
-Evidencia: nginx.conf, compose y resultados HTTP.
-
-### LC-INF-03 TLS y encabezados
-
-Objeto: A y B. Correspondencia ISO 27002: 8.24, 8.9.
-
-Procedimiento: Comprobar certificado, redirección HTTPS y encabezados aplicables; contrastar el comportamiento del sitio y la configuración disponible.
-
-Evidencia: Certificado, respuesta y configuración.
-
-### LC-INF-04 Ambientes y configuración
-
-Objeto: A y B. Correspondencia ISO 27002: 8.31, 8.9.
-
-Procedimiento: Verificar separación de datos/credenciales entre prueba y demostración, debug y variables públicas; revisar las opciones accesibles del proveedor.
-
-Evidencia: Comparación de entornos sin revelar secretos.
-
-### LC-INF-05 Registros y actualización
-
-Objeto: A y B. Correspondencia ISO 27002: 8.8, 8.15.
-
-Procedimiento: Inventariar versiones instaladas, registros y responsables de actualización; generar un evento de prueba y localizarlo en los registros disponibles.
-
-Evidencia: Versiones y trazabilidad del evento.
-
-## Programa GOB
-
-Responsable: José Luis Gutiérrez Morales. Revisión: Amílcar Quispe Santos.
-
-### LC-GOB-01 Contexto organización y activos
-
-Objeto: ENT y LAB. Correspondencia ISO 27002: 5.2, 5.9.
-
-Procedimiento: Contrastar ficha empresarial, organigrama elaborado e inventario con documentos y entrevista; identificar separadamente las aplicaciones de laboratorio.
-
-Evidencia: Documentos recibidos y acta con fuentes.
-
-### LC-GOB-02 Documentación y responsabilidades
-
-Objeto: ENT. Correspondencia ISO 27002: 5.1, 5.2.
-
-Procedimiento: Identificar reglas de seguridad comunicadas y responsabilidades; distinguir documentos recibidos, declaración de inexistencia y solicitud sin respuesta.
-
-Evidencia: Entrevista y documentos originales disponibles.
-
-### LC-GOB-03 Propiedad y licencias
-
-Objeto: ENT y LAB. Correspondencia ISO 27002: 5.31, 5.32.
-
-Procedimiento: Registrar origen del código y licencias; examinar documentos de titularidad o contratos disponibles, sin inferir propiedad solo por tener un repositorio.
-
-Evidencia: Licencias y matriz de origen documental.
-
-### LC-GOB-04 Personas terceros y accesos
-
-Objeto: ENT. Correspondencia ISO 27002: 6.5, 6.6, 5.19.
-
-Procedimiento: Relevar incorporación/retiro, confidencialidad y terceros; inspeccionar una muestra disponible y contrastar declaración con evidencia.
-
-Evidencia: Flujo y documentación de casos autorizados.
-
-### LC-GOB-05 Datos y aplicabilidad
-
-Objeto: ENT y LAB. Correspondencia ISO 27002: 5.34, 5.31.
-
-Procedimiento: Definir datos, finalidades y criterios aplicables; relacionar cada requisito con su fuente y programa; revisar el alcance de las conclusiones.
-
-Evidencia: Matriz de criterios y mapa de datos.
-
-## Muestra y herramientas
-
-Se emplearán al menos dos titulares distintos, operaciones propias y ajenas, estados válidos e inválidos y un recorrido completo por sistema. En concurrencia se registra número de solicitudes y estado inicial/final. Las herramientas elegidas se identificarán con versión y parámetros; no se ejecutan escaneos fuera del laboratorio definido.
+Los treinta procedimientos se aplican sobre los objetos y muestras definidos en PL-03 y los criterios de PL-06. Cada resultado se documenta en su papel, con versión, evidencia, conclusión y revisión.
+
+## Programa ACC: Identidades y accesos
+Responsable: Omar Quispe Vargas. Revisor: Alex David Tola Julián.
+
+| Papel | Procedimiento y criterio | Evidencia |
+|---|---|---|
+| LC-ACC-01 | **Login y consultas.** A y B; C-01, C-04. Contrastar credenciales correctas e incorrectas; revisar sesión y consulta; ensayar CM-01 sobre el login local. | Solicitud, respuesta, sesión y referencia al código. |
+| LC-ACC-02 | **Pertenencia de recursos.** A y B; C-02. Usar dos titulares. Consultar pedido 1001/1002 y vehículos 101/201; comparar recurso propio y ajeno en ambos modos. | Matriz cuenta/recurso y respuestas de CM-02/VP-01. |
+| LC-ACC-03 | **Privilegios y operación.** A y B; C-03. Comparar comprador, titular, operador y administrador; intentar asignar un rol y registrar un paso desde un titular. | Permisos esperados, VP-02/VP-05 y registro del cambio. |
+| LC-ACC-04 | **CSRF y cierre de sesión.** A y B; C-04. Comparar mutaciones con/sin token; probar el cambio de correo por GET; cerrar sesión y repetir acceso protegido. | CM-05, VP-08, estado inicial/final y respuesta posterior. |
+| LC-ACC-05 | **Reportes y bitácora.** A y B; C-02, C-10. Consultar reportes, administración y eventos sin sesión y con cada rol pertinente; verificar denegación y contenido. | CM-07, matriz de perfiles y consultas permitidas/denegadas. |
+
+## Programa COD: Código y aplicación
+Responsable: José Luis Quispe Vargas. Revisor: Amílcar Quispe Santos.
+
+| Papel | Procedimiento y criterio | Evidencia |
+|---|---|---|
+| LC-COD-01 | **Entradas y persistencia.** A y B; C-01, C-05. Seguir una entrada desde API hasta consulta y dato persistido; revisar parametrización y validaciones con un caso controlado. | Archivo, función, commit, entrada y respuesta. |
+| LC-COD-02 | **Representación de reseñas.** A; C-06. Publicar una reseña de texto y otra con marca HTML inofensiva; recargar, observar el DOM y repetir en modo corregido. | CM-03, texto guardado, captura y resultado de representación. |
+| LC-COD-03 | **Precios y tarifas.** A y B; C-05. Cambiar precio del carrito y tarifa de paso en la petición; comparar con el valor autorizado y su total persistido. | CM-04/VP-03, petición y conciliación del importe. |
+| LC-COD-04 | **CSV y errores.** A y B; C-07, C-10. Exportar el nombre de prueba =1+1 y revisar su neutralización; provocar una entrada inválida y examinar el mensaje. | VP-06, CSV identificado y respuestas de error. |
+| LC-COD-05 | **Correcciones y manual.** A y B; C-12. Comparar la rama vulnerable con el control corregido; relacionar cada regla del manual con una prueba y su resultado. | Diferencia de código, nueva prueba y regla trazable. |
+
+## Programa SUM: Componentes y riesgos
+Responsable: Amílcar Quispe Santos. Revisor: José Luis Quispe Vargas.
+
+| Papel | Procedimiento y criterio | Evidencia |
+|---|---|---|
+| LC-SUM-01 | **Inventario técnico.** A y B; C-11. Registrar runtimes, extensiones, módulos, imágenes y acciones de integración realmente utilizados. | Versión efectiva, fuente y componente. |
+| LC-SUM-02 | **Dependencias y procedencia.** A y B; C-11. Revisar lockfile, origen de componentes y rutas de carga; distinguir módulos nativos de paquetes externos. | Inventario y lockfile del baseline. |
+| LC-SUM-03 | **Avisos aplicables.** A y B; C-11. Contrastar versiones verificadas con avisos oficiales; documentar plataforma y condición de exposición antes de atribuir CVE. | Aviso, versión y análisis de aplicabilidad. |
+| LC-SUM-04 | **Datos y configuración de entrega.** A y B; C-10, C-11. Revisar exclusiones de Git/build y uso de datos ficticios; comprobar separación de variables, sesiones y copias. | Configuración y lista de archivos examinados. |
+| LC-SUM-05 | **Reproducibilidad.** A y B; C-12. Instalar desde una copia limpia del baseline; comprobar arranque y consistencia entre manifiesto, código y pruebas. | Manifiesto, procedimiento y resultado reproducido. |
+
+## Programa DAT: Datos y recuperación
+Responsable: Jhamil Calixto Mamani Quea. Revisor: José Luis Gutiérrez Morales.
+
+| Papel | Procedimiento y criterio | Evidencia |
+|---|---|---|
+| LC-DAT-01 | **Esquemas e integridad.** A y B; C-09. Relacionar tablas, claves, restricciones y tipos de importe; contrastar registros de muestra y rechazos de valores inválidos. | Esquema y comprobación de relaciones. |
+| LC-DAT-02 | **Conciliación de operaciones.** A y B; C-05, C-09. Seguir un pedido y una recarga desde solicitud hasta detalle, existencias, saldo y movimiento. | Conciliación antes/después e identificadores. |
+| LC-DAT-03 | **Cargo único de paso.** B; C-08. Enviar dos veces el mismo evento con operador; comparar número de pasos, movimientos e importe; probar evento conflictivo. | VP-04, saldo inicial/final y conteos por event_id. |
+| LC-DAT-04 | **Copia consistente.** A y B; C-09. Generar copia identificada; conservar hash e integridad; registrar conteos y totales en el punto de copia. | Copia, manifiesto, integridad y totales. |
+| LC-DAT-05 | **Restauración y aceptación.** A y B; C-09. Restaurar en destino de práctica con procesos detenidos; comprobar datos y operaciones; medir tiempo y diferencias. | Prueba cronometrada, comparación y conclusión. |
+
+## Programa INF: Infraestructura y configuración
+Responsable: Alex David Tola Julián. Revisor: Omar Quispe Vargas.
+
+| Papel | Procedimiento y criterio | Evidencia |
+|---|---|---|
+| LC-INF-01 | **Escucha y exposición.** A y B; C-10. Identificar procesos, interfaces y puertos; comprobar que el laboratorio se vincula a loopback y requiere activación. | Configuración efectiva y pruebas de acceso. |
+| LC-INF-02 | **Raíces y archivos privados.** A y B; C-10. Examinar la raíz estática; intentar consultar esquema, base, sesión y código del servidor mediante rutas web. | Matriz de rutas y respuestas. |
+| LC-INF-03 | **Depuración y cabeceras.** A y B; C-10. Comparar debug, CSP, anti-frame y nosniff; verificar que la interfaz sigue funcionando con la política corregida. | CM-06/CM-08, VP-07/VP-08 y cabeceras. |
+| LC-INF-04 | **Configuración del ambiente.** A y B; C-10, C-11. Revisar variables, usuario de proceso y separación de datos; si se usa Compose, registrar configuración y digest efectivo. | Inventario de configuración y límites observados. |
+| LC-INF-05 | **Demostración pública.** Vista estática; C-10. Inspeccionar el build y sus rutas; comprobar que no incluye API vulnerable, SQLite, originales institucionales o secretos. | Lista de salida y comprobación de rutas excluidas. |
+
+## Programa GOB: Gobierno y documentación
+Responsable: José Luis Gutiérrez Morales. Revisor: Jhamil Calixto Mamani Quea.
+
+| Papel | Procedimiento y criterio | Evidencia |
+|---|---|---|
+| LC-GOB-01 | **Encargo y límites.** ENT y LAB; C-12. Relacionar objetivo, autorización, objetos, criterios y exclusiones con el trabajo asignado y el baseline. | Alcance, fuentes y acuerdo recibido. |
+| LC-GOB-02 | **Riesgos y cobertura.** ENT y LAB; C-12. Vincular cada riesgo con control, prueba, responsable y evidencia; comprobar cobertura y justificación de selección. | Matriz riesgo/control/programa. |
+| LC-GOB-03 | **Cambios y revisión.** A y B; C-12. Examinar commits, autoría y revisión; identificar versión anterior/corregida y evitar autoaprobación. | Historial y registro del revisor. |
+| LC-GOB-04 | **Custodia de evidencia.** ENT y LAB; C-12. Revisar identificadores, hashes, acceso y conservación; comprobar que datos sensibles no se publican con el expediente. | Índice, manifiesto y comprobación de custodia. |
+| LC-GOB-05 | **Comunicación y acciones.** ENT y LAB; C-12. Relacionar hallazgos validados, comentarios y acciones con el informe y reglas del manual; revisar responsables y plazos. | Matriz de entrega y referencias de resultados. |

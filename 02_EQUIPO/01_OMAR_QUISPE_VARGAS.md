@@ -1,46 +1,17 @@
 # Omar Quispe Vargas
 
-| Asignación | Detalle |
-|---|---|
-| Rol | Auditor líder y auditor de accesos |
-| Pareja | P2 |
-| Dominios relacionados | Coordinación y D3 |
-| Revisor principal | Alex David Tola Julián |
-| Horas previstas | 30 horas de auditoría; registrar ejecución real aparte |
-| Producto de cierre | Informe, carta de gerencia y coordinación de la entrega |
+**Función:** Identidades y accesos. **Programa:** ACC. **Revisor:** Alex David Tola Julián. **Presupuesto:** 30 horas.
 
-## Papeles a preparar
+| Papel | Trabajo asignado | Evidencia a entregar |
+|---|---|---|
+| LC-ACC-01 | Login y consultas. Contrastar credenciales correctas e incorrectas; revisar sesión y consulta; ensayar CM-01 sobre el login local. | Solicitud, respuesta, sesión y referencia al código. |
+| LC-ACC-02 | Pertenencia de recursos. Usar dos titulares. Consultar pedido 1001/1002 y vehículos 101/201; comparar recurso propio y ajeno en ambos modos. | Matriz cuenta/recurso y respuestas de CM-02/VP-01. |
+| LC-ACC-03 | Privilegios y operación. Comparar comprador, titular, operador y administrador; intentar asignar un rol y registrar un paso desde un titular. | Permisos esperados, VP-02/VP-05 y registro del cambio. |
+| LC-ACC-04 | CSRF y cierre de sesión. Comparar mutaciones con/sin token; probar el cambio de correo por GET; cerrar sesión y repetir acceso protegido. | CM-05, VP-08, estado inicial/final y respuesta posterior. |
+| LC-ACC-05 | Reportes y bitácora. Consultar reportes, administración y eventos sin sesión y con cada rol pertinente; verificar denegación y contenido. | CM-07, matriz de perfiles y consultas permitidas/denegadas. |
 
-| Código | Tema | Objeto |
-| --- | --- | --- |
-| LC-ACC-01 | Matriz de roles | A y B |
-| LC-ACC-02 | Autenticación y sesiones | A y B |
-| LC-ACC-03 | Acceso entre titulares | A y B |
-| LC-ACC-04 | Privilegios y cambios de permisos | A y B |
-| LC-ACC-05 | Trazabilidad de operaciones | A y B |
+## Entrega y defensa individual
 
-## Trabajo individual
+Cada papel identifica objetivo, criterio, objeto, versión, muestra, procedimiento, evidencia, resultado y conclusión. Explicar qué se probó, por qué se seleccionó, qué demuestra la evidencia y cuál es su límite. Conservar pruebas satisfactorias y negativas; crear hallazgos solo con resultados validados.
 
-Leer las especificaciones de ambos sistemas y el programa de su área. Antes de probar, registrar versión, rol, datos y resultado esperado. Ejecutar los casos y conservar evidencia con código EV. Comparar lo observado con el criterio y redactar la conclusión. Si existe una deficiencia comprobada, preparar la ficha y su relación con el riesgo.
-
-El procedimiento detallado y las evidencias esperadas de cada papel están en [PL-07](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md). Usar la [plantilla de cédula](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/PLANTILLA_PAPEL_DE_TRABAJO.md).
-
-## Responsabilidades de revisión
-
-Entregar los papeles al revisor indicado y resolver sus observaciones con evidencia. Declarar participación en la construcción de una función; solicitar revisión por otro integrante en ese caso. Amílcar coordina la calidad, pero no aprueba sus propios resultados como único revisor.
-
-## Qué debe poder defender
-
-1. Qué control o requisito evaluó y por qué.
-2. Qué sistema, versión, rol y muestra utilizó.
-3. Qué pasos ejecutó y dónde está la evidencia.
-4. Qué resultado obtuvo, incluso si el control funciona.
-5. Qué riesgo implica una deficiencia y cómo se verifica su corrección.
-
-Cinco papeles son una meta de cobertura, no cinco vulnerabilidades obligatorias. Evitar duplicar un mismo hallazgo por cada herramienta o capa.
-
-## Primeras tareas
-
-Revisar sus cinco procedimientos, proponer ajustes de muestra, apoyar los documentos LP/PL de su especialidad y preparar la ejecución cuando el laboratorio sea aceptado. La construcción y el despliegue se asignan a encargados designados por Omar.
-
-[Equipo](README.md) · [Inicio](../README.md)
+[Programa completo](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md) · [Planificación](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/README.md) · [Papel de trabajo](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/PLANTILLA_PAPEL_DE_TRABAJO.md)

@@ -1,6 +1,6 @@
 # Equipo auditor
 
-Asignaciones confirmadas por Omar el 26/11/2026. Cada integrante tiene cinco procedimientos previstos y participa en revisión cruzada.
+Distribución del equipo actualizada para la planificación del 07/12/2026. Cada integrante tiene cinco procedimientos previstos y participa en revisión cruzada.
 
 | Integrante | Rol | Guía individual |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Asignaciones confirmadas por Omar el 26/11/2026. Cada integrante tiene cinco pro
 
 P1: José Luis Quispe y Amílcar, código y construcción. P2: Omar y Jhamil, accesos y datos. P3: Alex y José Luis Gutiérrez, infraestructura y gobierno. Las parejas coordinan, pero las cédulas identifican a su autor y revisor.
 
-Omar integra el informe. Amílcar consolida riesgos y calidad. José Luis Quispe consolida el manual técnico con aportes de todos. Los encargados de construir las aplicaciones serán designados por Omar; esta asignación es la de auditoría.
+Omar integra el informe. Amílcar consolida riesgos y calidad. José Luis Quispe consolida el manual técnico con aportes de todos. Los laboratorios recibidos se identifican por commit; esta asignación corresponde a la auditoría.
 
 ## Forma de trabajo
 

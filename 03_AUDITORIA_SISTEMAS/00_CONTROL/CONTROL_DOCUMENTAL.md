@@ -1,6 +1,6 @@
 # Control documental del encargo
 
-Fecha de referencia del expediente: 12/11/2026. Responsable de integración: Omar Quispe Vargas. Las asignaciones de preparación y revisión son de trabajo académico, no firmas ya emitidas por los integrantes.
+Fecha de referencia del expediente: 07/12/2026. Responsable de integración: Omar Quispe Vargas. Las asignaciones de preparación y revisión son de trabajo académico, no firmas ya emitidas por los integrantes.
 
 ## Fuentes e identificación
 
@@ -20,7 +20,7 @@ ENT es empresa; LAB-A es Chiqui Market; LAB-B es VíaPass; REF es criterio exter
 
 ## Anexos y publicación
 
-La carpeta de anexos restringidos está excluida de Git. Las copias NIT/SEPREC se incorporan al registro al recibirlas. Credenciales reales y datos privados no se incluyen en PDF públicos ni en especificaciones. Se conserva la referencia de custodia para el cartapacio físico.
+La carpeta de anexos restringidos está excluida de Git. Los originales SIAT y SEPREC recibidos se custodian localmente; las síntesis públicas conservan datos institucionales y fechas. LP-02-NIT reserva la copia NIT que incorporará Omar. Credenciales reales y datos privados no se incluyen en PDF públicos ni en especificaciones. Se conserva la referencia de custodia para el cartapacio físico.
 
 ## Cambio de estructura
 
@@ -28,4 +28,4 @@ Los archivos del 18/11 se preservaron en 00_DOCUMENTACION/99_ANTECEDENTES y el a
 
 ## Regeneración
 
-Ejecutar herramientas/generar_pdfs.py con Python y las dependencias documentadas. Después de modificar contenido, revisar el PDF generado antes de reemplazar la impresión. El manifiesto de salida registra páginas y huellas para control de integridad.
+Generar Word con herramientas/generar_documentos.py --phase=LP o --phase=PL --docx-only; exportar los archivos de EXPORTAR_LP.json o EXPORTAR_PL.json mediante herramientas/exportar_word.ps1. Regenerar las aperturas con herramientas/generar_aperturas.py, actualizar el manifiesto con herramientas/registrar_documentos.py y comprobar con herramientas/verificar_expediente.py. Después de modificar contenido, revisar el PDF generado antes de reemplazar la impresión. El manifiesto de salida registra páginas y huellas para control de integridad.

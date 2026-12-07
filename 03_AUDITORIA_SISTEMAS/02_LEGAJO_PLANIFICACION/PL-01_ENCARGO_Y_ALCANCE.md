@@ -1,13 +1,34 @@
 # Objetivo y alcance del encargo
 
-Evaluar la seguridad de Chiqui Market y VíaPass y examinar la documentación del proceso de desarrollo de Ketanolab, con el propósito de identificar brechas y establecer controles de mejora.
+## Encargo académico
 
-| Objeto | Alcance |
+Entidad destinataria: Ketanolab S.R.L. Interlocutor: Roger Dante Prado Lafuente. Coordinador del equipo: Omar Quispe Vargas.
+
+Evaluar controles de seguridad de la información relacionados con el desarrollo y operación de Chiqui Market y VíaPass; documentar resultados verificables y formular acciones y reglas de desarrollo seguro.
+
+## Objetos incluidos
+
+| Objeto | Cobertura |
 |---|---|
-| ENT | Información institucional, responsabilidades, documentos y acuerdos del desarrollo |
-| LAB-A Chiqui Market | Código PHP/Laravel, usuarios, pedidos, inventario, PostgreSQL y configuración propia |
-| LAB-B VíaPass | Autorización, cuentas vehiculares, tarifas, cargos, políticas de datos y configuración observable |
+| Información institucional | Identificación, actividad, organización funcional, fuentes y responsabilidades |
+| Chiqui Market, LAB-A | Login, catálogo, compra, pedidos, reseñas, perfil, reporte, datos y configuración |
+| VíaPass, LAB-B | Login, perfiles, vehículos, recargas ficticias, tarifas, pasos, movimientos y exportación |
+| Código y ambiente | Baseline, módulos, SQL, variables, scripts, registros, copia y restauración |
+| Demostración visual | Separación del build estático respecto del laboratorio |
 
-Las técnicas comprenden entrevista, inspección documental, revisión de código y configuración y pruebas funcionales de seguridad en laboratorio. Se utilizan datos e identidades sintéticos.
+## Condiciones de ejecución
 
-La evaluación se delimita por los componentes y las versiones examinados. No comprende sistemas productivos de clientes ni infraestructura interna de los proveedores. El resultado se dirige al propietario de Ketanolab y al docente de Auditoría de Sistemas.
+Las pruebas activas se realizan sobre instalaciones locales y datos sintéticos. Se preserva la versión inicial y se utiliza un conjunto independiente para repetir los casos en modo corregido. El alcance no incorpora datos de clientes, infraestructura productiva, pagos reales o servicios no implementados.
+
+La coordinación registra las condiciones de acceso, los responsables y la recepción de documentos. Las modificaciones de alcance se acuerdan y se relacionan con el programa y el cronograma.
+
+## Productos
+
+Papeles de trabajo revisados, evidencias identificadas, hallazgos validados, matriz de riesgos, informe de auditoría, Manual de Desarrollo Seguro y plan de acción. El seguimiento relaciona cada corrección con una nueva prueba y su conclusión.
+
+## Aceptación del alcance
+
+| Función | Nombre | Firma y fecha efectiva |
+|---|---|---|
+| Coordinación de auditoría | Omar Quispe Vargas | |
+| Representación o enlace de la entidad | | |

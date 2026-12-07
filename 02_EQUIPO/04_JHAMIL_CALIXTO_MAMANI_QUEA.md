@@ -1,46 +1,17 @@
 # Jhamil Calixto Mamani Quea
 
-| Asignación | Detalle |
-|---|---|
-| Rol | Auditor de datos y continuidad |
-| Pareja | P2 |
-| Dominios relacionados | D4 y D5; datos |
-| Revisor principal | José Luis Gutiérrez Morales |
-| Horas previstas | 32 horas de auditoría; registrar ejecución real aparte |
-| Producto de cierre | Procedimientos de respaldo y recuperación |
+**Función:** Datos y recuperación. **Programa:** DAT. **Revisor:** José Luis Gutiérrez Morales. **Presupuesto:** 32 horas.
 
-## Papeles a preparar
+| Papel | Trabajo asignado | Evidencia a entregar |
+|---|---|---|
+| LC-DAT-01 | Esquemas e integridad. Relacionar tablas, claves, restricciones y tipos de importe; contrastar registros de muestra y rechazos de valores inválidos. | Esquema y comprobación de relaciones. |
+| LC-DAT-02 | Conciliación de operaciones. Seguir un pedido y una recarga desde solicitud hasta detalle, existencias, saldo y movimiento. | Conciliación antes/después e identificadores. |
+| LC-DAT-03 | Cargo único de paso. Enviar dos veces el mismo evento con operador; comparar número de pasos, movimientos e importe; probar evento conflictivo. | VP-04, saldo inicial/final y conteos por event_id. |
+| LC-DAT-04 | Copia consistente. Generar copia identificada; conservar hash e integridad; registrar conteos y totales en el punto de copia. | Copia, manifiesto, integridad y totales. |
+| LC-DAT-05 | Restauración y aceptación. Restaurar en destino de práctica con procesos detenidos; comprobar datos y operaciones; medir tiempo y diferencias. | Prueba cronometrada, comparación y conclusión. |
 
-| Código | Tema | Objeto |
-| --- | --- | --- |
-| LC-DAT-01 | Modelo e integridad de datos | A y B |
-| LC-DAT-02 | Privilegios y RLS | A y B |
-| LC-DAT-03 | Concurrencia y conciliación | A y B |
-| LC-DAT-04 | Copia y restauración | A y B |
-| LC-DAT-05 | Conservación y registros | A y B |
+## Entrega y defensa individual
 
-## Trabajo individual
+Cada papel identifica objetivo, criterio, objeto, versión, muestra, procedimiento, evidencia, resultado y conclusión. Explicar qué se probó, por qué se seleccionó, qué demuestra la evidencia y cuál es su límite. Conservar pruebas satisfactorias y negativas; crear hallazgos solo con resultados validados.
 
-Leer las especificaciones de ambos sistemas y el programa de su área. Antes de probar, registrar versión, rol, datos y resultado esperado. Ejecutar los casos y conservar evidencia con código EV. Comparar lo observado con el criterio y redactar la conclusión. Si existe una deficiencia comprobada, preparar la ficha y su relación con el riesgo.
-
-El procedimiento detallado y las evidencias esperadas de cada papel están en [PL-07](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md). Usar la [plantilla de cédula](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/PLANTILLA_PAPEL_DE_TRABAJO.md).
-
-## Responsabilidades de revisión
-
-Entregar los papeles al revisor indicado y resolver sus observaciones con evidencia. Declarar participación en la construcción de una función; solicitar revisión por otro integrante en ese caso. Amílcar coordina la calidad, pero no aprueba sus propios resultados como único revisor.
-
-## Qué debe poder defender
-
-1. Qué control o requisito evaluó y por qué.
-2. Qué sistema, versión, rol y muestra utilizó.
-3. Qué pasos ejecutó y dónde está la evidencia.
-4. Qué resultado obtuvo, incluso si el control funciona.
-5. Qué riesgo implica una deficiencia y cómo se verifica su corrección.
-
-Cinco papeles son una meta de cobertura, no cinco vulnerabilidades obligatorias. Evitar duplicar un mismo hallazgo por cada herramienta o capa.
-
-## Primeras tareas
-
-Revisar sus cinco procedimientos, proponer ajustes de muestra, apoyar los documentos LP/PL de su especialidad y preparar la ejecución cuando el laboratorio sea aceptado. La construcción y el despliegue se asignan a encargados designados por Omar.
-
-[Equipo](README.md) · [Inicio](../README.md)
+[Programa completo](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md) · [Planificación](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/README.md) · [Papel de trabajo](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/PLANTILLA_PAPEL_DE_TRABAJO.md)

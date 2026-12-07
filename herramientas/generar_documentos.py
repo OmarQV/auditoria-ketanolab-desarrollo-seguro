@@ -13,7 +13,7 @@ from docx.oxml.ns import qn
 ROOT=Path(__file__).resolve().parents[1]
 CONFIG=json.loads((ROOT/'herramientas/expediente.json').read_text(encoding='utf-8'))
 RED='C00000'
-REF=re.compile(r'\b(?:(?:LP|PL|LR|LC|EV|PT|H|RT|PA|ACC|COD|SUM|DAT|INF|GOB|R)(?:-[A-Z0-9]+)+|R\d{2,3})\b')
+REF=re.compile(r'\b(?:(?:LP|PL|LR|LC|EV|PT|H|RT|PA|ACC|COD|SUM|DAT|INF|GOB|R|C)(?:-[A-Z0-9]+)+|R\d{2,3})\b')
 
 def style_run(run,size=None,bold=False,color='000000'):
     run.font.name='Arial';run.font.bold=bold;run.font.color.rgb=RGBColor.from_string(color)
@@ -54,14 +54,18 @@ def proportions(headers):
     n=len(headers);first=headers[0].lower()
     if n==2:return [.18,.82] if first in ['referencia','marca'] else [.30,.70]
     if n==3:
+        if first=='papel':return [.18,.54,.28]
+        if first in ['código','codigo']:return [.12,.47,.41]
         if first.startswith('pregunta'):return [.39,.35,.26]
         if first=='id':return [.10,.57,.33]
         if first=='integrante':return [.49,.19,.32]
         return [.25,.39,.36]
     if n==4:
+        if first=='integrante':return [.32,.27,.17,.24]
         if first=='ambiente':return [.18,.24,.24,.34]
         return [.23,.12,.32,.33]
     if n==6:return [.07,.09,.57,.05,.05,.17]
+    if n==7:return [.32,.07,.07,.07,.07,.07,.33]
     return [1/n]*n
 
 def make_table(doc,rows):
@@ -84,7 +88,11 @@ def make_table(doc,rows):
             cell._tc.get_or_add_tcPr().append(margins)
             p=cell.paragraphs[0];p.paragraph_format.space_before=Pt(0);p.paragraph_format.space_after=Pt(1);p.paragraph_format.line_spacing=1.03
             rich(p,value,10,i==0)
+            if value=='X':
+                p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+                for run in p.runs:style_run(run,10,True,RED)
             if i==0:
+                p.paragraph_format.keep_with_next=True
                 shading=OxmlElement('w:shd');shading.set(qn('w:fill'),'193B43');cell._tc.get_or_add_tcPr().append(shading)
                 for run in p.runs:run.font.color.rgb=RGBColor(255,255,255)
         if i==0:
@@ -121,6 +129,12 @@ def development_flow(doc):
     p=doc.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER
     rich(p,'Requisitos → Diseño → Desarrollo → Pruebas → Entrega → Soporte',10,True)
 
+def audit_team(doc):
+    rows=[['Integrante','Responsabilidad','Papeles','Revisor']]
+    for entry in CONFIG['team']:
+        rows.append([entry['name'],entry['role'],'LC-'+entry['program']+'-01 a 05',entry['reviewer']])
+    make_table(doc,rows)
+
 def append_paper(doc,entry,first=True):
     set_section(doc.sections[-1] if first else doc.add_section(WD_SECTION_START.NEW_PAGE),entry['code'])
     text=(ROOT/entry['path']).read_text(encoding='utf-8')
@@ -132,6 +146,7 @@ def append_paper(doc,entry,first=True):
         if line=='[[ORGANIGRAMA]]':organigram(doc);i+=1;continue
         if line=='[[ARQUITECTURA]]':architecture(doc);i+=1;continue
         if line=='[[FLUJO_DESARROLLO]]':development_flow(doc);i+=1;continue
+        if line=='[[EQUIPO_PLAN]]':audit_team(doc);i+=1;continue
         if line.startswith('|'):
             rows=[]
             while i<len(lines) and lines[i].strip().startswith('|'):

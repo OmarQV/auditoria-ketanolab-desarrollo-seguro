@@ -1,16 +1,19 @@
-# Responsabilidades y confidencialidad
+# Responsabilidades del equipo
 
-Cada auditor registra su participación en el componente examinado y entrega su trabajo a revisión. Quien desarrolló una función no actúa como su único evaluador.
+## Asignación de funciones
 
-| Preparador | Revisor |
-|---|---|
-| Omar Quispe Vargas | Alex David Tola Julián |
-| José Luis Quispe Vargas | Jhamil Calixto Mamani Quea |
-| Amílcar Quispe Santos | Omar Quispe Vargas |
-| Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales |
-| Alex David Tola Julián | José Luis Quispe Vargas |
-| José Luis Gutiérrez Morales | Amílcar Quispe Santos |
+[[EQUIPO_PLAN]]
 
-La revisión comprueba criterio, procedimiento, evidencia y conclusión. Las observaciones se resuelven con sustento y conservan la identificación del preparador y revisor.
+## Coordinación y calidad
 
-Los documentos legales, contratos y credenciales se custodian con acceso autorizado. Las capturas y reportes excluyen secretos y datos personales que no sean necesarios para la conclusión. Los laboratorios utilizan información sintética.
+Omar controla alcance, hitos y comunicación; integra el informe y el cierre. Amílcar consolida riesgos y la revisión de trazabilidad. José Luis Quispe integra el manual técnico con los aportes de cada dominio. Cada responsable entrega sus cédulas, índice de evidencia y conclusión al revisor asignado.
+
+## Independencia de revisión
+
+La preparación y la revisión se registran por separado. Si un integrante implementó el componente examinado, la coordinación asigna su evaluación o revisión a otro miembro. Un revisor no sustituye el procedimiento ni firma una prueba que no haya comprobado.
+
+## Confidencialidad y uso de información
+
+El equipo utiliza únicamente las cuentas y datos de práctica en las comprobaciones activas. Conserva los originales institucionales bajo custodia y limita su reproducción a la finalidad del encargo. No publica cédulas personales, cookies, tokens, contraseñas reales ni copias de bases con información reservada.
+
+La comunicación de resultados identifica el objeto y la versión. Las observaciones de laboratorio no se atribuyen a producción. La aceptación de un riesgo o una acción corresponde al responsable de la entidad y queda documentada cuando se reciba.

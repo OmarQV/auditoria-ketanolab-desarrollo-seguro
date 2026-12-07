@@ -1,46 +1,17 @@
 # Alex David Tola Julián
 
-| Asignación | Detalle |
-|---|---|
-| Rol | Auditor de infraestructura y arquitectura |
-| Pareja | P3 |
-| Dominios relacionados | D3 |
-| Revisor principal | José Luis Quispe Vargas |
-| Horas previstas | 32 horas de auditoría; registrar ejecución real aparte |
-| Producto de cierre | Reglas de despliegue y configuración segura |
+**Función:** Infraestructura y configuración. **Programa:** INF. **Revisor:** Omar Quispe Vargas. **Presupuesto:** 32 horas.
 
-## Papeles a preparar
+| Papel | Trabajo asignado | Evidencia a entregar |
+|---|---|---|
+| LC-INF-01 | Escucha y exposición. Identificar procesos, interfaces y puertos; comprobar que el laboratorio se vincula a loopback y requiere activación. | Configuración efectiva y pruebas de acceso. |
+| LC-INF-02 | Raíces y archivos privados. Examinar la raíz estática; intentar consultar esquema, base, sesión y código del servidor mediante rutas web. | Matriz de rutas y respuestas. |
+| LC-INF-03 | Depuración y cabeceras. Comparar debug, CSP, anti-frame y nosniff; verificar que la interfaz sigue funcionando con la política corregida. | CM-06/CM-08, VP-07/VP-08 y cabeceras. |
+| LC-INF-04 | Configuración del ambiente. Revisar variables, usuario de proceso y separación de datos; si se usa Compose, registrar configuración y digest efectivo. | Inventario de configuración y límites observados. |
+| LC-INF-05 | Demostración pública. Inspeccionar el build y sus rutas; comprobar que no incluye API vulnerable, SQLite, originales institucionales o secretos. | Lista de salida y comprobación de rutas excluidas. |
 
-| Código | Tema | Objeto |
-| --- | --- | --- |
-| LC-INF-01 | Arquitectura y exposición | A y B |
-| LC-INF-02 | Nginx y contenedores | A |
-| LC-INF-03 | TLS y encabezados | A y B |
-| LC-INF-04 | Ambientes y configuración | A y B |
-| LC-INF-05 | Registros y actualización | A y B |
+## Entrega y defensa individual
 
-## Trabajo individual
+Cada papel identifica objetivo, criterio, objeto, versión, muestra, procedimiento, evidencia, resultado y conclusión. Explicar qué se probó, por qué se seleccionó, qué demuestra la evidencia y cuál es su límite. Conservar pruebas satisfactorias y negativas; crear hallazgos solo con resultados validados.
 
-Leer las especificaciones de ambos sistemas y el programa de su área. Antes de probar, registrar versión, rol, datos y resultado esperado. Ejecutar los casos y conservar evidencia con código EV. Comparar lo observado con el criterio y redactar la conclusión. Si existe una deficiencia comprobada, preparar la ficha y su relación con el riesgo.
-
-El procedimiento detallado y las evidencias esperadas de cada papel están en [PL-07](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md). Usar la [plantilla de cédula](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/PLANTILLA_PAPEL_DE_TRABAJO.md).
-
-## Responsabilidades de revisión
-
-Entregar los papeles al revisor indicado y resolver sus observaciones con evidencia. Declarar participación en la construcción de una función; solicitar revisión por otro integrante en ese caso. Amílcar coordina la calidad, pero no aprueba sus propios resultados como único revisor.
-
-## Qué debe poder defender
-
-1. Qué control o requisito evaluó y por qué.
-2. Qué sistema, versión, rol y muestra utilizó.
-3. Qué pasos ejecutó y dónde está la evidencia.
-4. Qué resultado obtuvo, incluso si el control funciona.
-5. Qué riesgo implica una deficiencia y cómo se verifica su corrección.
-
-Cinco papeles son una meta de cobertura, no cinco vulnerabilidades obligatorias. Evitar duplicar un mismo hallazgo por cada herramienta o capa.
-
-## Primeras tareas
-
-Revisar sus cinco procedimientos, proponer ajustes de muestra, apoyar los documentos LP/PL de su especialidad y preparar la ejecución cuando el laboratorio sea aceptado. La construcción y el despliegue se asignan a encargados designados por Omar.
-
-[Equipo](README.md) · [Inicio](../README.md)
+[Programa completo](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md) · [Planificación](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/README.md) · [Papel de trabajo](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/PLANTILLA_PAPEL_DE_TRABAJO.md)

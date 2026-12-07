@@ -1,15 +1,27 @@
-# Supervisión del plan
+# Supervisión y aprobación del plan
 
-| Aspecto | Criterio de supervisión |
-|---|---|
-| Alcance | Objetos, componentes y límites definidos |
-| Programas | Responsable, revisor, criterio y evidencia por procedimiento |
-| Laboratorios | Versión identificada y recorrido funcional reproducible |
-| Participación | Funciones de construcción y evaluación identificadas |
-| Evidencia | Fuente, suficiencia y relación con la conclusión |
-| Recursos | Esfuerzo, secuencia y disponibilidad del equipo |
-| Cierre | Hallazgos, correcciones y entregables sustentados |
+## Revisión antes de ejecutar
 
-Los cambios del plan registran fecha, solicitante, motivo, componente afectado, efecto sobre recursos y decisión del coordinador. Un cambio técnico durante las pruebas conserva el estado anterior y define los procedimientos que deben repetirse.
+| Aspecto | Comprobación | Responsable |
+|---|---|---|
+| Alcance | Coincidencia entre objetivo, objetos y permisos de prueba | Omar |
+| Riesgos y criterios | Relación de cada riesgo con un control verificable | Amílcar y responsables |
+| Programas | Procedimiento, muestra, evidencia y resultado esperado definidos | Revisor de cada dominio |
+| Recursos | Asignación de tareas y secuencia compatible con disponibilidad | Omar y equipo |
+| Ambiente | Baseline, datos y restauración identificados | Alex y Jhamil |
+| Evidencias | Identificadores, custodia y trazabilidad acordados | José Luis Gutiérrez |
+| Entrega | Cobertura del informe, manual y plan de acción | Omar y José Luis Quispe |
 
-La supervisión verifica que cada resultado esté sustentado y que los comentarios recibidos sean tratados sin alterar la evidencia original.
+## Cambios durante el encargo
+
+Una ampliación o restricción identifica el motivo, su efecto en pruebas y recursos, el responsable y la decisión de coordinación. La ausencia de evidencia no se transforma en conformidad; se documenta el efecto sobre la conclusión y la cobertura.
+
+## Registro de revisión
+
+| Función | Nombre | Firma y fecha efectiva |
+|---|---|---|
+| Preparación y coordinación | Omar Quispe Vargas | |
+| Integración de riesgos y calidad | Amílcar Quispe Santos | |
+| Revisión del programa | Revisor de cada dominio | |
+
+La ejecución comienza con alcance, acceso y programa revisados. Los papeles de campo se incorporan al legajo corriente con sus evidencias, autor, revisor y fecha real.

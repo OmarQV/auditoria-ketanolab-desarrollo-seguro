@@ -122,7 +122,7 @@
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-02_PARTICIPACION_Y_CONFIDENCIALIDAD.md",
       "code": "PL-02",
-      "title": "Responsabilidades y confidencialidad",
+      "title": "Responsabilidades del equipo",
       "author": "Todos los integrantes; integra Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
@@ -150,7 +150,7 @@
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-06_CONTROL_INTERNO.md",
       "code": "PL-06",
-      "title": "Evaluación de controles",
+      "title": "Matriz de criterios y controles",
       "author": "Responsables de los seis programas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
@@ -164,7 +164,7 @@
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-08_EQUIPO_Y_CRONOGRAMA.md",
       "code": "PL-08",
-      "title": "Equipo y secuencia de trabajo",
+      "title": "Equipo, cronograma y recursos",
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
@@ -178,14 +178,14 @@
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-10_LABORATORIO.md",
       "code": "PL-10",
-      "title": "Configuración y recepción de laboratorios",
+      "title": "Baseline y condiciones del laboratorio",
       "author": "Alex David Tola Julián José Luis Quispe Vargas y Jhamil Calixto Mamani Quea",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-11_REVISION_DEL_PLAN.md",
       "code": "PL-11",
-      "title": "Supervisión del plan",
+      "title": "Supervisión y aprobación del plan",
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     }
@@ -193,5 +193,49 @@
   "reference_date": "2026-12-07",
   "audit_reference_color": "#C00000",
   "paper_size": "LETTER",
-  "corner_code_size_pt": 14
+  "corner_code_size_pt": 14,
+  "team": [
+    {
+      "program": "ACC",
+      "name": "Omar Quispe Vargas",
+      "role": "Identidades y accesos",
+      "reviewer": "Alex David Tola Julián",
+      "hours": 30
+    },
+    {
+      "program": "COD",
+      "name": "José Luis Quispe Vargas",
+      "role": "Código y aplicación",
+      "reviewer": "Amílcar Quispe Santos",
+      "hours": 36
+    },
+    {
+      "program": "SUM",
+      "name": "Amílcar Quispe Santos",
+      "role": "Componentes y riesgos",
+      "reviewer": "José Luis Quispe Vargas",
+      "hours": 32
+    },
+    {
+      "program": "DAT",
+      "name": "Jhamil Calixto Mamani Quea",
+      "role": "Datos y recuperación",
+      "reviewer": "José Luis Gutiérrez Morales",
+      "hours": 32
+    },
+    {
+      "program": "INF",
+      "name": "Alex David Tola Julián",
+      "role": "Infraestructura y configuración",
+      "reviewer": "Omar Quispe Vargas",
+      "hours": 32
+    },
+    {
+      "program": "GOB",
+      "name": "José Luis Gutiérrez Morales",
+      "role": "Gobierno y documentación",
+      "reviewer": "Jhamil Calixto Mamani Quea",
+      "hours": 28
+    }
+  ]
 }

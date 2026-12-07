@@ -2,42 +2,34 @@
 
 ## Método de valoración
 
-Los escenarios corresponden a la planificación de riesgos. Se adopta una escala de probabilidad de 1 a 5 (rara, poco probable, posible, probable y muy probable) e impacto de 1 a 5 (limitado, menor, moderado, mayor y grave). El riesgo es P × I.
+Probabilidad e impacto se califican de 1 a 5. La probabilidad considera exposición y condiciones del escenario; el impacto considera el proceso, datos y operaciones del alcance. El nivel es P × I: 1–4 bajo, 5–9 medio, 10–16 alto y 17–25 crítico.
 
-Prioridades: 1–4 bajo; 5–9 medio; 10–16 alto; 17–25 crítico. La escala se aplica al contexto del encargo. El impacto toma la consecuencia del proceso y los datos realmente incluidos.
+La valoración previa orienta la cobertura y el esfuerzo. No constituye una conclusión sobre la efectividad de controles ni una estimación de pérdidas reales de la empresa.
 
-| ID | Objeto | Escenario | P | I | Nivel |
-| --- | --- | --- | --- | --- | --- |
-| R01 | A y B | Lectura o modificación de recursos de otro titular | 4 | 4 | 16 Alto |
-| R02 | A y B | Cambios de privilegios por una cuenta ordinaria | 3 | 5 | 15 Alto |
-| R03 | A | Pedido con precio alterado o stock inconsistente | 4 | 4 | 16 Alto |
-| R04 | B | Cargo duplicado o saldo inconsistente por concurrencia | 4 | 4 | 16 Alto |
-| R05 | A | Exposición de adjuntos privados o carga insegura | 3 | 4 | 12 Alto |
-| R06 | A y B | Componente con aviso aplicable sin tratamiento | 3 | 4 | 12 Alto |
-| R07 | A y B | Secretos accesibles en cliente o repositorio | 3 | 5 | 15 Alto |
-| R08 | A y B | Pérdida de información sin recuperación comprobada | 3 | 4 | 12 Alto |
-| R09 | A y B | Operaciones sin registros suficientes | 3 | 3 | 9 Medio |
-| R10 | ENT | Funciones y reglas de seguridad no formalizadas | 3 | 3 | 9 Medio |
-| R11 | ENT y LAB | Titularidad o licencias de código sin sustento | 3 | 3 | 9 Medio |
-| R12 | A y B | Configuración pública de prueba usada en demostración | 3 | 4 | 12 Alto |
+| ID | Objeto | Escenario de riesgo | P | I | Nivel |
+|---|---|---|---|---|---|
+| R01 | A | Manipulación de consulta para eludir autenticación | 4 | 4 | 16 Alto |
+| R02 | A y B | Consulta de pedidos o vehículos de otro titular | 4 | 4 | 16 Alto |
+| R03 | B | Elevación de privilegio y operación de rol ajeno | 3 | 5 | 15 Alto |
+| R04 | A y B | Precio o tarifa alterados por el cliente | 4 | 3 | 12 Alto |
+| R05 | A | Ejecución de contenido no confiable en una reseña | 3 | 4 | 12 Alto |
+| R06 | B | Repetición de evento con cargo duplicado | 4 | 3 | 12 Alto |
+| R07 | A y B | Cambio de datos sin verificar la solicitud del usuario | 3 | 3 | 9 Medio |
+| R08 | A y B | Exposición de reportes o información técnica | 3 | 3 | 9 Medio |
+| R09 | B | Interpretación de una entrada como fórmula CSV | 3 | 2 | 6 Medio |
+| R10 | A y B | Recuperación con datos inconsistentes o incompletos | 3 | 4 | 12 Alto |
+| R11 | A y B | Ambiente o componente sin identificación verificable | 3 | 3 | 9 Medio |
+| R12 | ENT y LAB | Resultado sin fuente, criterio o revisión trazable | 3 | 3 | 9 Medio |
 
-## Controles y procedimientos
+## Respuesta de auditoría
 
-| ID | Control a comprobar | Programa |
-| --- | --- | --- |
-| R01 | Autorización por recurso y pertenencia | ACC-03, DAT-02 |
-| R02 | Roles administrados y permisos mínimos | ACC-01, ACC-04 |
-| R03 | Cálculo y transacción en servidor | COD-01, COD-05, DAT-03 |
-| R04 | Evento único e integridad transaccional | COD-05, DAT-03 |
-| R05 | Validación y autorización de archivos | COD-03, INF-02 |
-| R06 | Inventario y revisión de dependencias | SUM-01, SUM-02 |
-| R07 | Custodia y separación de variables | SUM-03, INF-04 |
-| R08 | Copia y prueba de restauración | DAT-04 |
-| R09 | Bitácoras y seguimiento por identificador | ACC-05, INF-05 |
-| R10 | Responsabilidades y documentos aplicables | GOB-01, GOB-02 |
-| R11 | Registro de origen y acuerdos | GOB-03 |
-| R12 | Separación de ambientes y revisión de entrega | INF-03, INF-04, SUM-05 |
+| Riesgos | Control y cobertura | Programa |
+|---|---|---|
+| R01–R03 | Parametrización, pertenencia y privilegios | ACC-01/02/03 y COD-01 |
+| R04–R06 | Cálculo del servidor, salida segura y evento único | COD-02/03 y DAT-02/03 |
+| R07–R09 | CSRF, reportes, depuración, cabeceras y exportación | ACC-04/05, COD-04 e INF-03 |
+| R10 | Copia consistente y restauración conciliada | DAT-04/05 |
+| R11 | Inventario y configuración identificados | SUM-01 a 05 e INF-01 a 05 |
+| R12 | Alcance, referencias, cambios, custodia y comunicación | GOB-01 a 05 |
 
-## Actualización y riesgo residual
-
-Cada resultado validado incorpora evidencia, causa, tratamiento, responsable y prioridad revisada. El riesgo residual se valora al comprobar los controles existentes o la corrección, sin reducirlo por la sola redacción del manual.
+El riesgo residual se valora después de examinar el control o de comprobar la corrección. Una regla escrita no reduce por sí sola el riesgo observado.

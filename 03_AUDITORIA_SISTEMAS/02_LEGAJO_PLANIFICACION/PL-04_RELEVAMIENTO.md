@@ -1,22 +1,31 @@
 # Relevamiento de información
 
-| Información | Fuente | Uso |
+## Fuentes de entrada
+
+El relevamiento parte de los registros institucionales LP-02, el organigrama LP-03, el inventario LP-05, la arquitectura LP-06 y el código de referencia 93a6733. La entrevista relaciona esos soportes con responsabilidades y controles.
+
+## Instrumento de entrevista y recorrido
+
+| Tema | Pregunta de relevamiento | Soporte a contrastar |
 |---|---|---|
-| Identificación institucional | Propietario y documentos legales | Conocimiento de la empresa |
-| Servicios y funciones | Interlocutor de la empresa | Comprensión del proceso |
-| Seguridad y acuerdos | Responsables y documentos aplicables | Evaluación organizacional |
-| Código y configuración | Encargados de los laboratorios | Pruebas técnicas |
-| Datos y recuperación | Responsables técnicos | Integridad y continuidad |
+| Responsabilidad | ¿Quién define los requisitos y acepta una entrega? | Requisito y aceptación de una versión |
+| Roles | ¿Quién autoriza y revisa los permisos? | Solicitud, aprobación y revisión |
+| Desarrollo | ¿Cómo se revisa el código antes de liberarlo? | Cambio, autor y revisor |
+| Pruebas | ¿Qué resultado permite aceptar una versión? | Programa, casos y evidencia |
+| Datos | ¿Qué información es crítica y quién es su titular? | Inventario y clasificación |
+| Configuración | ¿Cómo se diferencian ambientes y variables? | Configuración efectiva |
+| Recuperación | ¿Cómo se valida que una copia sirve? | Copia y prueba de restauración |
+| Incidentes | ¿Cómo se registra una falla y su tratamiento? | Bitácora y registro de atención |
+| Terceros | ¿Qué establece el acuerdo sobre accesos y código? | Contrato y condiciones del servicio |
+| Continuidad | ¿Qué debe funcionar después de recuperar? | Operaciones y criterios de aceptación |
+| Evidencias | ¿Quién conserva y entrega los soportes? | Índice y custodia |
+| Riesgos | ¿Quién acuerda acciones y acepta riesgos? | Matriz y respuesta del responsable |
 
-## Entrevista
+## Registro de aplicación
 
-1. ¿Qué servicios presta la empresa y cómo se distribuyen las responsabilidades?
-2. ¿Qué reglas de seguridad se aplican y cómo se comunican?
-3. ¿Quién controla repositorios, cuentas, hosting y dominios?
-4. ¿Cómo se incorporan y retiran colaboradores y accesos?
-5. ¿Cómo se revisan los cambios y se aprueban las entregas?
-6. ¿Qué información de clientes se maneja y bajo qué acuerdos?
-7. ¿Qué se respalda y cómo se comprueba la recuperación?
-8. ¿Cómo se registran y atienden los incidentes?
-
-El acta identifica fecha, participantes, respuestas, documentos recibidos y acuerdos. Las declaraciones se contrastan con evidencia para evaluar el funcionamiento de los controles.
+| Campo | Registro |
+|---|---|
+| Persona y función entrevistada | |
+| Auditor y fecha real | |
+| Documentos y operaciones examinados | |
+| Soporte de respuestas y acuerdos | |
