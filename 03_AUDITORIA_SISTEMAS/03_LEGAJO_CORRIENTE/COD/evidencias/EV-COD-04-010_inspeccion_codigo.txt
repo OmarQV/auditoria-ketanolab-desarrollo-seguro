@@ -1,0 +1,12 @@
+LC-COD-04 · Inspección de código · commit 93a673361d3a254faffdac4c8fd3999271635414 · 2026-12-07T19:42:21Z
+## viapass/server.mjs (línea 16: celda CSV; líneas 103-105: exportación; línea 118: manejo de errores)
+    16	function csvCell(value){let s=String(value??'');if(!vulnerable&&/^[\s]*[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+   103	  if(path==='/api/report.csv'&&method==='GET'){
+   104	   const u=authenticated();const rows=db.prepare('SELECT c.event_id,c.station,c.charged_cents,v.plate,u.name FROM crossings c JOIN vehicles v ON v.id=c.vehicle_id JOIN users u ON u.id=c.user_id WHERE c.user_id=?').all(u.id);
+   105	   const text=[['Evento','Estación','Centavos BOB','Placa','Titular'],...rows.map(r=>Object.values(r))].map(r=>r.map(csvCell).join(',')).join('\r\n');res.writeHead(200,{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="viapass-movimientos.csv"'});return res.end(text);
+   118	 }catch(e){if(!res.headersSent)send({error:e.status?e.message:vulnerable?e.message:'No se pudo completar la operación.'},e.status||500);else res.end();}
+## chiqui-market/router.php (líneas 25-26: manejo de errores)
+    25	}catch(JsonException $e){fail('JSON inválido.');}
+    26	catch(Throwable $e){respond(['error'=>vulnerable()?$e->getMessage():'No se pudo completar la operación.'],500);}
+## chiqui-market/src/app.php (línea 128: UPDATE de perfil sin control previo de duplicado)
+   128	        $s=database()->prepare('UPDATE users SET name=?,email=? WHERE id=?');$s->execute([$name,$email,$u['id']]);event((int)$u['id'],'profile_updated','user:'.$u['id']);respond(['user'=>public_user(require_user())]);

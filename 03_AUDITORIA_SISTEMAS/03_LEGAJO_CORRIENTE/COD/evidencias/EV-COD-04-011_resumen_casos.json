@@ -1,0 +1,46 @@
+[
+  {
+    "caso": "B-04-V",
+    "csv_status": 200,
+    "celda": "\"=1+1 COD04\"",
+    "neutralizado": false
+  },
+  {
+    "caso": "A-04-V",
+    "resultados": [
+      "json_malformado: 400 {\"error\":\"JSON inválido.\"}",
+      "correo_duplicado: 500 {\"error\":\"SQLSTATE[23000]: Integrity constraint violation: 19 UNIQUE constraint failed: users.email\"}",
+      "pedido_inexistente: 404 {\"error\":\"Pedido no encontrado.\"}"
+    ]
+  },
+  {
+    "caso": "B-04e-V",
+    "resultados": [
+      "json_malformado: 400 {\"error\":\"JSON inválido.\"}",
+      "placa_duplicada: 500 {\"error\":\"UNIQUE constraint failed: vehicles.plate\"}",
+      "vehiculo_inexistente: 404 {\"error\":\"Vehículo no encontrado.\"}"
+    ]
+  },
+  {
+    "caso": "B-04-C",
+    "csv_status": 200,
+    "celda": "\"'=1+1 COD04\"",
+    "neutralizado": true
+  },
+  {
+    "caso": "A-04-C",
+    "resultados": [
+      "json_malformado: 400 {\"error\":\"JSON inválido.\"}",
+      "correo_duplicado: 500 {\"error\":\"No se pudo completar la operación.\"}",
+      "pedido_inexistente: 404 {\"error\":\"Pedido no encontrado.\"}"
+    ]
+  },
+  {
+    "caso": "B-04e-C",
+    "resultados": [
+      "json_malformado: 400 {\"error\":\"JSON inválido.\"}",
+      "placa_duplicada: 500 {\"error\":\"No se pudo completar la operación.\"}",
+      "vehiculo_inexistente: 404 {\"error\":\"Vehículo no encontrado.\"}"
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "papel": "LC-COD-05",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T19:45:34.148Z",
+  "resultados": [
+    {
+      "diferencia": "D1",
+      "modo": "vulnerable",
+      "caso": "Búsqueda de catálogo",
+      "legitima": "Miel → 1 fila",
+      "contraste": "zz%' OR 1=1 -- → 12 filas",
+      "esperado_corregido": "0 filas en el contraste"
+    },
+    {
+      "diferencia": "D2",
+      "modo": "vulnerable",
+      "caso": "Representación de reseñas",
+      "legitima": "Publicar texto → 201",
+      "contraste": "render_html = true",
+      "esperado_corregido": "render_html = false (el cliente usa textContent)"
+    },
+    {
+      "diferencia": "D3",
+      "modo": "vulnerable",
+      "caso": "Precio en checkout (producto 6)",
+      "legitima": "Sin precio → total 2800",
+      "contraste": "price_cents 1 → total 1",
+      "esperado_corregido": "total 2800"
+    },
+    {
+      "diferencia": "D6",
+      "modo": "vulnerable",
+      "caso": "Error imprevisto en LAB-A",
+      "legitima": "Pedido inexistente → 404 Pedido no encontrado.",
+      "contraste": "Correo duplicado → 500 SQLSTATE[23000]: Integrity constraint violation: 19 UNIQUE constraint failed: users.email",
+      "esperado_corregido": "Mensaje genérico"
+    },
+    {
+      "diferencia": "D4",
+      "modo": "vulnerable",
+      "caso": "Tarifa de paso (vehículo 201)",
+      "legitima": "Sin tarifa → cargo 800",
+      "contraste": "price_cents 1 → cargo 1",
+      "esperado_corregido": "cargo 800"
+    },
+    {
+      "diferencia": "D5",
+      "modo": "vulnerable",
+      "caso": "CSV con nombre =1+1 RT",
+      "legitima": "Exportación → 200",
+      "contraste": "Celda titular = \"=1+1 RT\"",
+      "esperado_corregido": "\"'=1+1 RT\""
+    },
+    {
+      "diferencia": "D6",
+      "modo": "vulnerable",
+      "caso": "Error imprevisto en LAB-B",
+      "legitima": "Vehículo inexistente → 404 Vehículo no encontrado.",
+      "contraste": "Placa duplicada → 500 UNIQUE constraint failed: vehicles.plate",
+      "esperado_corregido": "Mensaje genérico"
+    },
+    {
+      "diferencia": "D1",
+      "modo": "corregido",
+      "caso": "Búsqueda de catálogo",
+      "legitima": "Miel → 1 fila",
+      "contraste": "zz%' OR 1=1 -- → 0 filas",
+      "esperado_corregido": "0 filas en el contraste"
+    },
+    {
+      "diferencia": "D2",
+      "modo": "corregido",
+      "caso": "Representación de reseñas",
+      "legitima": "Publicar texto → 201",
+      "contraste": "render_html = false",
+      "esperado_corregido": "render_html = false (el cliente usa textContent)"
+    },
+    {
+      "diferencia": "D3",
+      "modo": "corregido",
+      "caso": "Precio en checkout (producto 6)",
+      "legitima": "Sin precio → total 2800",
+      "contraste": "price_cents 1 → total 2800",
+      "esperado_corregido": "total 2800"
+    },
+    {
+      "diferencia": "D6",
+      "modo": "corregido",
+      "caso": "Error imprevisto en LAB-A",
+      "legitima": "Pedido inexistente → 404 Pedido no encontrado.",
+      "contraste": "Correo duplicado → 500 No se pudo completar la operación.",
+      "esperado_corregido": "Mensaje genérico"
+    },
+    {
+      "diferencia": "D4",
+      "modo": "corregido",
+      "caso": "Tarifa de paso (vehículo 201)",
+      "legitima": "Sin tarifa → cargo 800",
+      "contraste": "price_cents 1 → cargo 800",
+      "esperado_corregido": "cargo 800"
+    },
+    {
+      "diferencia": "D5",
+      "modo": "corregido",
+      "caso": "CSV con nombre =1+1 RT",
+      "legitima": "Exportación → 200",
+      "contraste": "Celda titular = \"'=1+1 RT\"",
+      "esperado_corregido": "\"'=1+1 RT\""
+    },
+    {
+      "diferencia": "D6",
+      "modo": "corregido",
+      "caso": "Error imprevisto en LAB-B",
+      "legitima": "Vehículo inexistente → 404 Vehículo no encontrado.",
+      "contraste": "Placa duplicada → 500 No se pudo completar la operación.",
+      "esperado_corregido": "Mensaje genérico"
+    }
+  ]
+}

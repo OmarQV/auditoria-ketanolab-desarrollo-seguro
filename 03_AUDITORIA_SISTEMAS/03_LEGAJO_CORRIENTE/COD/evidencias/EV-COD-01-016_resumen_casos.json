@@ -1,0 +1,74 @@
+[
+  {
+    "caso": "A-01-V",
+    "sistema": "LAB-A",
+    "modo": "vulnerable",
+    "resumen": "legítima 1 fila(s); contraste 12 de 12"
+  },
+  {
+    "caso": "A-02-V",
+    "sistema": "LAB-A",
+    "modo": "vulnerable",
+    "resumen": "válido 200 (persistido=true); inválido 400 (sin cambio=true)"
+  },
+  {
+    "caso": "A-03-V",
+    "sistema": "LAB-A",
+    "modo": "vulnerable",
+    "resumen": "inválidos 409/409 sin cambio=true; válido 201, stock 32->31, pedidos 2->3"
+  },
+  {
+    "caso": "B-01-V",
+    "sistema": "LAB-B",
+    "modo": "vulnerable",
+    "resumen": "válido 201 (normalizada a LAB-C01V); inválido 400; vehículos 3->4->4"
+  },
+  {
+    "caso": "B-02-V",
+    "sistema": "LAB-B",
+    "modo": "vulnerable",
+    "resumen": "inválidos 400/400/400/400 sin cambio=true; válido 201, saldo 9800->10800"
+  },
+  {
+    "caso": "B-03-V",
+    "sistema": "LAB-B",
+    "modo": "vulnerable",
+    "resumen": "legítimo 200; contraste 401"
+  },
+  {
+    "caso": "A-01-C",
+    "sistema": "LAB-A",
+    "modo": "secure",
+    "resumen": "legítima 1 fila(s); contraste 0 de 12"
+  },
+  {
+    "caso": "A-02-C",
+    "sistema": "LAB-A",
+    "modo": "secure",
+    "resumen": "válido 200 (persistido=true); inválido 400 (sin cambio=true)"
+  },
+  {
+    "caso": "A-03-C",
+    "sistema": "LAB-A",
+    "modo": "secure",
+    "resumen": "inválidos 409/409 sin cambio=true; válido 201, stock 32->31, pedidos 2->3"
+  },
+  {
+    "caso": "B-01-C",
+    "sistema": "LAB-B",
+    "modo": "secure",
+    "resumen": "válido 201 (normalizada a LAB-C01C); inválido 400; vehículos 3->4->4"
+  },
+  {
+    "caso": "B-02-C",
+    "sistema": "LAB-B",
+    "modo": "secure",
+    "resumen": "inválidos 400/400/400/400 sin cambio=true; válido 201, saldo 9800->10800"
+  },
+  {
+    "caso": "B-03-C",
+    "sistema": "LAB-B",
+    "modo": "secure",
+    "resumen": "legítimo 200; contraste 401"
+  }
+]

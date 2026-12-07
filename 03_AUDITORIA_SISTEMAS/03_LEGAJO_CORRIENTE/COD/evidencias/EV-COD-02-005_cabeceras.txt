@@ -1,0 +1,9 @@
+== GET http://127.0.0.1:8081/ 2026-12-07T19:34:37Z
+HTTP/1.1 200 OK
+X-Lab-System: LAB-A
+== GET http://127.0.0.1:8181/ 2026-12-07T19:34:38Z
+HTTP/1.1 200 OK
+X-Lab-System: LAB-A
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+X-Frame-Options: DENY

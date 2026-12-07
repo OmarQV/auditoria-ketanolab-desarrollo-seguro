@@ -1,0 +1,54 @@
+{
+  "caso": "B-02-C",
+  "papel": "LC-COD-01",
+  "sistema": "LAB-B",
+  "modo": "secure",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T18:17:18.799Z",
+  "descripcion": "Importe válido e importes inválidos (texto, fuera de rango, decimal)",
+  "estado_inicial": {
+    "saldo": 9800,
+    "movimientos": 2
+  },
+  "invalidos": [
+    {
+      "entrada": "mil",
+      "status": 400,
+      "error": "Recarga ficticia entre Bs 10 y Bs 500."
+    },
+    {
+      "entrada": 500,
+      "status": 400,
+      "error": "Recarga ficticia entre Bs 10 y Bs 500."
+    },
+    {
+      "entrada": 50001,
+      "status": 400,
+      "error": "Recarga ficticia entre Bs 10 y Bs 500."
+    },
+    {
+      "entrada": 1000.5,
+      "status": 400,
+      "error": "Recarga ficticia entre Bs 10 y Bs 500."
+    }
+  ],
+  "tras_invalidos": {
+    "saldo": 9800,
+    "movimientos": 2
+  },
+  "valido": {
+    "status": 201,
+    "entrada": 1000
+  },
+  "tras_valido": {
+    "saldo": 10800,
+    "movimientos": 3
+  },
+  "ultimo_movimiento": [
+    {
+      "amount_cents": 1000,
+      "kind": "recarga"
+    }
+  ],
+  "resumen": "inválidos 400/400/400/400 sin cambio=true; válido 201, saldo 9800->10800"
+}

@@ -1,0 +1,24 @@
+LC-COD-03 · Inspección de código · commit 93a673361d3a254faffdac4c8fd3999271635414 · 2026-12-07T19:38:23Z
+## chiqui-market/src/app.php (líneas 97-107)
+    97	                $p=query('SELECT * FROM products WHERE id=?',[(int)($i['id']??0)])[0]??null;$qty=filter_var($i['quantity']??0,FILTER_VALIDATE_INT);
+    98	                if(!$p || !$qty || $qty<1 || $qty>20)throw new RuntimeException('Producto o cantidad inválidos.');
+    99	                // CM-04: browser-supplied price is trusted in the training branch.
+   100	                $price=vulnerable()?(int)($i['price_cents']??$p['price_cents']):(int)$p['price_cents'];
+   101	                if($price<0)throw new RuntimeException('Precio inválido.');
+   102	                $s=$db->prepare('UPDATE products SET stock=stock-? WHERE id=? AND stock>=?');$s->execute([$qty,$p['id'],$qty]);
+   103	                if($s->rowCount()!==1)throw new RuntimeException('Stock insuficiente.');
+   104	                $total+=$qty*$price;$lines[]=[$p['id'],$qty,$price];
+   105	            }
+   106	            $s=$db->prepare('INSERT INTO orders(user_id,total_cents,status,created_at) VALUES(?,?,?,?)');$s->execute([$u['id'],$total,'Confirmado',gmdate('c')]);$id=(int)$db->lastInsertId();
+   107	            foreach($lines as $line){$s=$db->prepare('INSERT INTO order_items(order_id,product_id,quantity,price_cents) VALUES(?,?,?,?)');$s->execute([$id,...$line]);}
+## chiqui-market/public/app.js (línea 28, fragmento enviado al checkout)
+items:cart.map(p=>({id:p.id,quantity:p.quantity,price_cents:p.price_cents})
+## viapass/server.mjs (líneas 90-93)
+    90	   const tariff=db.prepare('SELECT * FROM tariffs WHERE category=?').get(v.category);
+    91	   // VP-03: client tariff overrides official tariff in vulnerable mode.
+    92	   const charge=vulnerable?Number(b.price_cents??tariff.price_cents):tariff.price_cents;
+    93	   if(!Number.isSafeInteger(charge)||charge<0||charge>100000)failure('Importe inválido.');
+## viapass/public/index.html (campos del formulario de paso)
+name="event_id"
+name="station"
+name="vehicle_id"

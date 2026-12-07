@@ -1,0 +1,96 @@
+{
+  "papel": "LC-COD-02",
+  "sistema": "LAB-A",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T19:33:51.853Z",
+  "modos": [
+    {
+      "modo": "vulnerable",
+      "login_status": 200,
+      "publicadas": [
+        {
+          "id": "texto",
+          "enviado": "COD02 reseña de texto: buen producto.",
+          "status": 201
+        },
+        {
+          "id": "html_inofensivo",
+          "enviado": "COD02 <em id=\"cod02-em\">marca enfasis</em> fin",
+          "status": 201
+        },
+        {
+          "id": "marcador_dom",
+          "enviado": "COD02 <img src=\"x\" id=\"cod02-img\" onerror=\"document.body.dataset.auditProof='cod02'\">",
+          "status": 201
+        }
+      ],
+      "persistidas": [
+        {
+          "id": 2,
+          "user_id": 1,
+          "product_id": 1,
+          "body": "COD02 reseña de texto: buen producto."
+        },
+        {
+          "id": 3,
+          "user_id": 1,
+          "product_id": 1,
+          "body": "COD02 <em id=\"cod02-em\">marca enfasis</em> fin"
+        },
+        {
+          "id": 4,
+          "user_id": 1,
+          "product_id": 1,
+          "body": "COD02 <img src=\"x\" id=\"cod02-img\" onerror=\"document.body.dataset.auditProof='cod02'\">"
+        }
+      ],
+      "almacenado_igual_a_enviado": true,
+      "api_render_html": true,
+      "api_devuelve_texto_sin_cambios": true
+    },
+    {
+      "modo": "corregido",
+      "login_status": 200,
+      "publicadas": [
+        {
+          "id": "texto",
+          "enviado": "COD02 reseña de texto: buen producto.",
+          "status": 201
+        },
+        {
+          "id": "html_inofensivo",
+          "enviado": "COD02 <em id=\"cod02-em\">marca enfasis</em> fin",
+          "status": 201
+        },
+        {
+          "id": "marcador_dom",
+          "enviado": "COD02 <img src=\"x\" id=\"cod02-img\" onerror=\"document.body.dataset.auditProof='cod02'\">",
+          "status": 201
+        }
+      ],
+      "persistidas": [
+        {
+          "id": 2,
+          "user_id": 1,
+          "product_id": 1,
+          "body": "COD02 reseña de texto: buen producto."
+        },
+        {
+          "id": 3,
+          "user_id": 1,
+          "product_id": 1,
+          "body": "COD02 <em id=\"cod02-em\">marca enfasis</em> fin"
+        },
+        {
+          "id": 4,
+          "user_id": 1,
+          "product_id": 1,
+          "body": "COD02 <img src=\"x\" id=\"cod02-img\" onerror=\"document.body.dataset.auditProof='cod02'\">"
+        }
+      ],
+      "almacenado_igual_a_enviado": true,
+      "api_render_html": false,
+      "api_devuelve_texto_sin_cambios": true
+    }
+  ]
+}
