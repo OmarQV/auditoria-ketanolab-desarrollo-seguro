@@ -1,0 +1,34 @@
+{
+  "papel": "LC-COD-04",
+  "caso": "A-04-C",
+  "sistema": "LAB-A",
+  "modo": "corregido",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T19:41:54.477Z",
+  "casos": [
+    {
+      "id": "json_malformado",
+      "peticion": "PATCH /api/profile con cuerpo «{nombre:»",
+      "status": 400,
+      "cuerpo": {
+        "error": "JSON inválido."
+      }
+    },
+    {
+      "id": "correo_duplicado",
+      "peticion": "PATCH /api/profile con email de otra cuenta (lucia@example.test)",
+      "status": 500,
+      "cuerpo": {
+        "error": "No se pudo completar la operación."
+      }
+    },
+    {
+      "id": "pedido_inexistente",
+      "peticion": "GET /api/orders/999999",
+      "status": 404,
+      "cuerpo": {
+        "error": "Pedido no encontrado."
+      }
+    }
+  ]
+}

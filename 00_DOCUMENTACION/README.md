@@ -11,4 +11,4 @@ El alcance confirmado el 26/11/2026 comprende Chiqui Market como aplicación pri
 | [Fuentes](04_FUENTES_Y_CRITERIOS.md) | Referencias técnicas y metodológicas |
 | [Archivo histórico](99_ANTECEDENTES/README.md) | Estructura y propuestas anteriores |
 
-[Inicio](../README.md) · [Auditoría](../03_AUDITORIA_SISTEMAS/README.md)
+[Inicio](README.md) · [Auditoría](../03_AUDITORIA_SISTEMAS/README.md)

@@ -1,0 +1,85 @@
+{
+  "papel": "LC-COD-01",
+  "caso": "A-01 (re-ejecución)",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T19:29:57.512Z",
+  "resultados": [
+    {
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "entrada": "legitima",
+      "q": "Miel",
+      "status": 200,
+      "filas": 1,
+      "nombres": [
+        "Miel de altura"
+      ],
+      "esperado_si_parametrizada": 1
+    },
+    {
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "entrada": "contraste_amplia",
+      "q": "zz%' OR 1=1 --",
+      "status": 200,
+      "filas": 12,
+      "nombres": [
+        "Taza de cerámica",
+        "Café de los Yungas",
+        "Bolso de algodón",
+        "Miel de altura",
+        "Cuaderno artesanal",
+        "Chocolate amazónico",
+        "Maceta de barro",
+        "Granola de quinua",
+        "Vela botánica",
+        "Infusión andina",
+        "Estuche textil",
+        "Mermelada de mora"
+      ],
+      "esperado_si_parametrizada": 0
+    },
+    {
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "entrada": "contraste_anula",
+      "q": "Miel%' AND 1=0 --",
+      "status": 200,
+      "filas": 0,
+      "nombres": [],
+      "esperado_si_parametrizada": 0
+    },
+    {
+      "sistema": "LAB-A",
+      "modo": "corregido",
+      "entrada": "legitima",
+      "q": "Miel",
+      "status": 200,
+      "filas": 1,
+      "nombres": [
+        "Miel de altura"
+      ],
+      "esperado_si_parametrizada": 1
+    },
+    {
+      "sistema": "LAB-A",
+      "modo": "corregido",
+      "entrada": "contraste_amplia",
+      "q": "zz%' OR 1=1 --",
+      "status": 200,
+      "filas": 0,
+      "nombres": [],
+      "esperado_si_parametrizada": 0
+    },
+    {
+      "sistema": "LAB-A",
+      "modo": "corregido",
+      "entrada": "contraste_anula",
+      "q": "Miel%' AND 1=0 --",
+      "status": 200,
+      "filas": 0,
+      "nombres": [],
+      "esperado_si_parametrizada": 0
+    }
+  ]
+}

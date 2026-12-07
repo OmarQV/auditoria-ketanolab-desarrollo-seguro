@@ -1,0 +1,19 @@
+{
+  "caso": "B-03-V",
+  "papel": "LC-COD-01",
+  "sistema": "LAB-B",
+  "modo": "vulnerable",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T18:17:17.376Z",
+  "descripcion": "Correo legítimo y correo con sintaxis SQL en la consulta de login",
+  "legitima": {
+    "status": 200,
+    "usuario": "mateo@example.test"
+  },
+  "contraste": {
+    "status": 401,
+    "entrada": "' OR 1=1 --",
+    "error": "Correo o contraseña incorrectos."
+  },
+  "resumen": "legítimo 200; contraste 401"
+}
