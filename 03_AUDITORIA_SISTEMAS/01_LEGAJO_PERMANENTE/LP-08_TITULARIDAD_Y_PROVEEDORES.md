@@ -1,14 +1,22 @@
 # Titularidad y servicios tecnológicos
 
-| Elemento | Información de control |
-|---|---|
-| Código propio | Autoría, responsable y derechos de uso |
-| Código adaptado | Origen, commit y licencia |
-| Dependencias | Paquete, versión y condiciones de uso |
-| Recursos gráficos | Origen y autorización de uso |
-| Hosting y dominios | Titular de la cuenta y responsable operativo |
-| Información | Clasificación, finalidad y personas autorizadas |
+## Objetos y responsabilidades del alcance
 
-Chiqui Market requiere un servicio compatible con Laravel, PHP-FPM y Nginx. VíaPass utiliza la configuración accesible de Vercel y Supabase. El alcance sobre servicios gestionados corresponde a los controles que administra el cliente.
+| Objeto | Identificación | Relación de control |
+|---|---|---|
+| Repositorio documental | OmarQV/auditoria-ketanolab-desarrollo-seguro | Expediente, versiones y entregables de auditoría |
+| Repositorio de aplicaciones | Alex-David-Tola-Julian/ketanolab-apps | Código, documentación técnica y baseline |
+| Entorno local | Instalación de PHP y Node utilizada por el equipo | Configuración, acceso técnico y recuperación |
+| Demostración visual | Build estático de las aplicaciones | Separación del laboratorio y revisión de archivos publicados |
+| Datos del ejercicio | Registros y cuentas ficticias | Uso acotado a pruebas y restauración |
+| Documentos de la entidad | Certificaciones recibidas | Custodia del original y uso institucional de la información |
 
-La evaluación relaciona las capacidades efectivas del servicio con los requisitos de registros, recuperación, actualización y control de accesos. La titularidad de componentes y los derechos sobre el software se sustentan en licencias y acuerdos correspondientes.
+## Información a relacionar en la evaluación
+
+La procedencia del código se vincula con su repositorio y su historial. Las bibliotecas, módulos, imágenes y servicios se identifican por sus versiones y condiciones de uso. La titularidad del repositorio no se confunde con la propiedad contractual de software de clientes.
+
+La relación con un proveedor se examina mediante el acuerdo y el servicio realmente utilizado: responsable, acceso, soporte, tratamiento de información y cierre del vínculo. Las características de un proveedor no se presumen por la sola presencia de su nombre en una especificación.
+
+## Custodia y entrega
+
+El coordinador conserva el índice del expediente. Cada auditor identifica sus evidencias y su acceso. Los originales institucionales, cookies, credenciales y copias de base no forman parte de una demostración pública. El entregable mantiene la referencia necesaria para cotejar los documentos del encargo.

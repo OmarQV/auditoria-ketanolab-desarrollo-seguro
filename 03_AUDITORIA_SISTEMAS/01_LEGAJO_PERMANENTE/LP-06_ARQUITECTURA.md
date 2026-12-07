@@ -1,21 +1,29 @@
 # Arquitectura de las aplicaciones
 
-## Chiqui Market
+## Componentes y fronteras de confianza
 
-Navegador → HTTPS y Nginx → Laravel y PHP-FPM → PostgreSQL.
+[[ARQUITECTURA]]
 
-La aplicación administra catálogo, pedidos, inventario, archivos y bitácoras. El contenido público del catálogo se separa de los documentos privados. La base de datos y los servicios internos se aíslan del acceso directo de visitantes.
+Cada laboratorio dispone de interfaz web, servidor de aplicación, almacenamiento SQLite y registro de eventos. La solicitud del navegador es una entrada no confiable; el servidor aplica las reglas del recurso y de la operación. Las bases quedan fuera de la raíz pública.
 
-## VíaPass
+## Componentes funcionales
 
-Navegador → Next.js y Node.js → Supabase Auth y PostgreSQL.
+| Componente | Chiqui Market | VíaPass |
+|---|---|---|
+| Interfaz | Catálogo, bolsa, login, pedidos, perfil y reseñas | Saldo, vehículos, recargas ficticias, movimientos y pasos |
+| Servidor | PHP y PDO: sesión, consulta, permisos y compra | Node.js: sesión, permisos, tarifa, cargo y exportación |
+| Datos | users, products, orders, order_items, reviews y audit_events | users, vehicles, tariffs, crossings, ledger y audit_events |
+| Operación crítica | Pedido, precio y descuento de existencias | Evento único, tarifa, cargo y movimiento |
+| Perfiles | Comprador, vendedor y administrador | Titular, operador y administrador |
 
-Las consultas se autorizan según el titular y los permisos del operador. El cobro conserva la tarifa aplicada, el identificador del evento y el movimiento de saldo. La operación debe ser atómica y evitar duplicados.
+## Ambientes y acceso
 
-| Frontera | Control |
-|---|---|
-| Usuario y aplicación | Identidad, validación y autorización |
-| Aplicación y datos | Privilegios, restricciones y contexto de usuario |
-| Usuario y archivos | Acceso conforme a clasificación y pertenencia |
-| Prueba y demostración | Datos y credenciales separados |
-| Aplicación y proveedor | Configuración observable y responsabilidades definidas |
+| Ambiente | Chiqui Market | VíaPass | Datos |
+|---|---|---|---|
+| Vulnerable | 127.0.0.1:8081 | 127.0.0.1:8082 | Conjunto independiente para escenarios |
+| Corregido | 127.0.0.1:8181 | 127.0.0.1:8182 | Conjunto independiente para nuevas pruebas |
+| Demostración | Vista estática | Vista estática | Objetos ficticios en memoria del navegador |
+
+El modo se establece mediante configuración del proceso, no desde una entrada del usuario. Las operaciones vulnerables se practican exclusivamente en el equipo local. La demostración preparada para Vercel contiene archivos estáticos y no comunica con las bases ni las API de los laboratorios.
+
+Fuente: repositorio ketanolab-apps, commit 93a6733. La instalación no incluye Laravel, Next, PostgreSQL o Supabase.

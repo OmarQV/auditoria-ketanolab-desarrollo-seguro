@@ -6,52 +6,77 @@
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-00_INDICE.pdf",
       "pages": 1,
-      "sha256": "99c1e5880d48f9af84813e43606bcb1586e4515859fc5e1b3d06ef80f505348d"
+      "sha256": "55a3cf8a8db6565a5f58a30db9100f0e3b102e4590ac786526ff22770f1a170a"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-01_FICHA_INSTITUCIONAL.pdf",
       "pages": 1,
-      "sha256": "a3ecd926978f78ae14f7742b826b1adc23894d50fd8e7cba0f0d3c3bc4b9e0c3"
+      "sha256": "601cde32cfd70129f9ea540ff42ec7f945c6e469625e7690a074b704b5b3f295"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02_DOCUMENTACION_LEGAL.pdf",
       "pages": 1,
-      "sha256": "e951a9fd353c1eebe58f0c810367f600e956af17f963ad9abe4e19c6cc120c0c"
+      "sha256": "ba0fa9c1bbcef537c377666870c2a2d6d6e7d4791c63873cf3598590b4c8261b"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-NIT_ANEXO.pdf",
+      "pages": 1,
+      "sha256": "327e4c82300f23fd58343538344c205faf8dbf4b225598516e41514982d67bfd"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-SIAT_REGISTRO.pdf",
+      "pages": 1,
+      "sha256": "1dc1a39882083188229542f4164500621e3c6c444fed73f8ae47aca2db389757"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-SEPREC_REGISTRO.pdf",
+      "pages": 1,
+      "sha256": "4ad42a77750354b4266dce441945bf4ae0332e7a8ef79dbaf4c47f812af19ef3"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-03_ORGANIZACION_Y_FUNCIONES.pdf",
       "pages": 1,
-      "sha256": "e053a0185d87e5b2ed2ac7f39f98682a29dde890a1d6ac2cb48244419fd3d9ee"
+      "sha256": "c0b08d2da79b47606040770e79b906b3228a3343b1b75cdcbd41d9d54de8a2a0"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-04_SERVICIOS_Y_DESARROLLO.pdf",
       "pages": 1,
-      "sha256": "697845410f1c53a72c32e04f4fca24a10d7d556f3fed25d89493b0540a38fa61"
+      "sha256": "683b83769cef2472ea1a2cd6bab71d6aa0bf08ef39e13e2e71744694f3186e7c"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-05_INVENTARIO.pdf",
       "pages": 1,
-      "sha256": "b58d2e3d37f4fbaf6e64f49c12d0f2309dbdbc9d6a3d1ef6e6cc7f3dcf525f58"
+      "sha256": "2b791c380c290da3678dac33d74340c13ddc7dc2be468343516d1bf6afb21395"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-06_ARQUITECTURA.pdf",
       "pages": 1,
-      "sha256": "db64f457318b15fb634913953d072220c1cacb87a725902ded009067e35202d0"
+      "sha256": "0227c04ee613c001aafc55e755dec2a3b8fbe0aaa2a2ba1fbbfbdff1762f6a6f"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-07_CRITERIOS_Y_APLICABILIDAD.pdf",
       "pages": 1,
-      "sha256": "68f4c759d78d3ec5c77fd5685bd6ab8cb64a854c30789da719c48d069d916d70"
+      "sha256": "6961c2aa4ce90457434e0c9394284b5f0a66db09392d4b5738d9dc71f8d8a694"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-08_TITULARIDAD_Y_PROVEEDORES.pdf",
       "pages": 1,
-      "sha256": "1872ecd710437476e8fede3e87e240540154ffa1eecdfa48944f26e7479b9fda"
+      "sha256": "876215ab83928070c44703bde4917830b47636fe9f0182d4e716fc1f4e4806e9"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-09_ANTECEDENTES_SEGURIDAD.pdf",
       "pages": 1,
-      "sha256": "fac7baac656e07ba9c0510418716ee67e790132885bbfc41d71c2290b0bf5bfc"
+      "sha256": "2c9c65fe1eb0027cb48a6a0c7eabc7de4423ef2a05654465323ce000073ecd75"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-10_GUIA_APLICACIONES.pdf",
+      "pages": 1,
+      "sha256": "0aac61d42638ed087225600d9d871ee27ae95161c75014c6ab76378319eb92cd"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-11_ROLES_Y_PERMISOS.pdf",
+      "pages": 1,
+      "sha256": "c8d990f0cbecdb580fd5b6c0dfa3429a942d4abf8fd4893ce1d74632d8cafe43"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-00_INDICE.pdf",
@@ -115,8 +140,8 @@
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.pdf",
-      "pages": 10,
-      "sha256": "e21e6b8b4048d737be503946d8c99f87e2cfeb342aa449a297b5cda088763bf5"
+      "pages": 16,
+      "sha256": "e4cf4115df0498382a81b42b632df9aa8910fbe775c32d1f64847107b50f58e8"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/LEGAJO_PLANIFICACION.pdf",
@@ -128,52 +153,77 @@
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-00_INDICE.docx",
       "sections": 1,
-      "sha256": "4c2c844ada59399d486ff629440d6e3fba19e1b222db5ef7890ae9743016e3f2"
+      "sha256": "0cd01458918a625dfb60f078fba8cbf66e5d0c05b875ddd3451a4359b250ae1b"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-01_FICHA_INSTITUCIONAL.docx",
       "sections": 1,
-      "sha256": "2bd8b2a86a8344d9d2e61e12ca785920825d71daa08d4e7bd79535dff920f04a"
+      "sha256": "ba9568342b2c1798944dff91cf73051a44ce34e56d79c9391ef8e229ad0a7369"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02_DOCUMENTACION_LEGAL.docx",
       "sections": 1,
-      "sha256": "3675e97a7a14e7153103be10b00e54c317d043b9db5298edcc04cda7f53d2c02"
+      "sha256": "58c4e3b9f9d1352515bbac6ae1f61da4a87b19c972a269c545e570080abb9aa2"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-NIT_ANEXO.docx",
+      "sections": 1,
+      "sha256": "9aee325917cc8ce40db310e21c72cd75ec194c66dbe6014a20e10084d9547c91"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-SIAT_REGISTRO.docx",
+      "sections": 1,
+      "sha256": "91160cf7ccca56b25bbdce33703a03bb915b61225cf86a7299a1980c8d78ed8d"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-SEPREC_REGISTRO.docx",
+      "sections": 1,
+      "sha256": "a880a6c269dd89b1b85dd47cde5cb6474b763f17d13135e1bb7fd2630c593957"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-03_ORGANIZACION_Y_FUNCIONES.docx",
       "sections": 1,
-      "sha256": "e0534ed9898ca0c9d4298bd34e867fed9e541e60a8fdb89fd7599b064aebb1b2"
+      "sha256": "5c5b51e1eea7966812dd9b0cbe06c1a5fe01c26a104ac1533d8a171670be2562"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-04_SERVICIOS_Y_DESARROLLO.docx",
       "sections": 1,
-      "sha256": "eb2c208d2b561361e179fe18d24c7c28d9f333737482e2c7b8fe6272dde3ba7d"
+      "sha256": "b333d4e27a3628147dab8f9e148631a9d0d61730f52ef3acb99a6e793acbcf2b"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-05_INVENTARIO.docx",
       "sections": 1,
-      "sha256": "67cc50421f9fad36d9f9f4267a7697dcb1b8f45377fc4ce58967d5ef67ebb005"
+      "sha256": "aa90e23481e9682dd60ec922bcf6706b51d5338bd9c4b52143fa6ad8a62ef760"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-06_ARQUITECTURA.docx",
       "sections": 1,
-      "sha256": "bb19df709933f3fbf4289052e3bd6b59b0d3d4e048eeab5adf78dee4cef0ae57"
+      "sha256": "db70833b6cb889e9f4e72ac98cf07e7eb7658194a8e5d7c932367d4359cf716d"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-07_CRITERIOS_Y_APLICABILIDAD.docx",
       "sections": 1,
-      "sha256": "ed7c1b7cc49611f19dec8fe2a248a9487c7cc82edb6c08e0293949ddc545c664"
+      "sha256": "07e5718e4b2827521ab008b00000c8593f8e7dc9a6426057328d5d8bf36a4070"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-08_TITULARIDAD_Y_PROVEEDORES.docx",
       "sections": 1,
-      "sha256": "dd4f4ec8d43f298d700914b0ce08ad914979b50b11215dc1f0ae69195317adb8"
+      "sha256": "5faeddc345cca9984045f6c11cf8541043d0abe91c019422456cb35e063de0bd"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-09_ANTECEDENTES_SEGURIDAD.docx",
       "sections": 1,
-      "sha256": "01ecb2c03681ea9040cd97bf4cd119bebdc53da3e4a4c793808a3a83ef019778"
+      "sha256": "ca584ae05277352c594e8ce8a16b1f1b1a4f764a94d906abef7dd0dcebf0f14d"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-10_GUIA_APLICACIONES.docx",
+      "sections": 1,
+      "sha256": "06d2d3b4fc85b54c64a054891d7594944ba640a973f61a4a897e351d41af8b3b"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-11_ROLES_Y_PERMISOS.docx",
+      "sections": 1,
+      "sha256": "0cf64c44e7eda7b5a66f626f0df34961148728a4b91dcfe562af528c9a250bad"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-00_INDICE.docx",
@@ -237,8 +287,8 @@
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.docx",
-      "sections": 10,
-      "sha256": "295b6280d1986fbcdef3970292fcfb6285899bc48e4b5c9cd5adca17ed7a2fa0"
+      "sections": 16,
+      "sha256": "49f7b712127ebc7492dc228f455dd2f010fe214be0248248484643c545f15d4e"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/LEGAJO_PLANIFICACION.docx",

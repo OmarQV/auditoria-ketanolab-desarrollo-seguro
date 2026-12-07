@@ -1,11 +1,11 @@
 # Verificación de entregables
 
-Se prepararon veintidós documentos individuales y dos integrados en Word editable y PDF. Ambos formatos utilizan tamaño carta. El PDF se exportó desde el Word correspondiente.
+## Fase 1: Conocer
 
-La verificación controla integridad, enlaces, tamaño de papel, códigos de las esquinas, ausencia de numeración y ausencia de rutas de archivos de trabajo. Se verifican también el color rojo, la negrita y el tamaño de catorce puntos de los códigos del Word, así como su apariencia en el PDF.
+El permanente actualizado contiene quince documentos y una carátula. Su integrado ocupa dieciséis hojas tamaño carta. Se revisaron visualmente todas las hojas y se ajustaron la continuidad de párrafos y el ancho de tablas; no se separan subtítulos en hojas propias.
 
-Los documentos de impresión se simplificaron a título y contenido sustantivo. Se eliminaron bloques de control, notas editoriales, campos de seguimiento y líneas decorativas. El índice contiene referencias y documentos, sin folios.
+Los Word son editables y cada PDF se exportó desde el Word correspondiente. La verificación automática del expediente controla enlaces, integridad, tamaño carta, referencias rojas de catorce puntos en esquinas, ausencia de folios y ausencia de rutas Markdown en las hojas.
 
-Los integrados contienen diez páginas del permanente y dieciocho de planificación. Estos valores se registran únicamente para control técnico; no se imprimen como numeración en los documentos.
+El manifiesto registra veintinueve Word y veintinueve PDF: incluye el permanente actualizado y la planificación anterior, que se actualizará en el siguiente hito. El resultado actual consta en VERIFICACION.json. Las aperturas separadas conservan su registro propio y se sincronizan con los índices al cerrar la planificación.
 
-El manifiesto registra las huellas de los cuarenta y ocho entregables. El resultado de los controles automáticos está en VERIFICACION.json. Esta comprobación corresponde al formato documental, no a la ejecución de las pruebas de auditoría.
+Los certificados originales recibidos se conservan sin alteración y fuera de Git. Las síntesis públicas se cotejaron con las dos fuentes institucionales. Los resultados de esta comprobación acreditan formato y documentación; no representan ejecución de auditoría o aceptación de la entidad.

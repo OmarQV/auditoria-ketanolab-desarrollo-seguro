@@ -1,5 +1,7 @@
 # Legajo de planificación
 
+[Carátula e índice en Word y PDF](00_APERTURA/README.md).
+
 Documentos en tamaño carta. Cada papel conserva únicamente su código rojo en las esquinas superior e inferior.
 
 | Referencia | Documento | Word editable | PDF |

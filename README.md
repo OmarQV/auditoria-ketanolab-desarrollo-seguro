@@ -2,15 +2,18 @@
 
 **Chiqui Market y VíaPass** son las dos aplicaciones de referencia confirmadas para el trabajo académico. Este repositorio reúne sus especificaciones, las tareas de seis auditores y el cartapacio de auditoría. Los laboratorios utilizan datos sintéticos; la información empresarial conserva sus propias fuentes.
 
-| Información principal | Estado al 26/11/2026 |
+| Información principal | Estado al 07/12/2026 |
 |---|---|
 | Empresa destinataria | Ketanolab S.R.L. |
 | Interlocutor | Roger Dante Prado Lafuente |
 | Coordinador | Omar Quispe Vargas |
-| Aplicación principal | Chiqui Market, e-commerce Laravel/PHP |
-| Aplicación complementaria | VíaPass, peaje simulado Node.js/Supabase |
-| Documentos actuales | Diez del permanente y doce de planificación, con Word y PDF individuales e integrados |
-| Construcción y despliegue | Especificaciones listas para encargados que designará Omar |
+| Aplicación principal | Chiqui Market, PHP nativo y PDO_SQLite |
+| Aplicación complementaria | VíaPass, Node.js y node:sqlite |
+| Repositorio técnico | [ketanolab-apps](https://github.com/Alex-David-Tola-Julian/ketanolab-apps), baseline 93a6733 |
+| Documentación institucional | Certificación SIAT y certificado SEPREC recibidos; originales con custodia local |
+| NIT | 250832024 consignado en SIAT; correlativo reservado para incorporar la copia NIT |
+| Fase Conocer | Quince documentos LP, más carátula, en Word y PDF individuales e integrado |
+| Construcción y despliegue | Dos laboratorios locales disponibles; demostración estática separada |
 | Trabajo de campo | Treinta procedimientos previstos; aún sin ejecución registrada |
 | Entrega final | Informe, riesgos, correcciones verificadas y Manual de Desarrollo Seguro |
 
@@ -22,6 +25,7 @@
 | Construir el comercio electrónico | [Chiqui Market](01_SOFTWARES/01_CHIQUI_MARKET/README.md) |
 | Construir el laboratorio vehicular | [VíaPass](01_SOFTWARES/02_VIAPASS/README.md) |
 | Auditar y defender tu trabajo | [Guía individual del equipo](02_EQUIPO/README.md) |
+| Imprimir carátulas e índices | [Aperturas del cartapacio y sus legajos](03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/README.md) |
 | Imprimir el permanente | [PDF integrado](03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.pdf) |
 | Imprimir la planificación | [PDF integrado](03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/LEGAJO_PLANIFICACION.pdf) |
 | Encontrar un documento | [Índice general del cartapacio](03_AUDITORIA_SISTEMAS/00_CONTROL/INDICE_GENERAL.md) |
@@ -36,7 +40,7 @@
 02_EQUIPO/                seis guías individuales
 03_AUDITORIA_SISTEMAS/
   00_CONTROL/             índice control documental y verificación
-  01_LEGAJO_PERMANENTE/   diez documentos y sus Word y PDF integrados
+  01_LEGAJO_PERMANENTE/   quince documentos, anexos de referencia y sus Word/PDF
   02_LEGAJO_PLANIFICACION/doce documentos y sus Word y PDF integrados
   03_LEGAJO_CORRIENTE/    áreas de ejecución y plantillas
   04_LEGAJO_RESUMEN/      productos de cierre

@@ -7,7 +7,7 @@ from docx import Document
 
 ROOT=Path(__file__).resolve().parents[1]
 EXCLUDE=('99_ANTECEDENTES','04_AVANCES')
-CODE=re.compile(r'(?:LP|PL)-\d{2}')
+CODE=re.compile(r'(?:LP|PL)-(?:\d{2}(?:-[A-Z]+)?|CARATULA)')
 
 def verify():
     errors=[];checked=0;links=0;corner_codes=0
@@ -31,7 +31,7 @@ def verify():
                 if abs(page.width-612)>.1 or abs(page.height-792)>.1:errors.append(f'Not Letter: {entry["path"]} {i}')
                 text=page.extract_text() or ''
                 if len(text.strip())<100:errors.append(f'Near blank page: {entry["path"]} {i}')
-                if re.search(r'\.md\b|\bPágina\s+\d|\bFolio\s+\d|Emisión\s+\d|Versión\s+1\.0|pendiente por confirmar',text,re.I):errors.append(f'Print residue: {entry["path"]} {i}')
+                if re.search(r'\.md\b|\bPágina\s+\d|\bFolio\s+\d|Emisión del entregable\s*:?\s*\d|Versión\s+1\.0|pendiente por confirmar',text,re.I):errors.append(f'Print residue: {entry["path"]} {i}')
                 for chars in ([c for c in page.chars if c['top']<42],[c for c in page.chars if c['bottom']>750]):
                     label=''.join(c['text'] for c in chars).strip()
                     if not CODE.fullmatch(label):errors.append(f'Corner contains extra text: {entry["path"]} {i} {label!r}')

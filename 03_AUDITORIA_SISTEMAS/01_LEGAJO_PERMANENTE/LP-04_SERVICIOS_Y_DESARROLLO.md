@@ -1,15 +1,37 @@
-# Servicios y desarrollo de software
+# Servicios y modelo de negocio
 
-Ketanolab desarrolla aplicaciones y asesora proyectos tecnológicos. La seguridad del servicio comprende la protección del código, las cuentas, los datos y los ambientes utilizados durante el desarrollo y la operación.
+## Propósito en el alcance tecnológico
 
-| Etapa | Actividad y control |
+Convertir necesidades de información en soluciones de software que puedan utilizarse, mantenerse y evolucionar con controles sobre las personas, el código y los datos. Esta orientación funcional se deriva del objeto de servicios registrado de la sociedad.
+
+## Líneas de servicio
+
+| Línea | Resultado del servicio | Información y recursos relacionados |
+|---|---|---|
+| Desarrollo y adecuación de software | Aplicación y funcionalidades acordadas | Requisitos, código, pruebas y documentación |
+| Diseño e integración | Interfaces, sitios y comunicación entre componentes | Arquitectura, configuraciones y flujos de datos |
+| Seguridad y soporte | Controles, mantenimiento y resolución de incidencias | Accesos, registros y versiones |
+| Consultoría y capacitación | Orientación y transferencia de conocimientos | Acuerdos, materiales y evidencia de entrega |
+| Comercialización tecnológica | Equipos y servicios asociados al objeto social | Documentación comercial, garantías y licencias |
+
+## Modelo funcional de prestación
+
+| Componente | Descripción para el análisis |
 |---|---|
-| Requisitos | Definir funciones, datos, roles y permisos esperados |
-| Diseño | Establecer componentes, flujos y riesgos |
-| Construcción | Gestionar código, dependencias y secretos |
-| Pruebas | Revisar seguridad y funcionamiento antes de liberar |
-| Despliegue | Identificar la entrega y separar ambientes |
-| Operación | Mantener accesos, registros, parches y recuperación |
-| Entrega y mantenimiento | Transferir información autorizada y controlar cambios |
+| Necesidad atendida | Digitalización de procesos y mantenimiento de soluciones |
+| Propuesta de valor | Integrar ingeniería de software, soporte y asesoría tecnológica |
+| Actividades clave | Relevar, diseñar, desarrollar, probar, entregar y mantener |
+| Recursos de información | Código, documentación, bases, configuraciones y conocimiento técnico |
+| Interlocutores | Representación, responsables de proceso y usuarios del servicio |
+| Relación con terceros | Acuerdos, titularidad, licencias y condiciones de soporte |
+| Entregables | Software, documentación, capacitación y mantenimiento según acuerdo |
 
-Chiqui Market representa un proceso comercial con catálogo, pedidos y movimientos de inventario. VíaPass representa cuentas vehiculares, tarifas, pasos y cargos de prueba. Ambos permiten examinar la aplicación de controles a procesos concretos.
+## Proceso de desarrollo y mantenimiento
+
+[[FLUJO_DESARROLLO]]
+
+La solicitud define criterios de aceptación; el diseño identifica datos y roles; la implementación conserva su versión. Las pruebas, la entrega y el soporte mantienen responsable, resultado y referencia al cambio.
+
+Cada paso permite identificar responsable, control y documento. Su funcionamiento se determina con evidencia durante la ejecución.
+
+Fuente del objeto de servicios: LP-02-SEPREC. La secuencia de proceso es un modelo funcional de análisis.

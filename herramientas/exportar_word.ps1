@@ -1,10 +1,15 @@
-param([Parameter(Mandatory=$true)][string]$Root)
+param([Parameter(Mandatory=$true)][string]$Root, [string]$FileList)
 $ErrorActionPreference = 'Stop'
 $auditRoot = (Resolve-Path -LiteralPath $Root).Path
-$config = Get-Content -LiteralPath (Join-Path $auditRoot 'herramientas/expediente.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$files = @($config.documents | ForEach-Object { [IO.Path]::ChangeExtension((Join-Path $auditRoot $_.path), '.docx') })
-$files += Join-Path $auditRoot '03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.docx'
-$files += Join-Path $auditRoot '03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/LEGAJO_PLANIFICACION.docx'
+if ($FileList) {
+    $files = Get-Content -LiteralPath $FileList -Raw -Encoding UTF8 | ConvertFrom-Json
+}
+else {
+    $config = Get-Content -LiteralPath (Join-Path $auditRoot 'herramientas/expediente.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    $files = @($config.documents | ForEach-Object { [IO.Path]::ChangeExtension((Join-Path $auditRoot $_.path), '.docx') })
+    $files += Join-Path $auditRoot '03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.docx'
+    $files += Join-Path $auditRoot '03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/LEGAJO_PLANIFICACION.docx'
+}
 $word = $null
 try {
     $word = New-Object -ComObject Word.Application
@@ -12,6 +17,7 @@ try {
     $word.DisplayAlerts = 0
     $word.AutomationSecurity = 3
     foreach ($file in $files) {
+        if (-not [IO.Path]::IsPathRooted($file)) { $file = Join-Path $auditRoot $file }
         $resolved = [IO.Path]::GetFullPath($file)
         if (-not $resolved.StartsWith($auditRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'Document outside workspace' }
         $doc = $null

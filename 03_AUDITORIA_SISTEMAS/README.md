@@ -4,7 +4,7 @@ El expediente se presenta en orden permanente, planificación, corriente y resum
 
 | Orden | Legajo | Estado documental |
 |---|---|---|
-| 1 | [Permanente](01_LEGAJO_PERMANENTE/README.md) | Diez documentos emitidos; anexos legales por recibir |
+| 1 | [Permanente](01_LEGAJO_PERMANENTE/README.md) | Quince documentos, carátula e integrado; fuentes SIAT/SEPREC incorporadas a su registro |
 | 2 | [Planificación](02_LEGAJO_PLANIFICACION/README.md) | Doce documentos emitidos; aceptación del encargo y recepción técnica se registran al producirse |
 | 3 | [Corriente](03_LEGAJO_CORRIENTE/README.md) | Áreas y plantillas listas; sin pruebas ejecutadas |
 | 4 | [Resumen](04_LEGAJO_RESUMEN/README.md) | Índice de productos de cierre |
@@ -21,6 +21,8 @@ flowchart LR
 [Índice general](00_CONTROL/INDICE_GENERAL.md) · [Control documental](00_CONTROL/CONTROL_DOCUMENTAL.md) · [Equipo](../02_EQUIPO/README.md)
 
 ## Para imprimir
+
+Las [carátulas e índices](00_APERTURA_CARTAPACIO/README.md) están disponibles en un paquete completo y por legajo, en Word y PDF. Incluyen exclusivamente las hojas iniciales del cartapacio.
 
 Usar los Word o PDF integrados de cada legajo. Los documentos son tamaño carta y conservan solo el código en las esquinas superior e inferior. Los archivos individuales permiten reponer un documento.
 

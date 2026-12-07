@@ -48,4 +48,10 @@ desktop.ini
 01_SOFTWARES/**/storage/logs/
 __pycache__/
 *.pyc
+
+# Fuentes empresariales y referencias recibidas: custodia local
+/certificacion ketano (1).pdf
+/certificado_seprec-firmado (1).pdf
+/Portafolio_Ketanolab_ilustradofinSinnombes (1).pdf
+/Portafolio_MEDIPLUS_transcripcion.pdf
 tmp/

@@ -1,5 +1,7 @@
 # Legajo de resumen
 
+[Carátula e índice en Word y PDF](00_APERTURA/README.md).
+
 Preparado para consolidar resultados al cierre; no contiene informe final ni aceptación de la empresa.
 
 | Código | Documento | Responsable |
@@ -12,5 +14,6 @@ Preparado para consolidar resultados al cierre; no contiene informe final ni ace
 | LR-06 | Plan de acción | Cada responsable |
 | LR-07 | Correcciones y nuevas pruebas | Auditores y revisores |
 | LR-08 | Entrega y presentación | Omar |
+| LR-09 | Memorándum resumen y verificación de procedimientos | Omar y revisores |
 
 El [manual de referencia](../../00_DOCUMENTACION/03_MANUAL_DESARROLLO_SEGURO_KETANOLAB.md) sigue en borrador. Al cerrar se emitirá una versión identificada con sus cambios, fuentes y correspondencia con hallazgos.

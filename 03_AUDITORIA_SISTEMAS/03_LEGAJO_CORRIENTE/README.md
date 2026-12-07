@@ -1,5 +1,7 @@
 # Legajo corriente
 
+[Carátula e índice en Word y PDF](00_APERTURA/README.md).
+
 Esta carpeta está preparada para la ejecución. Aún no contiene pruebas realizadas ni hallazgos confirmados sobre Chiqui Market o VíaPass.
 
 | Área | Responsable | Cobertura |

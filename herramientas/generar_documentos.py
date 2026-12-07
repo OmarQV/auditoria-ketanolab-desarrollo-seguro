@@ -32,9 +32,9 @@ def setup_doc():
     doc=Document()
     for border in list(doc.styles.element.iter(qn('w:pBdr'))):
         border.getparent().remove(border)
-    for name,size,bold in [('Normal',11,False),('Title',16,True),('Heading 1',12,True),('Heading 2',11,True)]:
+    for name,size,bold in [('Normal',11,False),('Title',19,True),('Heading 1',12.5,True),('Heading 2',11,True)]:
         st=doc.styles[name];st.font.name='Arial';st.font.size=Pt(size);st.font.bold=bold;st.font.color.rgb=RGBColor(0,0,0)
-        st.paragraph_format.space_after=Pt(6);st.paragraph_format.line_spacing=1.08
+        st.paragraph_format.space_after=Pt(7);st.paragraph_format.line_spacing=1.12
         if name!='Normal':st.paragraph_format.keep_with_next=True;st.paragraph_format.space_before=Pt(9 if name!='Title' else 0)
     doc.core_properties.author='Equipo de auditoría'
     doc.core_properties.created=datetime.now(timezone.utc);doc.core_properties.modified=datetime.now(timezone.utc)
@@ -57,8 +57,10 @@ def proportions(headers):
         if first.startswith('pregunta'):return [.39,.35,.26]
         if first=='id':return [.10,.57,.33]
         if first=='integrante':return [.49,.19,.32]
-        return [.24,.38,.38]
-    if n==4:return [.23,.12,.32,.33]
+        return [.25,.39,.36]
+    if n==4:
+        if first=='ambiente':return [.18,.24,.24,.34]
+        return [.23,.12,.32,.33]
     if n==6:return [.07,.09,.57,.05,.05,.17]
     return [1/n]*n
 
@@ -81,9 +83,10 @@ def make_table(doc,rows):
                 node=OxmlElement('w:'+key);node.set(qn('w:w'),val);node.set(qn('w:type'),'dxa');margins.append(node)
             cell._tc.get_or_add_tcPr().append(margins)
             p=cell.paragraphs[0];p.paragraph_format.space_before=Pt(0);p.paragraph_format.space_after=Pt(1);p.paragraph_format.line_spacing=1.03
-            rich(p,value,9.5,i==0)
+            rich(p,value,10,i==0)
             if i==0:
-                shading=OxmlElement('w:shd');shading.set(qn('w:fill'),'E9ECEF');cell._tc.get_or_add_tcPr().append(shading)
+                shading=OxmlElement('w:shd');shading.set(qn('w:fill'),'193B43');cell._tc.get_or_add_tcPr().append(shading)
+                for run in p.runs:run.font.color.rgb=RGBColor(255,255,255)
         if i==0:
             repeat=OxmlElement('w:tblHeader');t.rows[0]._tr.get_or_add_trPr().append(repeat)
         t.rows[i]._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
@@ -91,10 +94,32 @@ def make_table(doc,rows):
     return t
 
 def organigram(doc):
-    p=doc.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;rich(p,'Dirección y relación con clientes',11,True);p.paragraph_format.keep_with_next=True
-    p=doc.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;rich(p,'↓',14);p.paragraph_format.keep_with_next=True
-    t=make_table(doc,[['Desarrollo de software','Infraestructura y operación','Administración y comercial']])
-    for cell in t.rows[0].cells:cell.paragraphs[0].alignment=WD_ALIGN_PARAGRAPH.CENTER
+    diagram_row(doc,['Representación legal\nPedro Teran Gezn y Roger Dante Prado Lafuente'])
+    diagram_arrow(doc)
+    diagram_row(doc,['Dirección y coordinación de proyectos'])
+    diagram_arrow(doc)
+    diagram_row(doc,['Desarrollo de software','Calidad y seguridad','Operación y soporte','Administración y clientes'])
+
+def diagram_row(doc,labels):
+    t=make_table(doc,[labels])
+    for column in t.columns:column.width=Inches(7.1/len(labels))
+    for cell in t.rows[0].cells:
+        cell.width=Inches(7.1/len(labels))
+        cell.paragraphs[0].alignment=WD_ALIGN_PARAGRAPH.CENTER
+        cell.paragraphs[0].paragraph_format.space_before=Pt(7)
+        cell.paragraphs[0].paragraph_format.space_after=Pt(7)
+    return t
+
+def diagram_arrow(doc):
+    p=doc.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;rich(p,'↓',16);p.paragraph_format.keep_with_next=True;p.paragraph_format.space_after=Pt(2)
+
+def architecture(doc):
+    diagram_row(doc,['LAB-A - Chiqui Market\nNavegador → PHP/PDO → SQLite\nPedidos, productos y reseñas','LAB-B - VíaPass\nNavegador → Node.js → SQLite\nVehículos, pasos y movimientos'])
+    p=doc.add_paragraph();rich(p,'Demostración visual: HTML, CSS y JavaScript estáticos, con estado ficticio en el navegador.',10)
+
+def development_flow(doc):
+    p=doc.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+    rich(p,'Requisitos → Diseño → Desarrollo → Pruebas → Entrega → Soporte',10,True)
 
 def append_paper(doc,entry,first=True):
     set_section(doc.sections[-1] if first else doc.add_section(WD_SECTION_START.NEW_PAGE),entry['code'])
@@ -105,6 +130,8 @@ def append_paper(doc,entry,first=True):
         line=lines[i].strip()
         if not line:i+=1;continue
         if line=='[[ORGANIGRAMA]]':organigram(doc);i+=1;continue
+        if line=='[[ARQUITECTURA]]':architecture(doc);i+=1;continue
+        if line=='[[FLUJO_DESARROLLO]]':development_flow(doc);i+=1;continue
         if line.startswith('|'):
             rows=[]
             while i<len(lines) and lines[i].strip().startswith('|'):
@@ -112,8 +139,14 @@ def append_paper(doc,entry,first=True):
                 if not all(re.fullmatch(r':?-+:?',c.replace(' ','')) for c in cells):rows.append(cells)
                 i+=1
             make_table(doc,rows);continue
-        if line.startswith('# '):p=doc.add_paragraph(style='Title');rich(p,line[2:],16,True);i+=1;continue
-        if line.startswith('## '):p=doc.add_paragraph(style='Heading 1');rich(p,line[3:],12,True);i+=1;continue
+        if line.startswith('# '):
+            p=doc.add_paragraph(style='Title');rich(p,line[2:],19,True)
+            for run in p.runs:run.font.color.rgb=RGBColor.from_string('193B43')
+            i+=1;continue
+        if line.startswith('## '):
+            p=doc.add_paragraph(style='Heading 1');rich(p,line[3:],12.5,True)
+            for run in p.runs:run.font.color.rgb=RGBColor.from_string('193B43')
+            i+=1;continue
         if line.startswith('### '):p=doc.add_paragraph(style='Heading 2');rich(p,line[4:],11,True);i+=1;continue
         if re.match(r'^\d+\.\s',line) or line.startswith('- '):p=doc.add_paragraph();rich(p,line);i+=1;continue
         parts=[line];i+=1
@@ -122,22 +155,31 @@ def append_paper(doc,entry,first=True):
         p=doc.add_paragraph();rich(p,' '.join(parts))
         if line.startswith(('Responsable:','Objeto:','Procedimiento:')):p.paragraph_format.keep_with_next=True
 
-def build_docx():
+def build_docx(phase=None):
     outputs=[]
     for entry in CONFIG['documents']:
+        if phase and not entry['code'].startswith(phase+'-'):continue
         doc=setup_doc();append_paper(doc,entry);doc.core_properties.title=entry['title']
         target=(ROOT/entry['path']).with_suffix('.docx');doc.save(target);outputs.append(str(target))
     for leg,name in [('01_LEGAJO_PERMANENTE','LEGAJO_PERMANENTE'),('02_LEGAJO_PLANIFICACION','LEGAJO_PLANIFICACION')]:
+        code='LP' if leg.startswith('01_') else 'PL'
+        if phase and code!=phase:continue
         doc=setup_doc()
-        for i,entry in enumerate(e for e in CONFIG['documents'] if e['legajo']==leg):append_paper(doc,entry,i==0)
+        from generar_aperturas import cover
+        cover(doc,code,'LEGAJO PERMANENTE' if code=='LP' else 'LEGAJO DE PLANIFICACIÓN',True)
+        for entry in (e for e in CONFIG['documents'] if e['legajo']==leg):append_paper(doc,entry,False)
         doc.core_properties.title=name.replace('_',' ').capitalize()
         target=ROOT/'03_AUDITORIA_SISTEMAS'/leg/(name+'.docx');doc.save(target);outputs.append(str(target))
     return outputs
 
 def main():
-    outputs=build_docx();print(json.dumps({'docx_created':len(outputs)}),flush=True)
+    phase=next((arg.split('=',1)[1] for arg in sys.argv if arg.startswith('--phase=')),None)
+    if phase not in (None,'LP','PL'):raise ValueError('Phase must be LP or PL')
+    outputs=build_docx(phase);print(json.dumps({'docx_created':len(outputs)}),flush=True)
+    filelist=ROOT/'03_AUDITORIA_SISTEMAS/00_CONTROL'/('EXPORTAR_'+(phase or 'TODOS')+'.json')
+    filelist.write_text(json.dumps([Path(p).relative_to(ROOT).as_posix() for p in outputs],ensure_ascii=False,indent=2),encoding='utf-8')
     if '--docx-only' not in sys.argv:
-        subprocess.run(['powershell.exe','-NoProfile','-File',str(ROOT/'herramientas/exportar_word.ps1'),'-Root',str(ROOT)],check=True)
+        subprocess.run(['powershell.exe','-NoProfile','-File',str(ROOT/'herramientas/exportar_word.ps1'),'-Root',str(ROOT),'-FileList',str(filelist)],check=True)
         from registrar_documentos import main as register
         register()
 

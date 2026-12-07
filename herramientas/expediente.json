@@ -22,16 +22,37 @@
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-NIT_ANEXO.md",
+      "code": "LP-02-NIT",
+      "title": "NIT",
+      "author": "Omar Quispe Vargas",
+      "legajo": "01_LEGAJO_PERMANENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-SIAT_REGISTRO.md",
+      "code": "LP-02-SIAT",
+      "title": "Registro tributario",
+      "author": "Omar Quispe Vargas",
+      "legajo": "01_LEGAJO_PERMANENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-SEPREC_REGISTRO.md",
+      "code": "LP-02-SEPREC",
+      "title": "Registro de comercio",
+      "author": "Omar Quispe Vargas",
+      "legajo": "01_LEGAJO_PERMANENTE"
+    },
+    {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-03_ORGANIZACION_Y_FUNCIONES.md",
       "code": "LP-03",
-      "title": "Organización funcional de referencia",
+      "title": "Organización y funciones",
       "author": "José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-04_SERVICIOS_Y_DESARROLLO.md",
       "code": "LP-04",
-      "title": "Servicios y desarrollo de software",
+      "title": "Servicios y modelo de negocio",
       "author": "José Luis Quispe Vargas y José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
@@ -68,6 +89,20 @@
       "code": "LP-09",
       "title": "Antecedentes del encargo",
       "author": "Omar Quispe Vargas y Alex David Tola Julián",
+      "legajo": "01_LEGAJO_PERMANENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-10_GUIA_APLICACIONES.md",
+      "code": "LP-10",
+      "title": "Guía de uso de las aplicaciones",
+      "author": "Equipo de auditoría",
+      "legajo": "01_LEGAJO_PERMANENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-11_ROLES_Y_PERMISOS.md",
+      "code": "LP-11",
+      "title": "Roles y permisos de las aplicaciones",
+      "author": "Equipo de auditoría",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
@@ -155,7 +190,7 @@
       "legajo": "02_LEGAJO_PLANIFICACION"
     }
   ],
-  "reference_date": "2026-11-12",
+  "reference_date": "2026-12-07",
   "audit_reference_color": "#C00000",
   "paper_size": "LETTER",
   "corner_code_size_pt": 14
