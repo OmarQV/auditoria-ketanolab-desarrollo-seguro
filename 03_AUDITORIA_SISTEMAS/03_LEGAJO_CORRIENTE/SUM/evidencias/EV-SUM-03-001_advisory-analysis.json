@@ -1,0 +1,148 @@
+{
+  "evidence_id": "EV-SUM-03-001",
+  "title": "Fuentes y análisis de aplicabilidad de avisos para LAB-A y LAB-B",
+  "prepared_at": "2026-12-07T19:23:53-04:00",
+  "author": "Amílcar Quispe Santos",
+  "assessment_date": "2026-12-07",
+  "baseline": {
+    "repository": "ketanolab-apps",
+    "branch": "main",
+    "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+    "working_tree_clean": true
+  },
+  "observed_runtime": {
+    "host": {
+      "os": "Windows",
+      "architecture": "AMD64"
+    },
+    "lab_a": {
+      "php_executable": "C:\\xampp\\php\\php.exe",
+      "php_version": "8.2.12",
+      "php_ini": "C:\\xampp\\php\\php.ini",
+      "query_sapi": "cli",
+      "php_int_size_bytes": 8,
+      "session_save_handler": "files",
+      "session_upload_progress_enabled": true,
+      "session_auto_start": false,
+      "pdo_sqlite_version": "3.39.2"
+    },
+    "lab_b": {
+      "node_version": "v24.23.0",
+      "node_architecture": "x64",
+      "embedded_sqlite_version": "3.54.1"
+    },
+    "execution_note": "Version/configuration queries only; no application server or container was started."
+  },
+  "local_source_evidence": [
+    {
+      "file": "ketanolab-apps/scripts/lab.mjs",
+      "lines": "9,18",
+      "sha256": "69044b860bbc9d90d026191c31b372e5f885a4a709d4ba9f51aa8fb23598af2b",
+      "observation": "Selects C:/xampp/php/php.exe when present on Windows and launches PHP with -S."
+    },
+    {
+      "file": "ketanolab-apps/apps/chiqui-market/router.php",
+      "lines": "15-16",
+      "sha256": "da26099683fbe29e78d6a8489a2e8206ca205702a9824112a508676400a0db44",
+      "observation": "Sets a local session path and calls session_start(); creates CSRF state."
+    },
+    {
+      "file": "ketanolab-apps/apps/chiqui-market/src/app.php",
+      "lines": "51,56,74,76",
+      "sha256": "c4013772ef6da59229b97c9803a10d2100f8db27b4c2b644c56cdef5c9633698",
+      "observation": "Session reads uid/csrf; login stores database user id and random CSRF token; JSON body helper reads php://input to EOF. No file-upload handling was found in the reviewed app paths."
+    },
+    {
+      "file": "ketanolab-apps/apps/viapass/server.mjs",
+      "lines": "1,18",
+      "sha256": "a76502adc366b9135295363e0f49a489c7c8e88159e1eb2b414e808603819a10",
+      "observation": "Imports node:http and creates an HTTP server; reviewed paths do not import node:https/node:http2 or use HTTP/2 file-response APIs."
+    }
+  ],
+  "advisories": [
+    {
+      "id": "CVE-2026-126714",
+      "alias": "GHSA-fm2m-fjf5-v3cp",
+      "component": "PHP ext-session files save handler",
+      "source_type": "PHP project security advisory",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp",
+      "release_announcement_url": "https://www.php.net/releases/8_2_36.php",
+      "published": "2026-11-19",
+      "affected": "PHP < 8.2.36",
+      "fixed": "PHP 8.2.36",
+      "condition": "File session update interrupted after partial overwrite, combined with attacker influence over stored session data; impact can depend on a suitable application deserialization gadget.",
+      "application_evidence": "PHP 8.2.12 and files handler observed; upload_progress enabled. App session values inspected are database uid and random CSRF. Upload-progress write timing, attacker-controlled session contents, interrupted write and gadget availability were not tested.",
+      "conclusion": "Applicable to observed PHP component/version/backend; application exploitability not established."
+    },
+    {
+      "id": "CVE-2026-129289",
+      "alias": "GHSA-qc49-hpvq-g2w6",
+      "component": "PHP-FPM/LSAPI request lifecycle",
+      "source_type": "PHP project security advisory",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-qc49-hpvq-g2w6",
+      "published": "2026-11-19",
+      "affected": "PHP < 8.2.36 and specified later branches; vulnerable path requires FPM/LSAPI persistent backend behavior",
+      "fixed": "PHP 8.2.36",
+      "application_evidence": "Observed launcher invokes PHP -S (cli-server), not FPM/LSAPI. The reviewed JSON body helper reads php://input fully.",
+      "conclusion": "Not applicable to the observed native route; other deployment modes were not assessed."
+    },
+    {
+      "id": "CVE-2026-129481",
+      "alias": "GHSA-g3vh-838c-65v7",
+      "component": "PHP ext-session",
+      "source_type": "PHP project security advisory",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7",
+      "published": "2026-11-19",
+      "affected": "PHP >= 8.3.0 and < 8.3.37, with specified 8.4/8.5 ranges",
+      "fixed": "8.3.37, 8.4.28, 8.5.13",
+      "application_evidence": "Observed LAB-A runtime is PHP 8.2.12; advisory states PHP 8.2 does not contain the affected field.",
+      "conclusion": "Not applicable to the observed PHP version."
+    },
+    {
+      "id": "CVE-2026-123864",
+      "component": "Node.js HTTPS/TLS and HTTP parser",
+      "source_type": "Node.js Project security release",
+      "url": "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases",
+      "release_announcement_url": "https://nodejs.org/en/blog/release/v24.22.3",
+      "published": "2026-11-11",
+      "fixed_release": "Node.js v24.22.3",
+      "condition": "HTTPS/TLS re-entrant parser path; the advisory explicitly says cleartext node:http is not affected.",
+      "application_evidence": "LAB-B uses node:http createServer; no TLS/HTTPS server observed; installed version v24.23.0.",
+      "conclusion": "Not applicable to the observed cleartext HTTP server."
+    },
+    {
+      "id": "CVE-2026-123874",
+      "component": "Node.js HTTP/2",
+      "source_type": "Node.js Project security release",
+      "url": "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases",
+      "release_announcement_url": "https://nodejs.org/en/blog/release/v24.22.3",
+      "published": "2026-11-11",
+      "fixed_release": "Node.js v24.22.3",
+      "condition": "HTTP/2 server serving files through respondWithFile() or respondWithFD().",
+      "application_evidence": "LAB-B imports node:http and creates an HTTP/1 server; reviewed application sources contain no node:http2 or HTTP/2 file-response APIs; installed version v24.23.0.",
+      "conclusion": "Not applicable to the observed server/API."
+    },
+    {
+      "id": "CVE-2026-119586",
+      "component": "SQLite command-line shell",
+      "source_type": "NVD record; disclosure source VulnCheck, not SQLite vendor advisory",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119586",
+      "published": "2026-10-30",
+      "affected": "SQLite CLI through 3.54.1, .recover output used as sqlite3 shell input",
+      "condition": "The CLI .recover output can emit attacker-planted dot commands; scenario requires use of the command-line shell and its output.",
+      "application_evidence": "LAB-A uses PDO_SQLite 3.39.2; LAB-B uses embedded node:sqlite SQLite 3.54.1. No SQLite CLI or .recover use was found in reviewed app routes.",
+      "conclusion": "Not applicable to the embedded SQLite APIs observed; version match alone is insufficient."
+    },
+    {
+      "id": "SQLite-3.54.1-32-bit-heap-buffer-overflow",
+      "component": "SQLite library builds",
+      "source_type": "SQLite project release history",
+      "url": "https://www.sqlite.org/changes.html",
+      "published": "2026-10-16",
+      "affected_condition": "The 3.54.1 release note says the heap-buffer overflow was fixed and 64-bit builds are not affected.",
+      "application_evidence": "Host AMD64; PHP_INT_SIZE is 8; Node process.arch is x64. LAB-A SQLite is 3.39.2; LAB-B SQLite is 3.54.1.",
+      "conclusion": "Not applicable by architecture to the observed 64-bit native processes; other architectures were not assessed."
+    }
+  ],
+  "scope_limit": "Targeted advisory applicability review as of 2026-12-07, not an exhaustive CVE inventory or exploitability test. No server, container, exploit, or destructive test was run."
+}

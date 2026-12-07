@@ -1,0 +1,124 @@
+{
+  "evidence_id": "EV-SUM-05-001",
+  "title": "Reproducción de instalación, chequeos, pruebas y preview del baseline",
+  "prepared_at": "2026-12-07T19:41:24-04:00",
+  "author": "Amílcar Quispe Santos",
+  "assessment_date": "2026-12-07",
+  "baseline": {
+    "repository": "ketanolab-apps",
+    "branch": "main",
+    "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+    "working_tree_clean_before_execution": true,
+    "working_tree_clean_after_execution": true,
+    "captured_at": "2026-12-07T23:37:57.963Z",
+    "manifest_sha256": "ffc5920bad9dff54f7efb70742f1f43a6cb9133bd4b501aecbb6c80fdf27a0f3"
+  },
+  "environment": {
+    "os": "Windows",
+    "architecture": "AMD64",
+    "node": "v24.23.0",
+    "node_engine_requirement": ">=24.0.0 <25",
+    "node_sqlite": "3.54.1",
+    "php": "8.2.12",
+    "php_pdo_sqlite": true,
+    "php_sqlite": "3.39.2"
+  },
+  "inputs": [
+    {
+      "file": "package.json",
+      "sha256": "672c7d7d42a965b4da0d0bf4818e6a82417382e542430b325a7663204a15bba5",
+      "observation": "Declares the Node engine range and check, test, baseline and preview build scripts."
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "a499f2430fb845d634c16adbc5cd652cc839f5d1aab579a96525e2b57558fce9",
+      "observation": "Lockfile contains the root package and no external npm packages."
+    },
+    {
+      "file": "tests/labs.test.mjs",
+      "sha256": "29be43db96f8f0774d80214c90c7d3add5ecdf273b4a52d92436008c3ed35105",
+      "observation": "Starts both applications on ephemeral loopback ports for vulnerable and secure mode tests, uses temporary databases, and includes guard/preview checks."
+    },
+    {
+      "file": "scripts/check.mjs",
+      "sha256": "03c9b120a77a4ccd6ce92f5f72de8848dab25d969625094ea451487532c83a0c",
+      "observation": "Source inspected for the syntax and local-link check."
+    },
+    {
+      "file": "scripts/build-preview.mjs",
+      "sha256": "b0a655bd3bc2258a81cb859cc5b0ddda75ea48fef8c9928f40c851dd9b0a5c75",
+      "observation": "Source inspected for the static preview build."
+    },
+    {
+      "file": "apps/chiqui-market/router.php",
+      "sha256": "da26099683fbe29e78d6a8489a2e8206ca205702a9824112a508676400a0db44",
+      "observation": "Baseline manifest hash for the PHP test route."
+    },
+    {
+      "file": "apps/viapass/server.mjs",
+      "sha256": "a76502adc366b9135295363e0f49a489c7c8e88159e1eb2b414e808603819a10",
+      "observation": "Baseline manifest hash for the Node test server."
+    }
+  ],
+  "commands": [
+    {
+      "command": "npm run baseline",
+      "exit_code": 0,
+      "result": "Generated artifacts/baselines/2026-12-07T23-37-58-397Z.json for the clean baseline."
+    },
+    {
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "exit_code": 0,
+      "result": "Completed successfully; no third-party npm dependencies are declared."
+    },
+    {
+      "command": "npm ls --depth=0",
+      "exit_code": 0,
+      "result": "Empty dependency tree."
+    },
+    {
+      "command": "npm run check",
+      "exit_code": 0,
+      "result": "Syntax and local Markdown links reported correct."
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "tests": 44,
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 4830.8163,
+      "result": "Both labs and modes passed; local test servers used ephemeral 127.0.0.1 ports."
+    },
+    {
+      "command": "npm run build:preview",
+      "exit_code": 0,
+      "result": "Static preview build completed."
+    }
+  ],
+  "preview_output": {
+    "directory": "dist/",
+    "file_count": 28,
+    "forbidden_extensions_or_server_files_found": 0,
+    "checked": [
+      ".php",
+      ".sqlite",
+      ".sql",
+      "server.mjs"
+    ]
+  },
+  "post_execution_checks": {
+    "git_status_short_empty": true,
+    "tracked_files_unchanged": true,
+    "ignored_outputs_created_then_removed_with_temporary_clone": [
+      "artifacts/baselines/2026-12-07T23-37-58-397Z.json",
+      "runtime/tests/",
+      "dist/"
+    ],
+    "listeners_on_native_lab_ports_8081_8082_8181_8182": 0,
+    "node_processes_referencing_temporary_copy": 0,
+    "original_technical_repository_modified": false
+  },
+  "scope_limit": "Reproduced on the recorded Windows AMD64 host only. npm ci does not pin/install PHP, Node.js or native SQLite runtimes. No Docker image, cross-platform environment or remote deployment was tested."
+}
