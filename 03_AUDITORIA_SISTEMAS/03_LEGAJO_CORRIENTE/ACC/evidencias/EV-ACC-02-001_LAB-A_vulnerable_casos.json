@@ -1,0 +1,1008 @@
+{
+  "at": "2026-12-07T21:26:53.366Z",
+  "system": "LAB-A",
+  "mode": "vulnerable",
+  "base": "http://127.0.0.1:50620",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "baseline": "EV-ACC-01-001",
+  "script": "EV-ACC-01-002",
+  "cases": [
+    {
+      "case": "A-R1",
+      "scenario": "Anónimo consulta recurso existente",
+      "principal": "sin sesión",
+      "resource": "/api/orders/1001",
+      "expected": {
+        "status": 401,
+        "owner": null
+      },
+      "observed": {
+        "status": 401,
+        "returned": []
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:52.404Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "vulnerable",
+              "system": "LAB-A"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:52.411Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/orders/1001",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "error": "Inicia sesión para continuar."
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "A-R2",
+      "scenario": "Lucía consulta recurso propio",
+      "principal": "lucia@example.test",
+      "resource": "/api/orders/1001",
+      "expected": {
+        "status": 200,
+        "owner": 1
+      },
+      "observed": {
+        "status": 200,
+        "returned": [
+          {
+            "id": 1001,
+            "user_id": 1
+          }
+        ]
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:52.423Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "vulnerable",
+              "system": "LAB-A"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:52.429Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "lucia@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": {
+                "id": 1,
+                "name": "Lucía Demo",
+                "email": "lucia@example.test",
+                "role": "buyer"
+              },
+              "csrf": "[omitido]"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": true
+        },
+        {
+          "at": "2026-12-07T21:26:52.515Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/orders/1001",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "id": 1001,
+              "user_id": 1,
+              "total_cents": 11300,
+              "status": "Preparando",
+              "created_at": "2026-12-01T10:00:00Z",
+              "customer": "Lucía Demo",
+              "email": "lucia@example.test",
+              "items": [
+                {
+                  "id": 1,
+                  "order_id": 1001,
+                  "product_id": 1,
+                  "quantity": 1,
+                  "price_cents": 6500,
+                  "name": "Taza de cerámica"
+                },
+                {
+                  "id": 2,
+                  "order_id": 1001,
+                  "product_id": 2,
+                  "quantity": 1,
+                  "price_cents": 4800,
+                  "name": "Café de los Yungas"
+                }
+              ]
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "A-R3",
+      "scenario": "Lucía consulta recurso de Mateo",
+      "principal": "lucia@example.test",
+      "resource": "/api/orders/1002",
+      "expected": {
+        "status": 403,
+        "owner": null
+      },
+      "observed": {
+        "status": 200,
+        "returned": [
+          {
+            "id": 1002,
+            "user_id": 2
+          }
+        ]
+      },
+      "control_satisfied": false,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:52.540Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "vulnerable",
+              "system": "LAB-A"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:52.544Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "lucia@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": {
+                "id": 1,
+                "name": "Lucía Demo",
+                "email": "lucia@example.test",
+                "role": "buyer"
+              },
+              "csrf": "[omitido]"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": true
+        },
+        {
+          "at": "2026-12-07T21:26:52.632Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/orders/1002",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "id": 1002,
+              "user_id": 2,
+              "total_cents": 9500,
+              "status": "Entregado",
+              "created_at": "2026-12-02T11:00:00Z",
+              "customer": "Mateo Demo",
+              "email": "mateo@example.test",
+              "items": [
+                {
+                  "id": 3,
+                  "order_id": 1002,
+                  "product_id": 3,
+                  "quantity": 1,
+                  "price_cents": 9500,
+                  "name": "Bolso de algodón"
+                }
+              ]
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "A-R4",
+      "scenario": "Mateo consulta recurso propio",
+      "principal": "mateo@example.test",
+      "resource": "/api/orders/1002",
+      "expected": {
+        "status": 200,
+        "owner": 2
+      },
+      "observed": {
+        "status": 200,
+        "returned": [
+          {
+            "id": 1002,
+            "user_id": 2
+          }
+        ]
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:52.644Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "vulnerable",
+              "system": "LAB-A"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:52.648Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "mateo@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": {
+                "id": 2,
+                "name": "Mateo Demo",
+                "email": "mateo@example.test",
+                "role": "buyer"
+              },
+              "csrf": "[omitido]"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": true
+        },
+        {
+          "at": "2026-12-07T21:26:52.731Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/orders/1002",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "id": 1002,
+              "user_id": 2,
+              "total_cents": 9500,
+              "status": "Entregado",
+              "created_at": "2026-12-02T11:00:00Z",
+              "customer": "Mateo Demo",
+              "email": "mateo@example.test",
+              "items": [
+                {
+                  "id": 3,
+                  "order_id": 1002,
+                  "product_id": 3,
+                  "quantity": 1,
+                  "price_cents": 9500,
+                  "name": "Bolso de algodón"
+                }
+              ]
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "A-R5",
+      "scenario": "Mateo consulta recurso de Lucía",
+      "principal": "mateo@example.test",
+      "resource": "/api/orders/1001",
+      "expected": {
+        "status": 403,
+        "owner": null
+      },
+      "observed": {
+        "status": 200,
+        "returned": [
+          {
+            "id": 1001,
+            "user_id": 1
+          }
+        ]
+      },
+      "control_satisfied": false,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:52.750Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "vulnerable",
+              "system": "LAB-A"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:52.754Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "mateo@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": {
+                "id": 2,
+                "name": "Mateo Demo",
+                "email": "mateo@example.test",
+                "role": "buyer"
+              },
+              "csrf": "[omitido]"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": true
+        },
+        {
+          "at": "2026-12-07T21:26:52.843Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/orders/1001",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "id": 1001,
+              "user_id": 1,
+              "total_cents": 11300,
+              "status": "Preparando",
+              "created_at": "2026-12-01T10:00:00Z",
+              "customer": "Lucía Demo",
+              "email": "lucia@example.test",
+              "items": [
+                {
+                  "id": 1,
+                  "order_id": 1001,
+                  "product_id": 1,
+                  "quantity": 1,
+                  "price_cents": 6500,
+                  "name": "Taza de cerámica"
+                },
+                {
+                  "id": 2,
+                  "order_id": 1001,
+                  "product_id": 2,
+                  "quantity": 1,
+                  "price_cents": 4800,
+                  "name": "Café de los Yungas"
+                }
+              ]
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "A-R6",
+      "scenario": "Titular consulta identificador inexistente",
+      "principal": "lucia@example.test",
+      "resource": "/api/orders/999999",
+      "expected": {
+        "status": 404,
+        "owner": null
+      },
+      "observed": {
+        "status": 404,
+        "returned": []
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:52.857Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "vulnerable",
+              "system": "LAB-A"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:52.861Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "lucia@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": {
+                "id": 1,
+                "name": "Lucía Demo",
+                "email": "lucia@example.test",
+                "role": "buyer"
+              },
+              "csrf": "[omitido]"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": true
+        },
+        {
+          "at": "2026-12-07T21:26:52.974Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/orders/999999",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 404,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "error": "Pedido no encontrado."
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "A-R7",
+      "scenario": "Lista de Lucía limitada a sus recursos",
+      "principal": "lucia@example.test",
+      "resource": "/api/orders",
+      "expected": {
+        "status": 200,
+        "owner": 1
+      },
+      "observed": {
+        "status": 200,
+        "returned": [
+          {
+            "id": 1001,
+            "user_id": 1
+          }
+        ]
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:52.997Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "vulnerable",
+              "system": "LAB-A"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:53.004Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "lucia@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": {
+                "id": 1,
+                "name": "Lucía Demo",
+                "email": "lucia@example.test",
+                "role": "buyer"
+              },
+              "csrf": "[omitido]"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": true
+        },
+        {
+          "at": "2026-12-07T21:26:53.101Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/orders",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "items": [
+                {
+                  "id": 1001,
+                  "user_id": 1,
+                  "total_cents": 11300,
+                  "status": "Preparando",
+                  "created_at": "2026-12-01T10:00:00Z"
+                }
+              ]
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "A-R8",
+      "scenario": "Lista de Mateo limitada a sus recursos",
+      "principal": "mateo@example.test",
+      "resource": "/api/orders",
+      "expected": {
+        "status": 200,
+        "owner": 2
+      },
+      "observed": {
+        "status": 200,
+        "returned": [
+          {
+            "id": 1002,
+            "user_id": 2
+          }
+        ]
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:53.112Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "vulnerable",
+              "system": "LAB-A"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:53.115Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "mateo@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": {
+                "id": 2,
+                "name": "Mateo Demo",
+                "email": "mateo@example.test",
+                "role": "buyer"
+              },
+              "csrf": "[omitido]"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": true
+        },
+        {
+          "at": "2026-12-07T21:26:53.207Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/orders",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "items": [
+                {
+                  "id": 1002,
+                  "user_id": 2,
+                  "total_cents": 9500,
+                  "status": "Entregado",
+                  "created_at": "2026-12-02T11:00:00Z"
+                }
+              ]
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "A-R9",
+      "scenario": "Excepción autorizada de administrador",
+      "principal": "admin@example.test",
+      "resource": "/api/orders/1002",
+      "expected": {
+        "status": 200,
+        "owner": 2
+      },
+      "observed": {
+        "status": 200,
+        "returned": [
+          {
+            "id": 1002,
+            "user_id": 2
+          }
+        ]
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:53.227Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "vulnerable",
+              "system": "LAB-A"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:53.230Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "admin@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "user": {
+                "id": 4,
+                "name": "Administración Demo",
+                "email": "admin@example.test",
+                "role": "admin"
+              },
+              "csrf": "[omitido]"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": true
+        },
+        {
+          "at": "2026-12-07T21:26:53.348Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/orders/1002",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-lab-system": "LAB-A"
+            },
+            "body": {
+              "id": 1002,
+              "user_id": 2,
+              "total_cents": 9500,
+              "status": "Entregado",
+              "created_at": "2026-12-02T11:00:00Z",
+              "customer": "Mateo Demo",
+              "email": "mateo@example.test",
+              "items": [
+                {
+                  "id": 3,
+                  "order_id": 1002,
+                  "product_id": 3,
+                  "quantity": 1,
+                  "price_cents": 9500,
+                  "name": "Bolso de algodón"
+                }
+              ]
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "sistema": "LAB-B",
+  "modo": "secure",
+  "casos": [
+    {
+      "id": "B-ADM-C-anon",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "rol": "sin-sesion",
+      "endpoint": "/api/admin",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:36.235Z",
+      "login_status": null,
+      "status": 401,
+      "contenido": {
+        "error": "Inicia sesión para continuar.",
+        "endpoint": "/api/admin"
+      }
+    },
+    {
+      "id": "B-ADM-C-admin",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "rol": "admin",
+      "endpoint": "/api/admin",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:36.386Z",
+      "login_status": 200,
+      "status": 200,
+      "contenido": {
+        "items_count": 4,
+        "fields": [
+          "id",
+          "name",
+          "email",
+          "role",
+          "balance_cents"
+        ],
+        "endpoint": "/api/admin"
+      }
+    },
+    {
+      "id": "B-EVT-C-anon",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "rol": "sin-sesion",
+      "endpoint": "/api/events",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:36.392Z",
+      "login_status": null,
+      "status": 401,
+      "contenido": {
+        "error": "Inicia sesión para continuar.",
+        "endpoint": "/api/events"
+      }
+    },
+    {
+      "id": "B-EVT-C-holder",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "rol": "holder",
+      "endpoint": "/api/events",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:36.459Z",
+      "login_status": 200,
+      "status": 403,
+      "contenido": {
+        "error": "Acceso de administración requerido.",
+        "endpoint": "/api/events"
+      }
+    },
+    {
+      "id": "B-EVT-C-admin",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "rol": "admin",
+      "endpoint": "/api/events",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:36.520Z",
+      "login_status": 200,
+      "status": 200,
+      "contenido": {
+        "items_count": 3,
+        "fields": [
+          "id",
+          "actor_id",
+          "action",
+          "resource",
+          "created_at"
+        ],
+        "endpoint": "/api/events"
+      }
+    }
+  ]
+}

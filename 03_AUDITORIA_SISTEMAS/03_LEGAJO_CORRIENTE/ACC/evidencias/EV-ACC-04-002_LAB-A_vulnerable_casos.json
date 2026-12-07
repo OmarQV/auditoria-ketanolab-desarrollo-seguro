@@ -1,0 +1,52 @@
+{
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "sistema": "LAB-A",
+  "modo": "vulnerable",
+  "casos": [
+    {
+      "caso": "Cierre de sesion y acceso posterior",
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:11.376Z",
+      "login_status": 200,
+      "acceso_antes_logout": 200,
+      "logout_status": 200,
+      "acceso_despues_logout": 401,
+      "sesion_invalidada": true
+    },
+    {
+      "caso": "PATCH perfil sin-token",
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:12.178Z",
+      "login_status": 200,
+      "nombre_antes": "Lucía Demo",
+      "patch_status": 200,
+      "patch_body": {
+        "user": {
+          "id": 1,
+          "name": "Lucia V-Audit",
+          "email": "lucia@example.test",
+          "role": "buyer"
+        }
+      },
+      "nombre_despues": "Lucia V-Audit"
+    },
+    {
+      "caso": "GET cambia correo (CM-05)",
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:12.970Z",
+      "login_status": 200,
+      "email_antes": "lucia@example.test",
+      "get_status": 200,
+      "get_body": {
+        "ok": true
+      },
+      "email_despues": "cambio@example.test"
+    }
+  ]
+}

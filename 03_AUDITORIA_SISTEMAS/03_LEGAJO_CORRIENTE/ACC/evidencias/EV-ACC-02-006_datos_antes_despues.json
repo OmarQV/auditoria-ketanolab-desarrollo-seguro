@@ -1,0 +1,913 @@
+{
+  "at": "2026-12-07T21:26:57.878Z",
+  "environments": [
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "before": {
+        "business_sha256": "cfb02350a859b1958a70a6e5347bfd97c16e4eb4b79ca5673ff153a1b27b341d",
+        "table_counts": [
+          {
+            "table": "order_items",
+            "count": 3
+          },
+          {
+            "table": "orders",
+            "count": 2
+          },
+          {
+            "table": "products",
+            "count": 12
+          },
+          {
+            "table": "reviews",
+            "count": 1
+          },
+          {
+            "table": "users",
+            "count": 4
+          }
+        ],
+        "users": [
+          {
+            "id": 1,
+            "name": "Lucía Demo",
+            "email": "lucia@example.test",
+            "role": "buyer"
+          },
+          {
+            "id": 2,
+            "name": "Mateo Demo",
+            "email": "mateo@example.test",
+            "role": "buyer"
+          },
+          {
+            "id": 3,
+            "name": "Tienda Semilla",
+            "email": "tienda@example.test",
+            "role": "seller"
+          },
+          {
+            "id": 4,
+            "name": "Administración Demo",
+            "email": "admin@example.test",
+            "role": "admin"
+          }
+        ],
+        "resources": [
+          {
+            "id": 1001,
+            "user_id": 1,
+            "total_cents": 11300,
+            "status": "Preparando"
+          },
+          {
+            "id": 1002,
+            "user_id": 2,
+            "total_cents": 9500,
+            "status": "Entregado"
+          }
+        ],
+        "integrity": "ok",
+        "audit_events": []
+      },
+      "after": {
+        "business_sha256": "cfb02350a859b1958a70a6e5347bfd97c16e4eb4b79ca5673ff153a1b27b341d",
+        "table_counts": [
+          {
+            "table": "order_items",
+            "count": 3
+          },
+          {
+            "table": "orders",
+            "count": 2
+          },
+          {
+            "table": "products",
+            "count": 12
+          },
+          {
+            "table": "reviews",
+            "count": 1
+          },
+          {
+            "table": "users",
+            "count": 4
+          }
+        ],
+        "users": [
+          {
+            "id": 1,
+            "name": "Lucía Demo",
+            "email": "lucia@example.test",
+            "role": "buyer"
+          },
+          {
+            "id": 2,
+            "name": "Mateo Demo",
+            "email": "mateo@example.test",
+            "role": "buyer"
+          },
+          {
+            "id": 3,
+            "name": "Tienda Semilla",
+            "email": "tienda@example.test",
+            "role": "seller"
+          },
+          {
+            "id": 4,
+            "name": "Administración Demo",
+            "email": "admin@example.test",
+            "role": "admin"
+          }
+        ],
+        "resources": [
+          {
+            "id": 1001,
+            "user_id": 1,
+            "total_cents": 11300,
+            "status": "Preparando"
+          },
+          {
+            "id": 1002,
+            "user_id": 2,
+            "total_cents": 9500,
+            "status": "Entregado"
+          }
+        ],
+        "integrity": "ok",
+        "audit_events": [
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:52+00:00"
+          },
+          {
+            "actor_id": null,
+            "action": "login_failed",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:52+00:00"
+          },
+          {
+            "actor_id": null,
+            "action": "login_failed",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:52+00:00"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:52+00:00"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:52+00:00"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:52+00:00"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:52+00:00"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:52+00:00"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:52+00:00"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:52+00:00"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:53+00:00"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:53+00:00"
+          },
+          {
+            "actor_id": 4,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:53+00:00"
+          }
+        ]
+      },
+      "business_data_unchanged": true
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "before": {
+        "business_sha256": "abc95ab89f662d67c05b16e293a30ae0aaaf947d698ae051edd8e74b303093a8",
+        "table_counts": [
+          {
+            "table": "crossings",
+            "count": 2
+          },
+          {
+            "table": "ledger",
+            "count": 5
+          },
+          {
+            "table": "tariffs",
+            "count": 3
+          },
+          {
+            "table": "users",
+            "count": 4
+          },
+          {
+            "table": "vehicles",
+            "count": 3
+          }
+        ],
+        "users": [
+          {
+            "id": 1,
+            "name": "Lucía Demo",
+            "email": "lucia@example.test",
+            "role": "holder"
+          },
+          {
+            "id": 2,
+            "name": "Mateo Demo",
+            "email": "mateo@example.test",
+            "role": "holder"
+          },
+          {
+            "id": 3,
+            "name": "Operador Demo",
+            "email": "operador@example.test",
+            "role": "operator"
+          },
+          {
+            "id": 4,
+            "name": "Administración Demo",
+            "email": "admin@example.test",
+            "role": "admin"
+          }
+        ],
+        "resources": [
+          {
+            "id": 101,
+            "user_id": 1,
+            "plate": "LAB-101",
+            "model": "Suzuki Vitara"
+          },
+          {
+            "id": 102,
+            "user_id": 1,
+            "plate": "LAB-102",
+            "model": "Toyota Hilux"
+          },
+          {
+            "id": 201,
+            "user_id": 2,
+            "plate": "LAB-201",
+            "model": "Nissan March"
+          }
+        ],
+        "integrity": "ok",
+        "audit_events": []
+      },
+      "after": {
+        "business_sha256": "abc95ab89f662d67c05b16e293a30ae0aaaf947d698ae051edd8e74b303093a8",
+        "table_counts": [
+          {
+            "table": "crossings",
+            "count": 2
+          },
+          {
+            "table": "ledger",
+            "count": 5
+          },
+          {
+            "table": "tariffs",
+            "count": 3
+          },
+          {
+            "table": "users",
+            "count": 4
+          },
+          {
+            "table": "vehicles",
+            "count": 3
+          }
+        ],
+        "users": [
+          {
+            "id": 1,
+            "name": "Lucía Demo",
+            "email": "lucia@example.test",
+            "role": "holder"
+          },
+          {
+            "id": 2,
+            "name": "Mateo Demo",
+            "email": "mateo@example.test",
+            "role": "holder"
+          },
+          {
+            "id": 3,
+            "name": "Operador Demo",
+            "email": "operador@example.test",
+            "role": "operator"
+          },
+          {
+            "id": 4,
+            "name": "Administración Demo",
+            "email": "admin@example.test",
+            "role": "admin"
+          }
+        ],
+        "resources": [
+          {
+            "id": 101,
+            "user_id": 1,
+            "plate": "LAB-101",
+            "model": "Suzuki Vitara"
+          },
+          {
+            "id": 102,
+            "user_id": 1,
+            "plate": "LAB-102",
+            "model": "Toyota Hilux"
+          },
+          {
+            "id": 201,
+            "user_id": 2,
+            "plate": "LAB-201",
+            "model": "Nissan March"
+          }
+        ],
+        "integrity": "ok",
+        "audit_events": [
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.037Z"
+          },
+          {
+            "actor_id": null,
+            "action": "login_failed",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.092Z"
+          },
+          {
+            "actor_id": null,
+            "action": "login_failed",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.102Z"
+          },
+          {
+            "actor_id": null,
+            "action": "login_failed",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.111Z"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.163Z"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.224Z"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.282Z"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.329Z"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.375Z"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.426Z"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.476Z"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.519Z"
+          },
+          {
+            "actor_id": 4,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.562Z"
+          },
+          {
+            "actor_id": 3,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:54.609Z"
+          }
+        ]
+      },
+      "business_data_unchanged": true
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "before": {
+        "business_sha256": "c17c824bc5be0ddab5718b45d2310485e0111e3dd2ed40990a84ee57bb0ff0e4",
+        "table_counts": [
+          {
+            "table": "order_items",
+            "count": 3
+          },
+          {
+            "table": "orders",
+            "count": 2
+          },
+          {
+            "table": "products",
+            "count": 12
+          },
+          {
+            "table": "reviews",
+            "count": 1
+          },
+          {
+            "table": "users",
+            "count": 4
+          }
+        ],
+        "users": [
+          {
+            "id": 1,
+            "name": "Lucía Demo",
+            "email": "lucia@example.test",
+            "role": "buyer"
+          },
+          {
+            "id": 2,
+            "name": "Mateo Demo",
+            "email": "mateo@example.test",
+            "role": "buyer"
+          },
+          {
+            "id": 3,
+            "name": "Tienda Semilla",
+            "email": "tienda@example.test",
+            "role": "seller"
+          },
+          {
+            "id": 4,
+            "name": "Administración Demo",
+            "email": "admin@example.test",
+            "role": "admin"
+          }
+        ],
+        "resources": [
+          {
+            "id": 1001,
+            "user_id": 1,
+            "total_cents": 11300,
+            "status": "Preparando"
+          },
+          {
+            "id": 1002,
+            "user_id": 2,
+            "total_cents": 9500,
+            "status": "Entregado"
+          }
+        ],
+        "integrity": "ok",
+        "audit_events": []
+      },
+      "after": {
+        "business_sha256": "c17c824bc5be0ddab5718b45d2310485e0111e3dd2ed40990a84ee57bb0ff0e4",
+        "table_counts": [
+          {
+            "table": "order_items",
+            "count": 3
+          },
+          {
+            "table": "orders",
+            "count": 2
+          },
+          {
+            "table": "products",
+            "count": 12
+          },
+          {
+            "table": "reviews",
+            "count": 1
+          },
+          {
+            "table": "users",
+            "count": 4
+          }
+        ],
+        "users": [
+          {
+            "id": 1,
+            "name": "Lucía Demo",
+            "email": "lucia@example.test",
+            "role": "buyer"
+          },
+          {
+            "id": 2,
+            "name": "Mateo Demo",
+            "email": "mateo@example.test",
+            "role": "buyer"
+          },
+          {
+            "id": 3,
+            "name": "Tienda Semilla",
+            "email": "tienda@example.test",
+            "role": "seller"
+          },
+          {
+            "id": 4,
+            "name": "Administración Demo",
+            "email": "admin@example.test",
+            "role": "admin"
+          }
+        ],
+        "resources": [
+          {
+            "id": 1001,
+            "user_id": 1,
+            "total_cents": 11300,
+            "status": "Preparando"
+          },
+          {
+            "id": 1002,
+            "user_id": 2,
+            "total_cents": 9500,
+            "status": "Entregado"
+          }
+        ],
+        "integrity": "ok",
+        "audit_events": [
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:55+00:00"
+          },
+          {
+            "actor_id": null,
+            "action": "login_failed",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:55+00:00"
+          },
+          {
+            "actor_id": null,
+            "action": "login_failed",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:55+00:00"
+          },
+          {
+            "actor_id": null,
+            "action": "login_failed",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:55+00:00"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:55+00:00"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:55+00:00"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:55+00:00"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:55+00:00"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:56+00:00"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:56+00:00"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:56+00:00"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:56+00:00"
+          },
+          {
+            "actor_id": 4,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:56+00:00"
+          }
+        ]
+      },
+      "business_data_unchanged": true
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "before": {
+        "business_sha256": "81c4b3479b3ce97b88dd54b75e0e1dcd536e8462d9bab2ad7f2e62ddc558ed28",
+        "table_counts": [
+          {
+            "table": "crossings",
+            "count": 2
+          },
+          {
+            "table": "ledger",
+            "count": 5
+          },
+          {
+            "table": "tariffs",
+            "count": 3
+          },
+          {
+            "table": "users",
+            "count": 4
+          },
+          {
+            "table": "vehicles",
+            "count": 3
+          }
+        ],
+        "users": [
+          {
+            "id": 1,
+            "name": "Lucía Demo",
+            "email": "lucia@example.test",
+            "role": "holder"
+          },
+          {
+            "id": 2,
+            "name": "Mateo Demo",
+            "email": "mateo@example.test",
+            "role": "holder"
+          },
+          {
+            "id": 3,
+            "name": "Operador Demo",
+            "email": "operador@example.test",
+            "role": "operator"
+          },
+          {
+            "id": 4,
+            "name": "Administración Demo",
+            "email": "admin@example.test",
+            "role": "admin"
+          }
+        ],
+        "resources": [
+          {
+            "id": 101,
+            "user_id": 1,
+            "plate": "LAB-101",
+            "model": "Suzuki Vitara"
+          },
+          {
+            "id": 102,
+            "user_id": 1,
+            "plate": "LAB-102",
+            "model": "Toyota Hilux"
+          },
+          {
+            "id": 201,
+            "user_id": 2,
+            "plate": "LAB-201",
+            "model": "Nissan March"
+          }
+        ],
+        "integrity": "ok",
+        "audit_events": []
+      },
+      "after": {
+        "business_sha256": "81c4b3479b3ce97b88dd54b75e0e1dcd536e8462d9bab2ad7f2e62ddc558ed28",
+        "table_counts": [
+          {
+            "table": "crossings",
+            "count": 2
+          },
+          {
+            "table": "ledger",
+            "count": 5
+          },
+          {
+            "table": "tariffs",
+            "count": 3
+          },
+          {
+            "table": "users",
+            "count": 4
+          },
+          {
+            "table": "vehicles",
+            "count": 3
+          }
+        ],
+        "users": [
+          {
+            "id": 1,
+            "name": "Lucía Demo",
+            "email": "lucia@example.test",
+            "role": "holder"
+          },
+          {
+            "id": 2,
+            "name": "Mateo Demo",
+            "email": "mateo@example.test",
+            "role": "holder"
+          },
+          {
+            "id": 3,
+            "name": "Operador Demo",
+            "email": "operador@example.test",
+            "role": "operator"
+          },
+          {
+            "id": 4,
+            "name": "Administración Demo",
+            "email": "admin@example.test",
+            "role": "admin"
+          }
+        ],
+        "resources": [
+          {
+            "id": 101,
+            "user_id": 1,
+            "plate": "LAB-101",
+            "model": "Suzuki Vitara"
+          },
+          {
+            "id": 102,
+            "user_id": 1,
+            "plate": "LAB-102",
+            "model": "Toyota Hilux"
+          },
+          {
+            "id": 201,
+            "user_id": 2,
+            "plate": "LAB-201",
+            "model": "Nissan March"
+          }
+        ],
+        "integrity": "ok",
+        "audit_events": [
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.269Z"
+          },
+          {
+            "actor_id": null,
+            "action": "login_failed",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.332Z"
+          },
+          {
+            "actor_id": null,
+            "action": "login_failed",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.345Z"
+          },
+          {
+            "actor_id": null,
+            "action": "login_failed",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.355Z"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.414Z"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.465Z"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.514Z"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.568Z"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.616Z"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.668Z"
+          },
+          {
+            "actor_id": 1,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.727Z"
+          },
+          {
+            "actor_id": 2,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.778Z"
+          },
+          {
+            "actor_id": 4,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.825Z"
+          },
+          {
+            "actor_id": 3,
+            "action": "login",
+            "resource": "session",
+            "created_at": "2026-12-07T21:26:57.870Z"
+          }
+        ]
+      },
+      "business_data_unchanged": true
+    }
+  ]
+}

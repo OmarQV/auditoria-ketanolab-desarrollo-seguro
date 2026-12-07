@@ -1,0 +1,56 @@
+{
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "sistema": "LAB-A",
+  "casos": [
+    {
+      "caso": "Perfil LAB-A con role=admin",
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:39:38.872Z",
+      "login_status": 200,
+      "rol_antes": {
+        "id": 1,
+        "role": "buyer"
+      },
+      "patch_status": 200,
+      "patch_body": {
+        "user": {
+          "id": 1,
+          "name": "Lucía Demo",
+          "email": "lucia@example.test",
+          "role": "buyer"
+        }
+      },
+      "rol_despues": {
+        "id": 1,
+        "role": "buyer"
+      }
+    },
+    {
+      "caso": "Perfil LAB-A con role=admin",
+      "sistema": "LAB-A",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:39:39.029Z",
+      "login_status": 200,
+      "rol_antes": {
+        "id": 1,
+        "role": "buyer"
+      },
+      "patch_status": 200,
+      "patch_body": {
+        "user": {
+          "id": 1,
+          "name": "Lucía Demo",
+          "email": "lucia@example.test",
+          "role": "buyer"
+        }
+      },
+      "rol_despues": {
+        "id": 1,
+        "role": "buyer"
+      }
+    }
+  ]
+}

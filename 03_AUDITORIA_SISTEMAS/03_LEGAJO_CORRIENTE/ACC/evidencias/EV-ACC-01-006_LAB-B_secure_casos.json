@@ -1,0 +1,542 @@
+{
+  "at": "2026-12-07T21:26:57.874Z",
+  "system": "LAB-B",
+  "mode": "secure",
+  "base": "http://127.0.0.1:50723",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "baseline": "EV-ACC-01-001",
+  "script": "EV-ACC-01-002",
+  "cases": [
+    {
+      "case": "B-L1-VALIDA",
+      "scenario": "VALIDA",
+      "email": "lucia@example.test",
+      "password_kind": "clave sintética válida",
+      "expected": {
+        "status": 200,
+        "uid": 1
+      },
+      "observed": {
+        "status": 200,
+        "uid": 1,
+        "session_cookie_rotated": true
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:57.202Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "secure",
+              "system": "LAB-B"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:57.206Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "lucia@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": {
+                "id": 1,
+                "name": "Lucía Demo",
+                "email": "lucia@example.test",
+                "role": "holder",
+                "balance_cents": 12500
+              },
+              "csrf": "[omitido]"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": true
+        },
+        {
+          "at": "2026-12-07T21:26:57.275Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": {
+                "id": 1,
+                "name": "Lucía Demo",
+                "email": "lucia@example.test",
+                "role": "holder",
+                "balance_cents": 12500
+              },
+              "csrf": "[omitido]",
+              "mode": "secure",
+              "system": "LAB-B"
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "B-L2-CLAVE",
+      "scenario": "CLAVE",
+      "email": "lucia@example.test",
+      "password_kind": "clave de contraste incorrecta",
+      "expected": {
+        "status": 401,
+        "uid": null
+      },
+      "observed": {
+        "status": 401,
+        "uid": null,
+        "session_cookie_rotated": false
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:57.278Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "secure",
+              "system": "LAB-B"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:57.280Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "lucia@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "error": "Correo o contraseña incorrectos."
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:57.338Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "secure",
+              "system": "LAB-B"
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "B-L3-INEXISTENTE",
+      "scenario": "INEXISTENTE",
+      "email": "nadie@example.test",
+      "password_kind": "clave sintética válida",
+      "expected": {
+        "status": 401,
+        "uid": null
+      },
+      "observed": {
+        "status": 401,
+        "uid": null,
+        "session_cookie_rotated": false
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:57.339Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "secure",
+              "system": "LAB-B"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:57.340Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "nadie@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "error": "Correo o contraseña incorrectos."
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:57.348Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "secure",
+              "system": "LAB-B"
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "B-L4-SQL",
+      "scenario": "SQL",
+      "email": "' OR 1=1 -- ",
+      "password_kind": "clave de contraste incorrecta",
+      "expected": {
+        "status": 401,
+        "uid": null
+      },
+      "observed": {
+        "status": 401,
+        "uid": null,
+        "session_cookie_rotated": false
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:57.349Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "secure",
+              "system": "LAB-B"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:57.350Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "' OR 1=1 -- ",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 401,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "error": "Correo o contraseña incorrectos."
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:57.362Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "secure",
+              "system": "LAB-B"
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    },
+    {
+      "case": "B-L5-ROTACION",
+      "scenario": "Rotación e invalidación del identificador previo",
+      "expected": {
+        "new_session_user": 1,
+        "old_session_user": null,
+        "rotated": true
+      },
+      "observed": {
+        "new_session_user": 1,
+        "old_session_user": null,
+        "rotated": true
+      },
+      "control_satisfied": true,
+      "trace": [
+        {
+          "at": "2026-12-07T21:26:57.364Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": false,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "secure",
+              "system": "LAB-B"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": false
+        },
+        {
+          "at": "2026-12-07T21:26:57.365Z",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "body": {
+              "email": "lucia@example.test",
+              "password": "[omitido]"
+            },
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": {
+                "id": 1,
+                "name": "Lucía Demo",
+                "email": "lucia@example.test",
+                "role": "holder",
+                "balance_cents": 12500
+              },
+              "csrf": "[omitido]"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": true
+        },
+        {
+          "at": "2026-12-07T21:26:57.416Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": false
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": null,
+              "csrf": "[omitido]",
+              "mode": "secure",
+              "system": "LAB-B"
+            },
+            "session_cookie_set": true
+          },
+          "session_cookie_rotated": true
+        },
+        {
+          "at": "2026-12-07T21:26:57.417Z",
+          "request": {
+            "method": "GET",
+            "path": "/api/session",
+            "body": null,
+            "session_cookie_sent": true,
+            "csrf_token_sent": true
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "x-lab-system": "LAB-B"
+            },
+            "body": {
+              "user": {
+                "id": 1,
+                "name": "Lucía Demo",
+                "email": "lucia@example.test",
+                "role": "holder",
+                "balance_cents": 12500
+              },
+              "csrf": "[omitido]",
+              "mode": "secure",
+              "system": "LAB-B"
+            },
+            "session_cookie_set": false
+          },
+          "session_cookie_rotated": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+=== LAB-B apps/viapass/server.mjs (VP-02 perfil, VP-05 paso) ===
+66:   if(path==='/api/profile'&&method==='PATCH'){
+67:    const u=authenticated();const b=await readBody(req);const name=String(b.name??u.name).trim();if(name.length<2||name.length>100)failure('Nombre inválido.');
+68:    // VP-02: role from client is mass-assigned only in the exercise branch.
+69:    const role=vulnerable?String(b.role??u.role):u.role;
+70:    if(!['holder','operator','admin'].includes(role))failure('Perfil inválido.');
+71:    db.prepare('UPDATE users SET name=?,role=? WHERE id=?').run(name,role,u.id);event(u.id,'profile_updated',`user:${u.id}`);return send({user:publicUser(user())});
+72:   }
+73:   if(path==='/api/topups'&&method==='POST'){
+74:    const u=authenticated();const b=await readBody(req);const amount=Number(b.amount_cents);
+75:    if(!Number.isSafeInteger(amount)||amount<1000||amount>50000)failure('Recarga ficticia entre Bs 10 y Bs 500.');
+76:    db.exec('BEGIN IMMEDIATE');try{db.prepare('UPDATE users SET balance_cents=balance_cents+? WHERE id=?').run(amount,u.id);db.prepare('INSERT INTO ledger(user_id,amount_cents,kind,reference,created_at) VALUES(?,?,?,?,?)').run(u.id,amount,'recarga',randomBytes(8).toString('hex'),new Date().toISOString());event(u.id,'simulated_topup',`user:${u.id}`);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
+77:    return send({user:publicUser(user())},201);
+78:   }
+79:   if(path==='/api/crossings'&&method==='GET'){
+80:    const u=authenticated();return send({items:db.prepare('SELECT c.*,v.plate FROM crossings c JOIN vehicles v ON v.id=c.vehicle_id WHERE c.user_id=? ORDER BY c.id DESC').all(u.id)});
+81:   }
+82:   if(path==='/api/crossings'&&method==='POST'){
+83:    const u=authenticated();const b=await readBody(req);
+84:    // VP-05: holder can act as operator in the local vulnerable baseline.
+85:    if(!vulnerable&&!['operator','admin'].includes(u.role))failure('Se requiere un operador.',403);
+86:    const v=db.prepare('SELECT * FROM vehicles WHERE id=?').get(Number(b.vehicle_id));if(!v)failure('Vehículo no encontrado.',404);
+87:    const eventId=String(b.event_id||'');const station=String(b.station||'Achica Arriba');
+88:    if(!/^[A-Za-z0-9_-]{3,80}$/.test(eventId)||station.length>80)failure('Identificador de paso inválido.');
+89:    if(!vulnerable){const prior=db.prepare('SELECT * FROM crossings WHERE event_id=?').get(eventId);if(prior){if(prior.vehicle_id!==v.id||prior.station!==station)failure('El evento pertenece a otro paso.',409);return send({...prior,replayed:true});}}
+90:    const tariff=db.prepare('SELECT * FROM tariffs WHERE category=?').get(v.category);
+91:    // VP-03: client tariff overrides official tariff in vulnerable mode.
+92:    const charge=vulnerable?Number(b.price_cents??tariff.price_cents):tariff.price_cents;
+93:    if(!Number.isSafeInteger(charge)||charge<0||charge>100000)failure('Importe inválido.');
+94:    db.exec('BEGIN IMMEDIATE');
+95:    try{
+96:     const result=db.prepare('UPDATE users SET balance_cents=balance_cents-? WHERE id=? AND balance_cents>=?').run(charge,v.user_id,charge);if(!result.changes)failure('Saldo insuficiente.',409);
+97:     // VP-04: duplicated event IDs are accepted only by the vulnerable schema.
+98:     const r=db.prepare('INSERT INTO crossings(event_id,vehicle_id,user_id,station,charged_cents,created_at) VALUES(?,?,?,?,?,?)').run(eventId,v.id,v.user_id,station,charge,new Date().toISOString());
+99:     db.prepare('INSERT INTO ledger(user_id,amount_cents,kind,reference,created_at) VALUES(?,?,?,?,?)').run(v.user_id,-charge,'paso',eventId,new Date().toISOString());event(u.id,'crossing_registered',`crossing:${r.lastInsertRowid}`);db.exec('COMMIT');return send({id:Number(r.lastInsertRowid),event_id:eventId,charged_cents:charge},201);
+100:    }catch(e){db.exec('ROLLBACK');throw e;}
+101:   }
+102:   if(path==='/api/ledger'&&method==='GET'){const u=authenticated();return send({items:db.prepare('SELECT * FROM ledger WHERE user_id=? ORDER BY id DESC').all(u.id)});}
+
+=== LAB-A apps/chiqui-market/src/app.php (perfil PATCH) ===
+125:     if($path==='/api/profile' && $method==='PATCH') {
+126:         $u=require_user();$b=body();$name=trim((string)($b['name']??$u['name']));$email=(string)($b['email']??$u['email']);
+127:         if(strlen($name)<2||strlen($name)>100||!filter_var($email,FILTER_VALIDATE_EMAIL))fail('Nombre o correo inválidos.');
+128:         $s=database()->prepare('UPDATE users SET name=?,email=? WHERE id=?');$s->execute([$name,$email,$u['id']]);event((int)$u['id'],'profile_updated','user:'.$u['id']);respond(['user'=>public_user(require_user())]);
+129:     }
+130:     if($path==='/api/reports' && $method==='GET') {

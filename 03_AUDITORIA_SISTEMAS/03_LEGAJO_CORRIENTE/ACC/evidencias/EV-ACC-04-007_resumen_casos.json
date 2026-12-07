@@ -1,0 +1,216 @@
+{
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "generado": "2026-12-07T22:45:13.833Z",
+  "casos": [
+    {
+      "caso": "Cierre de sesion y acceso posterior",
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:11.376Z",
+      "login_status": 200,
+      "acceso_antes_logout": 200,
+      "logout_status": 200,
+      "acceso_despues_logout": 401,
+      "sesion_invalidada": true
+    },
+    {
+      "caso": "Cierre de sesion y acceso posterior",
+      "sistema": "LAB-A",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:11.688Z",
+      "login_status": 200,
+      "acceso_antes_logout": 200,
+      "logout_status": 200,
+      "acceso_despues_logout": 401,
+      "sesion_invalidada": true
+    },
+    {
+      "caso": "Cierre de sesion y acceso posterior",
+      "sistema": "LAB-B",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:11.929Z",
+      "login_status": 200,
+      "acceso_antes_logout": 200,
+      "logout_status": 200,
+      "acceso_despues_logout": 401,
+      "sesion_invalidada": true
+    },
+    {
+      "caso": "Cierre de sesion y acceso posterior",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:12.061Z",
+      "login_status": 200,
+      "acceso_antes_logout": 200,
+      "logout_status": 200,
+      "acceso_despues_logout": 401,
+      "sesion_invalidada": true
+    },
+    {
+      "caso": "PATCH perfil sin-token",
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:12.178Z",
+      "login_status": 200,
+      "nombre_antes": "Lucía Demo",
+      "patch_status": 200,
+      "patch_body": {
+        "user": {
+          "id": 1,
+          "name": "Lucia V-Audit",
+          "email": "lucia@example.test",
+          "role": "buyer"
+        }
+      },
+      "nombre_despues": "Lucia V-Audit"
+    },
+    {
+      "caso": "PATCH perfil sin-token",
+      "sistema": "LAB-A",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:12.405Z",
+      "login_status": 200,
+      "nombre_antes": "Lucía Demo",
+      "patch_status": 403,
+      "patch_body": {
+        "error": "Token CSRF inválido."
+      },
+      "nombre_despues": "Lucía Demo"
+    },
+    {
+      "caso": "PATCH perfil token-invalido",
+      "sistema": "LAB-A",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:12.581Z",
+      "login_status": 200,
+      "nombre_antes": "Lucía Demo",
+      "patch_status": 403,
+      "patch_body": {
+        "error": "Token CSRF inválido."
+      },
+      "nombre_despues": "Lucía Demo"
+    },
+    {
+      "caso": "PATCH perfil token-valido",
+      "sistema": "LAB-A",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:12.770Z",
+      "login_status": 200,
+      "nombre_antes": "Lucía Demo",
+      "patch_status": 200,
+      "patch_body": {
+        "user": {
+          "id": 1,
+          "name": "Lucia C-Valido",
+          "email": "lucia@example.test",
+          "role": "buyer"
+        }
+      },
+      "nombre_despues": "Lucia C-Valido"
+    },
+    {
+      "caso": "GET cambia correo (CM-05)",
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:12.970Z",
+      "login_status": 200,
+      "email_antes": "lucia@example.test",
+      "get_status": 200,
+      "get_body": {
+        "ok": true
+      },
+      "email_despues": "cambio@example.test"
+    },
+    {
+      "caso": "GET cambia correo (CM-05)",
+      "sistema": "LAB-A",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:13.179Z",
+      "login_status": 200,
+      "email_antes": "lucia@example.test",
+      "get_status": 405,
+      "get_body": {
+        "error": "Utiliza PATCH con token CSRF."
+      },
+      "email_despues": "lucia@example.test"
+    },
+    {
+      "caso": "PATCH perfil sin-token",
+      "sistema": "LAB-B",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:13.368Z",
+      "login_status": 200,
+      "nombre_antes": "Lucía Demo",
+      "patch_status": 200,
+      "patch_body": {
+        "user": {
+          "id": 1,
+          "name": "Lucia B-V",
+          "email": "lucia@example.test",
+          "role": "holder",
+          "balance_cents": 12500
+        }
+      },
+      "nombre_despues": "Lucia B-V"
+    },
+    {
+      "caso": "PATCH perfil sin-token",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:13.491Z",
+      "login_status": 200,
+      "nombre_antes": "Lucía Demo",
+      "patch_status": 403,
+      "patch_body": {
+        "error": "Token CSRF inválido."
+      },
+      "nombre_despues": "Lucía Demo"
+    },
+    {
+      "caso": "PATCH perfil token-invalido",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:13.600Z",
+      "login_status": 200,
+      "nombre_antes": "Lucía Demo",
+      "patch_status": 403,
+      "patch_body": {
+        "error": "Token CSRF inválido."
+      },
+      "nombre_despues": "Lucía Demo"
+    },
+    {
+      "caso": "PATCH perfil token-valido",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:13.715Z",
+      "login_status": 200,
+      "nombre_antes": "Lucía Demo",
+      "patch_status": 200,
+      "patch_body": {
+        "user": {
+          "id": 1,
+          "name": "Lucia B-Valido",
+          "email": "lucia@example.test",
+          "role": "holder",
+          "balance_cents": 12500
+        }
+      },
+      "nombre_despues": "Lucia B-Valido"
+    }
+  ]
+}

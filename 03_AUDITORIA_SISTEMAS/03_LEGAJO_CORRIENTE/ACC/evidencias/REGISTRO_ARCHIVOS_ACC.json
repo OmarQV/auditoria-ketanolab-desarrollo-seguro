@@ -1,0 +1,113 @@
+{
+  "started_at": "2026-12-07T21:26:50.951Z",
+  "finished_at": "2026-12-07T21:26:57.880Z",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "run_id": "acc-2026-12-07T21-26-50-950Z",
+  "files": [
+    {
+      "id": "EV-ACC-01-001",
+      "paper": "LC-ACC-01",
+      "filename": "EV-ACC-01-001_baseline.json",
+      "sha256": "cf4508e8497447bfc37bfa8a2d329166224add0b6e6fcf17d39a0b7843056264",
+      "bytes": 1495
+    },
+    {
+      "id": "EV-ACC-01-002",
+      "paper": "LC-ACC-01",
+      "filename": "EV-ACC-01-002_script_ejecucion.mjs",
+      "sha256": "1b123a9bd14cb988c8f869abb17ca46210487afd1dff6fdb2f9f826f67b72896",
+      "bytes": 15768
+    },
+    {
+      "id": "EV-ACC-01-003",
+      "paper": "LC-ACC-01",
+      "filename": "EV-ACC-01-003_LAB-A_vulnerable_casos.json",
+      "sha256": "39073436a048a9d24bb133ce93d4fb238c484741b81de5a298e418c8bcff83d4",
+      "bytes": 16038
+    },
+    {
+      "id": "EV-ACC-02-001",
+      "paper": "LC-ACC-02",
+      "filename": "EV-ACC-02-001_LAB-A_vulnerable_casos.json",
+      "sha256": "bd63c1fff26ca4c5141c0df9c28d31f075da86b069a8eec8607dc946c1965bcf",
+      "bytes": 29125
+    },
+    {
+      "id": "EV-ACC-01-004",
+      "paper": "LC-ACC-01",
+      "filename": "EV-ACC-01-004_LAB-B_vulnerable_casos.json",
+      "sha256": "c2032c2fcea8d223b1cb588554cbc556d77b72d9290810df6a6231232204e5a3",
+      "bytes": 15458
+    },
+    {
+      "id": "EV-ACC-02-002",
+      "paper": "LC-ACC-02",
+      "filename": "EV-ACC-02-002_LAB-B_vulnerable_casos.json",
+      "sha256": "b0eb0b5f5133aca57398828270c910be88a85aa37c097f67d1f0864aa7ac3cb1",
+      "bytes": 30061
+    },
+    {
+      "id": "EV-ACC-01-005",
+      "paper": "LC-ACC-01",
+      "filename": "EV-ACC-01-005_LAB-A_secure_casos.json",
+      "sha256": "bd9f7f909cd3a03ab57cf029f94bcc155582e06b17ace14562b2dac094bc593d",
+      "bytes": 15680
+    },
+    {
+      "id": "EV-ACC-02-003",
+      "paper": "LC-ACC-02",
+      "filename": "EV-ACC-02-003_LAB-A_secure_casos.json",
+      "sha256": "5d0c866bbad8f04022d593076245045ae179b35c30df4c123b37d1a794b9e84c",
+      "bytes": 27665
+    },
+    {
+      "id": "EV-ACC-01-006",
+      "paper": "LC-ACC-01",
+      "filename": "EV-ACC-01-006_LAB-B_secure_casos.json",
+      "sha256": "f1487f98ce0d03d5f028e01ca05b632c6e74759a7b0cb22b84171b9221f23966",
+      "bytes": 15410
+    },
+    {
+      "id": "EV-ACC-02-004",
+      "paper": "LC-ACC-02",
+      "filename": "EV-ACC-02-004_LAB-B_secure_casos.json",
+      "sha256": "a1f1dfbf618f0f367429eb39c41d6aaba338c412e42503e68bc6cb4a66668a0a",
+      "bytes": 29485
+    },
+    {
+      "id": "EV-ACC-01-007",
+      "paper": "LC-ACC-01",
+      "filename": "EV-ACC-01-007_inspeccion_codigo.txt",
+      "sha256": "284a51c91fad68f5ef00216ec35b2f6e0e97a5e9dad5e94c23ecac99373c9bb0",
+      "bytes": 8311
+    },
+    {
+      "id": "EV-ACC-02-005",
+      "paper": "LC-ACC-02",
+      "filename": "EV-ACC-02-005_inspeccion_pertenencia.txt",
+      "sha256": "284a51c91fad68f5ef00216ec35b2f6e0e97a5e9dad5e94c23ecac99373c9bb0",
+      "bytes": 8311
+    },
+    {
+      "id": "EV-ACC-02-006",
+      "paper": "LC-ACC-02",
+      "filename": "EV-ACC-02-006_datos_antes_despues.json",
+      "sha256": "7f69c052d6eb9b80143699cbae2ed7364c2ed00794805856b3d08161a69836e0",
+      "bytes": 23113
+    },
+    {
+      "id": "EV-ACC-01-008",
+      "paper": "LC-ACC-01",
+      "filename": "EV-ACC-01-008_resumen_ejecucion.json",
+      "sha256": "96d74c432bca716b60fe155e972bb1482662273c1caf5e73999d24906a95848f",
+      "bytes": 28579
+    },
+    {
+      "id": "EV-ACC-02-007",
+      "paper": "LC-ACC-02",
+      "filename": "EV-ACC-02-007_resumen_pertenencia.json",
+      "sha256": "e1741a2d3d3bab9284ccc9dfd6304c1bc2266132bada027f0c1b7e952154c8f8",
+      "bytes": 19596
+    }
+  ]
+}
