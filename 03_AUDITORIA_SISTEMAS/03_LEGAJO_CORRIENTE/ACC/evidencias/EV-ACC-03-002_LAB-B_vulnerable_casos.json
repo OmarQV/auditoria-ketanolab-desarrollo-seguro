@@ -1,0 +1,82 @@
+{
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "sistema": "LAB-B",
+  "modo": "vulnerable",
+  "casos": [
+    {
+      "caso": "VP-02 asignacion de rol",
+      "sistema": "LAB-B",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:39:38.256Z",
+      "login_status": 200,
+      "rol_antes": {
+        "id": 1,
+        "role": "holder"
+      },
+      "patch_status": 200,
+      "patch_body": {
+        "user": {
+          "id": 1,
+          "name": "Lucía Demo",
+          "email": "lucia@example.test",
+          "role": "admin",
+          "balance_cents": 12500
+        }
+      },
+      "rol_despues": {
+        "id": 1,
+        "role": "admin"
+      },
+      "escalo": true
+    },
+    {
+      "caso": "VP-05 paso desde titular",
+      "sistema": "LAB-B",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:39:38.587Z",
+      "login_status": 200,
+      "estado_antes": {
+        "crossings": 2,
+        "lucia_balance": 12500,
+        "mateo_balance": 9800
+      },
+      "post_status": 201,
+      "post_body": {
+        "id": 3,
+        "event_id": "AUD-ROL-05V",
+        "charged_cents": 800
+      },
+      "estado_despues": {
+        "crossings": 3,
+        "lucia_balance": 12500,
+        "mateo_balance": 9000
+      }
+    },
+    {
+      "caso": "Paso legitimo de operador",
+      "sistema": "LAB-B",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:39:38.729Z",
+      "login_status": 200,
+      "estado_antes": {
+        "crossings": 3,
+        "lucia_balance": 12500,
+        "mateo_balance": 9000
+      },
+      "post_status": 201,
+      "post_body": {
+        "id": 4,
+        "event_id": "AUD-ROL-OPV",
+        "charged_cents": 800
+      },
+      "estado_despues": {
+        "crossings": 4,
+        "lucia_balance": 12500,
+        "mateo_balance": 8200
+      }
+    }
+  ]
+}

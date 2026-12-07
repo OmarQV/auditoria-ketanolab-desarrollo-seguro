@@ -1,0 +1,19 @@
+=== LAB-A apps/chiqui-market/src/app.php (reportes, debug, eventos) ===
+130:     if($path==='/api/reports' && $method==='GET') {
+131:         $u=current_user();if(!vulnerable() && (!$u || $u['role']!=='admin'))fail('Acceso de administración requerido.',403);
+132:         respond(['items'=>query('SELECT o.*,u.email FROM orders o JOIN users u ON u.id=o.user_id ORDER BY o.id DESC')]);
+133:     }
+134:     if($path==='/api/debug' && $method==='GET') {
+135:         if(!vulnerable())fail('Ruta no disponible.',404);
+136:         respond(['database'=>'chiqui.sqlite','users'=>query('SELECT id,name,email,role,password_hash FROM users'),'settings'=>['payment'=>'SIMULATED','support_token'=>'SYNTHETIC-NOT-A-SECRET']]);
+137:     }
+138:     if($path==='/api/events' && $method==='GET') {
+139:         $u=require_user();if($u['role']!=='admin')fail('Acceso de administración requerido.',403);respond(['items'=>query('SELECT * FROM audit_events ORDER BY id DESC LIMIT 100')]);
+140:     }
+141:     fail('Recurso no encontrado.',404);
+
+=== LAB-B apps/viapass/server.mjs (admin, eventos, debug) ===
+107:   if(path==='/api/admin'&&method==='GET'){const u=authenticated();if(u.role!=='admin')failure('Acceso de administración requerido.',403);return send({items:db.prepare('SELECT id,name,email,role,balance_cents FROM users').all()});}
+108:   if(path==='/api/events'&&method==='GET'){const u=authenticated();if(u.role!=='admin')failure('Acceso de administración requerido.',403);return send({items:db.prepare('SELECT * FROM audit_events ORDER BY id DESC LIMIT 100').all()});}
+109:   if(path==='/api/debug'&&method==='GET'){if(!vulnerable)failure('Ruta no disponible.',404);return send({settings:{provider:'LOCAL-SQLITE',token:'SYNTHETIC-NOT-A-SECRET'},schema:db.prepare("SELECT name,sql FROM sqlite_master WHERE type='table'").all()});}
+110:   if(path.startsWith('/api/'))failure('Recurso no encontrado.',404);

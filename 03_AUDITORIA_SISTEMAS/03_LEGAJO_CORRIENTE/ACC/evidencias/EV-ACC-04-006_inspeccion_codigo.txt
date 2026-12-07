@@ -1,0 +1,21 @@
+=== LAB-A apps/chiqui-market/src/app.php (CSRF, GET email, logout) ===
+57: function mutation_guard(): void {
+58:     if(!vulnerable() && !hash_equals($_SESSION['csrf'],$_SERVER['HTTP_X_CSRF_TOKEN']??''))fail('Token CSRF inválido.',403);
+59: }
+60: function api(string $path): void {
+62:     if(in_array($method,['POST','PUT','PATCH','DELETE'],true))mutation_guard();
+63:     if($path==='/api/session' && $method==='GET') {
+76:     if($path==='/api/logout' && $method==='POST') {$_SESSION=[];session_regenerate_id(true);$_SESSION['csrf']=bin2hex(random_bytes(24));respond(['ok'=>true]);}
+77:     if($path==='/api/products' && $method==='GET') {
+120:     if($path==='/api/profile/email' && $method==='GET') {
+121:         if(!vulnerable())fail('Utiliza PATCH con token CSRF.',405);
+122:         $u=require_user();$email=(string)($_GET['email']??'');if(!filter_var($email,FILTER_VALIDATE_EMAIL))fail('Correo inválido.');
+123:         $s=database()->prepare('UPDATE users SET email=? WHERE id=?');$s->execute([$email,$u['id']]);respond(['ok'=>true]);
+124:     }
+125:     if($path==='/api/profile' && $method==='PATCH') {
+
+=== LAB-B apps/viapass/server.mjs (CSRF, logout) ===
+41:   if(['POST','PATCH','PUT','DELETE'].includes(method)&&!vulnerable&&req.headers['x-csrf-token']!==sess.csrf)failure('Token CSRF inválido.',403);
+42:   if(path==='/api/session'&&method==='GET')return send({user:publicUser(user()),csrf:sess.csrf,mode:vulnerable?'vulnerable':'secure',system:'LAB-B'});
+50:   if(path==='/api/logout'&&method==='POST'){sessions.delete(sid);res.setHeader('Set-Cookie','viapass_session=; Path=/; HttpOnly; Max-Age=0; SameSite=Strict');return send({ok:true});}
+51:   if(path==='/api/tariffs'&&method==='GET')return send({items:db.prepare('SELECT * FROM tariffs ORDER BY id').all()});
