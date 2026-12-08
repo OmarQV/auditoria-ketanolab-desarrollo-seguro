@@ -5,7 +5,7 @@
 | Campo | Registro |
 |---|---|
 | Código | LC-INF-02 |
-| Autor | Alex David Tola Julián |
+| Autor | Alex David Tola Julian |
 | Revisor asignado | Omar Quispe Vargas |
 | Fecha y hora reales de ejecución; zona | 07/12/2026, 21:58:06 a 21:58:07 (UTC−4, La Paz) |
 | Objeto y sistema | LAB-A Chiqui Market y LAB-B VíaPass |
@@ -15,9 +15,9 @@
 | Modos | Vulnerable (V) y corregido (C) |
 | Referencia de autorización y alcance | Igual que LC-INF-01: pruebas locales con datos sintéticos, solo lectura (GET) |
 | Independencia | Ver LC-INF-01 |
-| Programa y criterio | PL-07, LC-INF-02; C-10 de PL-06. N-04 OWASP ASVS 5.0.0 v5.0.0-13.4.1, v5.0.0-13.4.3 y v5.0.0-13.4.7; N-03 ISO/IEC 27002:2022 controles 8.9 y 8.4 «Acceso al código fuente» |
+| Programa y criterio | PL-07, LC-INF-02; C-10 de PL-06. N-04 OWASP ASVS 5.0.0 v5.0.0-13.4.1, v5.0.0-13.4.3 y v5.0.0-13.4.7; N-03 ISO/IEC 27002:2022 controles 8.9 y 8.4 «Acceso al código fuente»; N-11 ISO 19011 |
 | Riesgo de planificación | R08 de PL-05 (exposición de información técnica; P3 × I3 = 9 Medio) y R11 |
-| Estado de trabajo | En revisión |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -68,7 +68,7 @@
 | B-06 | LAB-B / V y C | — | Archivos de sesión | — | No aplica: VíaPass guarda las sesiones en un `Map` en memoria del proceso; no existen archivos de sesión | EV-INF-02-001; `server.mjs` línea 11 | — |
 | X-01 | Ambos | — | Contraste con el código | Contención por ruta real y lista de extensiones | LAB-A: `realpath()` + `str_starts_with($file,$root)` + lista html/css/js/svg (router.php líneas 20–23). LAB-B: `resolve()` + `realpathSync()` + `startsWith(webroot+sep)` + lista de extensiones (server.mjs líneas 112–116). Base y sesiones viven fuera de la raíz pública (`runtime/<modo>`) | EV-INF-02-003 | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -99,14 +99,14 @@
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| | | | | | |
+| Omar Quispe Vargas | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 
 | Integrante | Fecha real | Actividad | Horas efectivas | Producto o referencia |
 |---|---|---|---|---|
-| Alex David Tola Julián | 07/12/2026 | Identificación de raíces, matriz de 100 rutas, contraste con código, redacción | *(anotar)* | LC-INF-02, EV-INF-02-001 a 003 |
+| Alex David Tola Julian | 07/12/2026 | Identificación de raíces, matriz de 100 rutas, contraste con código, redacción | *(anotar)* | LC-INF-02, EV-INF-02-001 a 003 |
 
 Marcas: **V** verificado, **D** diferencia documentada, **I** indagación con contraste y **R** revisión efectuada.

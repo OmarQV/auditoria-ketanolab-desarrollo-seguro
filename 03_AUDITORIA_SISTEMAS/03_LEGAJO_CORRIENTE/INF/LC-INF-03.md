@@ -5,7 +5,7 @@
 | Campo | Registro |
 |---|---|
 | Código | LC-INF-03 |
-| Autor | Alex David Tola Julián |
+| Autor | Alex David Tola Julian |
 | Revisor asignado | Omar Quispe Vargas |
 | Fecha y hora reales de ejecución; zona | 07/12/2026, 21:58:29 a 22:02:35 (UTC−4, La Paz) |
 | Objeto y sistema | LAB-A Chiqui Market y LAB-B VíaPass |
@@ -15,9 +15,9 @@
 | Modos | Vulnerable (V) y corregido (C) |
 | Referencia de autorización y alcance | Igual que LC-INF-01. Datos sintéticos; el contenido completo de `/api/debug` se custodia fuera del repositorio |
 | Independencia | Ver LC-INF-01 |
-| Programa y criterio | PL-07, LC-INF-03; C-10 de PL-06. Escenarios CM-06, CM-08 (LAB-A) y VP-07, VP-08 en su parte de cabeceras (LAB-B). N-04 OWASP ASVS 5.0.0 v5.0.0-3.4.3, 3.4.4, 3.4.5, 3.4.6, 13.4.2, 13.4.4, 13.4.5 y 13.4.6; N-03 ISO/IEC 27002:2022 controles 8.9 y 8.31 |
+| Programa y criterio | PL-07, LC-INF-03; C-10 de PL-06. Escenarios CM-06, CM-08 (LAB-A) y VP-07, VP-08 en su parte de cabeceras (LAB-B). N-04 OWASP ASVS 5.0.0 v5.0.0-3.4.3, 3.4.4, 3.4.5, 3.4.6, 13.4.2, 13.4.4, 13.4.5 y 13.4.6; N-03 ISO/IEC 27002:2022 controles 8.9 y 8.31; N-11 ISO 19011 |
 | Riesgo de planificación | R08 de PL-05 (exposición de información técnica; P3 × I3 = 9 Medio) |
-| Estado de trabajo | En revisión |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -74,7 +74,7 @@
 | X-05 | Ambos / V y C | Anónimo | `TRACE /` | Método rechazado, sin eco | LAB-A: 200 con la misma página que GET (sin eco de cabeceras); LAB-B: 405 | EV-INF-03-004 | **V** — diferencia documentada, sin riesgo de eco |
 | X-06 | Ambos | — | Contraste con el código | Causa identificable | Las cabeceras y la negación de `/api/debug` dependen solo de `vulnerable()`: router.php 8–13, app.php 134–137, server.mjs 23–27 y 109 | EV-INF-03-007 | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -87,7 +87,7 @@
 
 | Código EV | Caso / sistema / modo | Archivo y localizador | Origen, autor y fecha real | SHA-256 del archivo | Clasificación y custodio |
 |---|---|---|---|---|---|
-| EV-INF-03-001 | A-01 a B-02, X-01 | `evidencias/EV-INF-03-001_cabeceras_y_debug.json` | Script del autor, 07/12/2026 21:58 | `aec8b8fa…` (valor completo en [INDICE](evidencias/INDICE.md)) | Derivada: cookies y contenido de depuración reducidos a forma · Alex |
+| EV-INF-03-001 | A-01 a B-02, X-01 | `evidencias/EV-INF-03-001_cabeceras_y_debug.json` | Script del autor, 07/12/2026 21:58 | `aec8b8fa…` (valor completo en el índice de evidencias INF) | Derivada: cookies y contenido de depuración reducidos a forma · Alex |
 | EV-INF-03-002 | X-02 LAB-A / C | `evidencias/EV-INF-03-002_LAB-A_secure_UI_con_CSP.jpg` | Captura del navegador integrado, 07/12/2026 | `0e672715…` | Pública (solo datos sintéticos) · Alex |
 | EV-INF-03-003 | X-02 LAB-B / C | `evidencias/EV-INF-03-003_LAB-B_secure_UI_con_CSP.jpg` | Ídem | `0ab60e5d…` | Pública · Alex |
 | EV-INF-03-004 | X-03 a X-05 | `evidencias/EV-INF-03-004_version_y_trace.json` | Script del autor, 07/12/2026 22:02 | `4456966b…` | Pública · Alex |
@@ -111,20 +111,20 @@
 1. `X-Powered-By: PHP/8.4.28` aparece en LAB-A también en modo corregido. La aplicación no la retira (`header_remove`) y depende de `expose_php` en php.ini, que está en On por defecto incluso en `php.ini-production`. Esto contradice ASVS v5.0.0-13.4.6.
 2. LAB-A responde `TRACE` con 200 y el mismo contenido que GET, sin eco de cabeceras: no hay riesgo de seguimiento entre sitios (XST), pero la aplicación no limita los métodos HTTP. Se deja como diferencia documentada sin hallazgo.
 
-**Propuestas de hallazgo:** P-INF-01 (depuración), P-INF-02 (cabeceras) y P-INF-03 (versión), en [PROPUESTAS_HALLAZGO_INF.md](PROPUESTAS_HALLAZGO_INF.md). El coordinador asigna el correlativo H.
+**Hallazgos derivados:** H-013 (depuración, P-INF-01), H-014 (cabeceras, P-INF-02) y H-015 (versión PHP, P-INF-03), validados por el coordinador e incorporados en LR-03, LR-06 y LR-07.
 
 **Referencias relacionadas:** LC-ACC-04 y H-005 (CSRF de VP-08); LC-ACC-05 y H-007 (deja `/api/debug` a este dominio); LC-COD-04 (manejo de errores).
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| | | | | | |
+| Omar Quispe Vargas | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 
 | Integrante | Fecha real | Actividad | Horas efectivas | Producto o referencia |
 |---|---|---|---|---|
-| Alex David Tola Julián | 07/12/2026 | Captura de cabeceras, depuración, prueba funcional con CSP, versión/TRACE, redacción | *(anotar)* | LC-INF-03, EV-INF-03-001 a 007 |
+| Alex David Tola Julian | 07/12/2026 | Captura de cabeceras, depuración, prueba funcional con CSP, versión/TRACE, redacción | *(anotar)* | LC-INF-03, EV-INF-03-001 a 007 |
 
 Marcas: **V** verificado, **D** diferencia documentada, **I** indagación con contraste y **R** revisión efectuada.

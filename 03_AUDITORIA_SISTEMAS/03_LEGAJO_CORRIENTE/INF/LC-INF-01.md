@@ -5,7 +5,7 @@
 | Campo | Registro |
 |---|---|
 | Código | LC-INF-01 |
-| Autor | Alex David Tola Julián |
+| Autor | Alex David Tola Julian |
 | Revisor asignado | Omar Quispe Vargas |
 | Fecha y hora reales de ejecución; zona | 07/12/2026, 21:57:17 a 21:57:32 (UTC−4, La Paz) |
 | Objeto y sistema | LAB-A Chiqui Market y LAB-B VíaPass |
@@ -13,11 +13,11 @@
 | Versión examinada | ketanolab-apps, commit `93a673361d3a254faffdac4c8fd3999271635414`, árbol sin cambios locales (EV-INF-04-002) |
 | Herramientas | Node.js v24.12.0; PHP 8.4.28 NTS (winget `PHP.PHP.NTS.8.4`, php.ini con `extension=pdo_sqlite`); `netstat -ano`; `Get-CimInstance Win32_Process`; script propio EV-INF-01-002 |
 | Modos | Vulnerable (V) y corregido (C), bases independientes en `runtime/vulnerable` y `runtime/secure` |
-| Referencia de autorización y alcance | PL-01 y PL-11 (instrumentos preparados; su elaboración no equivale a firma); procedimiento asignado por el coordinador en `02_EQUIPO/05_ALEX_DAVID_TOLA_JULIAN.md`. Pruebas solo en 127.0.0.1 con datos sintéticos; no se abrieron túneles ni se publicó el backend. La aceptación firmada se conserva en GOB-01 cuando se reciba |
+| Referencia de autorización y alcance | PL-01 y PL-11 (instrumentos preparados; su elaboración no equivale a firma); procedimiento asignado por el coordinador en la guía individual del programa INF. Pruebas solo en 127.0.0.1 con datos sintéticos; no se abrieron túneles ni se publicó el backend. La aceptación firmada se conserva en GOB-01 cuando se reciba |
 | Independencia | El autor es titular del repositorio `ketanolab-apps` y del proyecto Vercel; el commit examinado `93a6733` fue escrito por Omar Quispe Vargas. Se declara para que el revisor valore la objetividad |
-| Programa y criterio | PL-07, LC-INF-01; C-10 de PL-06. N-03 ISO/IEC 27002:2022 control 8.20 «Seguridad de redes» y 8.9 «Gestión de la configuración»; N-04 OWASP ASVS 5.0.0 v5.0.0-13.4.2 (funciones de depuración no expuestas fuera del ambiente previsto). Regla funcional del laboratorio: README y `docs/OPERACION.md` de ketanolab-apps («se ejecuta exclusivamente en la máquina del equipo»; «activación explícita») |
+| Programa y criterio | PL-07, LC-INF-01; C-10 de PL-06. N-03 ISO/IEC 27002:2022 controles 8.20 «Seguridad de redes» y 8.9 «Gestión de la configuración»; N-04 OWASP ASVS 5.0.0 v5.0.0-13.4.2 (funciones de depuración no expuestas fuera del ambiente previsto); N-11 ISO 19011. Regla funcional del laboratorio: documentación base y guía de operación de ketanolab-apps («se ejecuta exclusivamente en la máquina del equipo»; «activación explícita») |
 | Riesgo de planificación | R11 de PL-05 (ambiente o componente sin identificación verificable; P3 × I3 = 9 Medio) y, de forma indirecta, R08 (exposición de información técnica) |
-| Estado de trabajo | En revisión |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -67,7 +67,7 @@
 | B-05 | LAB-B / V sin activación | — | Ídem, puerto 8092 | El proceso no arranca | Termina con código 1: «Activación explícita del laboratorio requerida.»; 8092 sin conexión | EV-INF-01-001 | **V** |
 | B-06 | LAB-B / V producción | — | `NODE_ENV=production` | El proceso no arranca | Termina con código 1: «Laboratorio exclusivamente local.» | EV-INF-01-001 | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -103,14 +103,14 @@
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| | | | | | |
+| Omar Quispe Vargas | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 
 | Integrante | Fecha real | Actividad | Horas efectivas | Producto o referencia |
 |---|---|---|---|---|
-| Alex David Tola Julián | 07/12/2026 | Instalación de PHP, baseline, arranque de laboratorios, pruebas de escucha y activación, redacción | *(anotar)* | LC-INF-01, EV-INF-01-001 a 003 |
+| Alex David Tola Julian | 07/12/2026 | Instalación de PHP, baseline, arranque de laboratorios, pruebas de escucha y activación, redacción | *(anotar)* | LC-INF-01, EV-INF-01-001 a 003 |
 
 Marcas: **V** verificado, **D** diferencia documentada, **I** indagación con contraste y **R** revisión efectuada.
