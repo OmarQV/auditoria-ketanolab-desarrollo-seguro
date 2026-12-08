@@ -1,0 +1,39 @@
+{
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "sistema": "LAB-B",
+  "modo": "vulnerable",
+  "casos": [
+    {
+      "caso": "Cierre de sesion y acceso posterior",
+      "sistema": "LAB-B",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:11.929Z",
+      "login_status": 200,
+      "acceso_antes_logout": 200,
+      "logout_status": 200,
+      "acceso_despues_logout": 401,
+      "sesion_invalidada": true
+    },
+    {
+      "caso": "PATCH perfil sin-token",
+      "sistema": "LAB-B",
+      "modo": "vulnerable",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:45:13.368Z",
+      "login_status": 200,
+      "nombre_antes": "Lucía Demo",
+      "patch_status": 200,
+      "patch_body": {
+        "user": {
+          "id": 1,
+          "name": "Lucia B-V",
+          "email": "lucia@example.test",
+          "role": "holder",
+          "balance_cents": 12500
+        }
+      },
+      "nombre_despues": "Lucia B-V"
+    }
+  ]
+}

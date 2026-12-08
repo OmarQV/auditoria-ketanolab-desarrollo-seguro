@@ -1,0 +1,12 @@
+LC-COD-02 · Inspección de código · commit 93a673361d3a254faffdac4c8fd3999271635414 · 2026-12-07T19:34:48Z
+## src/app.php (líneas 111-118)
+   111	    if($path==='/api/reviews' && $method==='GET') {
+   112	        $rows=query('SELECT r.*,u.name FROM reviews r JOIN users u ON u.id=r.user_id ORDER BY r.id DESC');respond(['items'=>$rows,'render_html'=>vulnerable()]);
+   113	    }
+   114	    if($path==='/api/reviews' && $method==='POST') {
+   115	        $u=require_user();$b=body();$text=trim((string)($b['body']??''));if($text===''||strlen($text)>2000)fail('Escribe una reseña de hasta 2000 caracteres.');
+   116	        $pid=(int)($b['product_id']??1);if(!query('SELECT id FROM products WHERE id=?',[$pid]))fail('Producto no encontrado.',404);
+   117	        $s=database()->prepare('INSERT INTO reviews(user_id,product_id,body,created_at) VALUES(?,?,?,?)');$s->execute([$u['id'],$pid,$text,gmdate('c')]);event((int)$u['id'],'review_created','product:'.$pid);respond(['ok'=>true],201);
+   118	    }
+## public/app.js (línea 22)
+    22	 if(data.render_html)body.innerHTML=r.body;else body.textContent=r.body;

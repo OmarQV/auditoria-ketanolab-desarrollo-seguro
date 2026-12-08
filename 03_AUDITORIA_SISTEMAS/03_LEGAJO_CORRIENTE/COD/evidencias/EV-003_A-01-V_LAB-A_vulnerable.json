@@ -1,0 +1,26 @@
+{
+  "caso": "A-01-V",
+  "papel": "LC-COD-01",
+  "sistema": "LAB-A",
+  "modo": "vulnerable",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T18:17:16.023Z",
+  "descripcion": "Término de búsqueda legítimo y término con sintaxis SQL",
+  "entradas": {
+    "legitima": "Miel",
+    "contraste": "zz%' OR 1=1 --"
+  },
+  "legitima": {
+    "status": 200,
+    "nombres": [
+      "Miel de altura"
+    ]
+  },
+  "contraste": {
+    "status": 200,
+    "filas_devueltas": 12,
+    "error": null
+  },
+  "productos_en_base": 12,
+  "resumen": "legítima 1 fila(s); contraste 12 de 12"
+}

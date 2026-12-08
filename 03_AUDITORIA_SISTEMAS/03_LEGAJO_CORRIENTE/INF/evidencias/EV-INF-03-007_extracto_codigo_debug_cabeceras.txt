@@ -1,0 +1,26 @@
+# EV-INF-03-007 · Extracto de código: ruta de depuración y cabeceras (commit 93a673361d3a254faffdac4c8fd3999271635414)
+# Obtenido con git show 93a6733:<archivo> | sed -n (número de línea del archivo en el commit)
+
+## apps/chiqui-market/router.php, líneas 8-13
+   8  header('Cache-Control: no-store');header('X-Lab-System: LAB-A');
+   9  if(!vulnerable()) {
+  10      header('X-Content-Type-Options: nosniff');header('Referrer-Policy: no-referrer');
+  11      header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+  12      header('X-Frame-Options: DENY');
+  13  }
+
+## apps/chiqui-market/src/app.php, líneas 134-137
+ 134      if($path==='/api/debug' && $method==='GET') {
+ 135          if(!vulnerable())fail('Ruta no disponible.',404);
+ 136          respond(['database'=>'chiqui.sqlite','users'=>query('SELECT id,name,email,role,password_hash FROM users'),'settings'=>['payment'=>'SIMULATED','support_token'=>'SYNTHETIC-NOT-A-SECRET']]);
+ 137      }
+
+## apps/viapass/server.mjs, líneas 23-27
+  23    res.setHeader('Cache-Control','no-store');res.setHeader('X-Lab-System','LAB-B');
+  24    if(!vulnerable){
+  25     res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','no-referrer');
+  26     res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+  27    }
+
+## apps/viapass/server.mjs, línea 109
+ 109    if(path==='/api/debug'&&method==='GET'){if(!vulnerable)failure('Ruta no disponible.',404);return send({settings:{provider:'LOCAL-SQLITE',token:'SYNTHETIC-NOT-A-SECRET'},schema:db.prepare("SELECT name,sql FROM sqlite_master WHERE type='table'").all()});}

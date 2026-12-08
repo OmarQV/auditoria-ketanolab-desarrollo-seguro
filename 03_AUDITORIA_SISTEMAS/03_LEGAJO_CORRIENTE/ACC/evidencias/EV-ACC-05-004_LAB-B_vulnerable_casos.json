@@ -1,0 +1,52 @@
+{
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "sistema": "LAB-B",
+  "modo": "vulnerable",
+  "casos": [
+    {
+      "id": "B-ADM-V-anon",
+      "sistema": "LAB-B",
+      "modo": "vulnerable",
+      "rol": "sin-sesion",
+      "endpoint": "/api/admin",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:36.221Z",
+      "login_status": null,
+      "status": 401,
+      "contenido": {
+        "error": "Inicia sesión para continuar.",
+        "endpoint": "/api/admin"
+      }
+    },
+    {
+      "id": "B-ADM-V-holder",
+      "sistema": "LAB-B",
+      "modo": "vulnerable",
+      "rol": "holder",
+      "endpoint": "/api/admin",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:36.309Z",
+      "login_status": 200,
+      "status": 403,
+      "contenido": {
+        "error": "Acceso de administración requerido.",
+        "endpoint": "/api/admin"
+      }
+    },
+    {
+      "id": "B-EVT-V-anon",
+      "sistema": "LAB-B",
+      "modo": "vulnerable",
+      "rol": "sin-sesion",
+      "endpoint": "/api/events",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:36.390Z",
+      "login_status": null,
+      "status": 401,
+      "contenido": {
+        "error": "Inicia sesión para continuar.",
+        "endpoint": "/api/events"
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "papel": "LC-COD-03",
+  "caso": "B-03-C",
+  "sistema": "LAB-B",
+  "modo": "corregido",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T19:38:10.530Z",
+  "login_status": 200,
+  "rol": "operator",
+  "vehiculo": {
+    "id": 201,
+    "user_id": 2,
+    "category": "Liviano"
+  },
+  "tarifa_autorizada": {
+    "category": "Liviano",
+    "price_cents": 800
+  },
+  "saldo_titular": {
+    "inicial": 10800,
+    "tras_legitimo": 10000,
+    "tras_alterado": 9200
+  },
+  "legitima": {
+    "peticion": {
+      "vehicle_id": 201,
+      "event_id": "AUD-COD03-C-LEGIT",
+      "station": "Achica Arriba"
+    },
+    "respuesta": {
+      "status": 201,
+      "body": {
+        "id": 3,
+        "event_id": "AUD-COD03-C-LEGIT",
+        "charged_cents": 800
+      }
+    }
+  },
+  "alterada": {
+    "peticion": {
+      "vehicle_id": 201,
+      "event_id": "AUD-COD03-C-TARIFA",
+      "station": "Achica Arriba",
+      "price_cents": 1
+    },
+    "respuesta": {
+      "status": 201,
+      "body": {
+        "id": 4,
+        "event_id": "AUD-COD03-C-TARIFA",
+        "charged_cents": 800
+      }
+    }
+  },
+  "pasos_persistidos": [
+    {
+      "event_id": "AUD-COD03-C-LEGIT",
+      "vehicle_id": 201,
+      "user_id": 2,
+      "charged_cents": 800
+    },
+    {
+      "event_id": "AUD-COD03-C-TARIFA",
+      "vehicle_id": 201,
+      "user_id": 2,
+      "charged_cents": 800
+    }
+  ],
+  "movimientos_ledger": [
+    {
+      "reference": "AUD-COD03-C-LEGIT",
+      "amount_cents": -800,
+      "kind": "paso"
+    },
+    {
+      "reference": "AUD-COD03-C-TARIFA",
+      "amount_cents": -800,
+      "kind": "paso"
+    }
+  ]
+}

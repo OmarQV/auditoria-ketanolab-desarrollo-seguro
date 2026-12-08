@@ -1,3 +1,4 @@
+import urllib.parse
 """Verify editable Word files, Letter PDFs, clean print content and corner codes."""
 from pathlib import Path
 from zipfile import ZipFile
@@ -17,7 +18,7 @@ def verify():
         if text.count('```')%2:errors.append(f'Unclosed code block: {f.relative_to(ROOT)}')
         for target in re.findall(r'\]\(([^)]+)\)',text):
             if '://' in target or target.startswith(('#','mailto:')):continue
-            target=target.split('#')[0]
+            target=urllib.parse.unquote(target.split('#')[0])
             if target:
                 links+=1
                 if not (f.parent/target).exists():errors.append(f'Broken link: {f.relative_to(ROOT)} -> {target}')

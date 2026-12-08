@@ -1,0 +1,57 @@
+{
+  "captured_at": "2026-12-07T18:15:52.444Z",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "branch": "main",
+  "working_tree_dirty": false,
+  "node": "v24.12.0",
+  "node_sqlite": "3.50.4",
+  "php": {
+    "php": "8.4.12",
+    "pdo_drivers": [
+      "mysql",
+      "odbc",
+      "pgsql",
+      "sqlite"
+    ],
+    "sqlite": "3.49.2"
+  },
+  "files": [
+    {
+      "path": "package-lock.json",
+      "sha256": "a499f2430fb845d634c16adbc5cd652cc839f5d1aab579a96525e2b57558fce9"
+    },
+    {
+      "path": "apps/chiqui-market/src/app.php",
+      "sha256": "c4013772ef6da59229b97c9803a10d2100f8db27b4c2b644c56cdef5c9633698"
+    },
+    {
+      "path": "apps/chiqui-market/router.php",
+      "sha256": "da26099683fbe29e78d6a8489a2e8206ca205702a9824112a508676400a0db44"
+    },
+    {
+      "path": "apps/chiqui-market/database/schema.sql",
+      "sha256": "aec9c0391dff36a9d06a702e908022a6c635cd419481832c5c602ed6234cace5"
+    },
+    {
+      "path": "apps/viapass/server.mjs",
+      "sha256": "a76502adc366b9135295363e0f49a489c7c8e88159e1eb2b414e808603819a10"
+    },
+    {
+      "path": "apps/viapass/src/database.mjs",
+      "sha256": "234f27c15ca862442210b78c3ee37f2e08d800657f5fcfe7542d236c8519e729"
+    },
+    {
+      "path": "apps/viapass/database/schema.sql",
+      "sha256": "945c09479b97a27be9a8650d410949c1534e70dd4ff8963b4760f62f71844664"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "0120c39da3dda9e689c35eeaca46654625af7950d449cf636d13bb3a10d75ab9"
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "cfea39fec45e88a8c30098635df246d5ca5bf7a98cb6a33ba6cec153d6596300"
+    }
+  ],
+  "note": "Registrar también el modo y la base restablecida en cada papel. El commit identifica código; dirty=true significa que existen cambios locales no representados por ese commit."
+}

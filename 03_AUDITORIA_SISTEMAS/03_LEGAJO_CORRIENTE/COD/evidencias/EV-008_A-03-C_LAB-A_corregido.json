@@ -1,0 +1,45 @@
+{
+  "caso": "A-03-C",
+  "papel": "LC-COD-01",
+  "sistema": "LAB-A",
+  "modo": "secure",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T18:17:18.089Z",
+  "descripcion": "Cantidad inválida (0 y texto) y cantidad válida; conciliación de stock y pedido",
+  "stock_inicial": 32,
+  "pedidos_iniciales": 2,
+  "cantidad_cero": {
+    "status": 409,
+    "error": "Producto o cantidad inválidos."
+  },
+  "cantidad_texto": {
+    "status": 409,
+    "error": "Producto o cantidad inválidos."
+  },
+  "tras_invalidos": {
+    "stock": 32,
+    "pedidos": 2
+  },
+  "valido": {
+    "status": 201,
+    "body": {
+      "id": 1003,
+      "total_cents": 2500
+    }
+  },
+  "tras_valido": {
+    "stock": 31,
+    "pedidos": 3
+  },
+  "pedido_persistido": [
+    {
+      "id": 1003,
+      "user_id": 1,
+      "total_cents": 2500,
+      "product_id": 10,
+      "quantity": 1,
+      "price_cents": 2500
+    }
+  ],
+  "resumen": "inválidos 409/409 sin cambio=true; válido 201, stock 32->31, pedidos 2->3"
+}

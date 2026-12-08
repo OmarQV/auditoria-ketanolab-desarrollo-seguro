@@ -1,0 +1,29 @@
+{
+  "papel": "LC-COD-04",
+  "caso": "B-04-V",
+  "sistema": "LAB-B",
+  "modo": "vulnerable",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T19:41:53.201Z",
+  "nombre_original": "Mateo Demo",
+  "cambio_nombre": {
+    "status": 200,
+    "nombre": "=1+1 COD04"
+  },
+  "exportacion": {
+    "status": 200,
+    "content_type": "text/csv; charset=utf-8",
+    "filas": 4,
+    "encabezado": "\"Evento\",\"Estación\",\"Centavos BOB\",\"Placa\",\"Titular\"",
+    "celdas_titular": [
+      "\"=1+1 COD04\"",
+      "\"=1+1 COD04\"",
+      "\"=1+1 COD04\""
+    ]
+  },
+  "neutralizado": false,
+  "restauracion": {
+    "status": 200,
+    "nombre": "Mateo Demo"
+  }
+}

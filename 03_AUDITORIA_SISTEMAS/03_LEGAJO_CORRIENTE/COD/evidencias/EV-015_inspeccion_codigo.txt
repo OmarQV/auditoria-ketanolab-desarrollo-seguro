@@ -1,0 +1,68 @@
+LC-COD-01 · Inspección de código · commit 93a673361d3a254faffdac4c8fd3999271635414
+Extraído el 2026-12-07T18:17:36Z con grep -n sobre el árbol limpio (working_tree_dirty=false)
+
+## LAB-A apps/chiqui-market/src/app.php
+22:    $stmt=$db->prepare('INSERT INTO users VALUES (?,?,?,?,?)');
+40:    $stmt=$db->prepare('INSERT INTO products VALUES (?,?,?,?,?,?,?)');
+47:function query(string $sql, array $args=[]): array { $s=database()->prepare($sql);$s->execute($args);return $s->fetchAll(); }
+54:    $s=database()->prepare('INSERT INTO audit_events(actor_id,action,resource,created_at) VALUES(?,?,?,?)');$s->execute([$actor,$action,$resource,gmdate('c')]);
+66:    if($path==='/api/health' && $method==='GET')respond(['ok'=>true,'system'=>'LAB-A','database'=>database()->query('PRAGMA integrity_check')->fetchColumn()]);
+70:        if(vulnerable())$u=database()->query("SELECT * FROM users WHERE email = '$email'")->fetch()?:null;
+80:        $rows=vulnerable()?database()->query("SELECT * FROM products WHERE name LIKE '%$term%' ORDER BY id")->fetchAll():query('SELECT * FROM products WHERE name LIKE ? ORDER BY id',['%'.$term.'%']);
+93:        if(!is_array($items)||count($items)<1||count($items)>20)fail('El carrito no es válido.');
+97:                $p=query('SELECT * FROM products WHERE id=?',[(int)($i['id']??0)])[0]??null;$qty=filter_var($i['quantity']??0,FILTER_VALIDATE_INT);
+102:                $s=$db->prepare('UPDATE products SET stock=stock-? WHERE id=? AND stock>=?');$s->execute([$qty,$p['id'],$qty]);
+106:            $s=$db->prepare('INSERT INTO orders(user_id,total_cents,status,created_at) VALUES(?,?,?,?)');$s->execute([$u['id'],$total,'Confirmado',gmdate('c')]);$id=(int)$db->lastInsertId();
+107:            foreach($lines as $line){$s=$db->prepare('INSERT INTO order_items(order_id,product_id,quantity,price_cents) VALUES(?,?,?,?)');$s->execute([$id,...$line]);}
+117:        $s=database()->prepare('INSERT INTO reviews(user_id,product_id,body,created_at) VALUES(?,?,?,?)');$s->execute([$u['id'],$pid,$text,gmdate('c')]);event((int)$u['id'],'review_created','product:'.$pid);respond(['ok'=>true],201);
+122:        $u=require_user();$email=(string)($_GET['email']??'');if(!filter_var($email,FILTER_VALIDATE_EMAIL))fail('Correo inválido.');
+123:        $s=database()->prepare('UPDATE users SET email=? WHERE id=?');$s->execute([$email,$u['id']]);respond(['ok'=>true]);
+127:        if(strlen($name)<2||strlen($name)>100||!filter_var($email,FILTER_VALIDATE_EMAIL))fail('Nombre o correo inválidos.');
+128:        $s=database()->prepare('UPDATE users SET name=?,email=? WHERE id=?');$s->execute([$name,$email,$u['id']]);event((int)$u['id'],'profile_updated','user:'.$u['id']);respond(['user'=>public_user(require_user())]);
+
+## LAB-B apps/viapass/server.mjs
+14:if(!vulnerable)db.exec('CREATE UNIQUE INDEX IF NOT EXISTS unique_crossing_event ON crossings(event_id)');
+38:  const user=()=>uid?db.prepare('SELECT * FROM users WHERE id=?').get(uid):null;
+43:  if(path==='/api/health'&&method==='GET')return send({ok:true,system:'LAB-B',database:db.prepare('PRAGMA integrity_check').get().integrity_check});
+45:   const b=await readBody(req);const u=db.prepare('SELECT * FROM users WHERE email=?').get(String(b.email||''));
+51:  if(path==='/api/tariffs'&&method==='GET')return send({items:db.prepare('SELECT * FROM tariffs ORDER BY id').all()});
+52:  if(path==='/api/vehicles'&&method==='GET'){const u=authenticated();return send({items:db.prepare('SELECT * FROM vehicles WHERE user_id=? ORDER BY id').all(u.id)});}
+55:   if(!/^LAB-[A-Z0-9-]{2,12}$/.test(plate)||model.length<2||model.length>80)failure('Usa una placa ficticia LAB- y un modelo válido.');
+56:   const r=db.prepare('INSERT INTO vehicles(user_id,plate,model,category) VALUES(?,?,?,?)').run(u.id,plate,model,'Liviano');event(u.id,'vehicle_created',`vehicle:${r.lastInsertRowid}`);return send({id:Number(r.lastInsertRowid)},201);
+60:   const u=authenticated();const v=db.prepare('SELECT v.*,u.name AS owner,u.email FROM vehicles v JOIN users u ON u.id=v.user_id WHERE v.id=?').get(Number(vehicleMatch[1]));
+67:   const u=authenticated();const b=await readBody(req);const name=String(b.name??u.name).trim();if(name.length<2||name.length>100)failure('Nombre inválido.');
+71:   db.prepare('UPDATE users SET name=?,role=? WHERE id=?').run(name,role,u.id);event(u.id,'profile_updated',`user:${u.id}`);return send({user:publicUser(user())});
+75:   if(!Number.isSafeInteger(amount)||amount<1000||amount>50000)failure('Recarga ficticia entre Bs 10 y Bs 500.');
+76:   db.exec('BEGIN IMMEDIATE');try{db.prepare('UPDATE users SET balance_cents=balance_cents+? WHERE id=?').run(amount,u.id);db.prepare('INSERT INTO ledger(user_id,amount_cents,kind,reference,created_at) VALUES(?,?,?,?,?)').run(u.id,amount,'recarga',randomBytes(8).toString('hex'),new Date().toISOString());event(u.id,'simulated_topup',`user:${u.id}`);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
+80:   const u=authenticated();return send({items:db.prepare('SELECT c.*,v.plate FROM crossings c JOIN vehicles v ON v.id=c.vehicle_id WHERE c.user_id=? ORDER BY c.id DESC').all(u.id)});
+86:   const v=db.prepare('SELECT * FROM vehicles WHERE id=?').get(Number(b.vehicle_id));if(!v)failure('Vehículo no encontrado.',404);
+88:   if(!/^[A-Za-z0-9_-]{3,80}$/.test(eventId)||station.length>80)failure('Identificador de paso inválido.');
+89:   if(!vulnerable){const prior=db.prepare('SELECT * FROM crossings WHERE event_id=?').get(eventId);if(prior){if(prior.vehicle_id!==v.id||prior.station!==station)failure('El evento pertenece a otro paso.',409);return send({...prior,replayed:true});}}
+90:   const tariff=db.prepare('SELECT * FROM tariffs WHERE category=?').get(v.category);
+93:   if(!Number.isSafeInteger(charge)||charge<0||charge>100000)failure('Importe inválido.');
+94:   db.exec('BEGIN IMMEDIATE');
+96:    const result=db.prepare('UPDATE users SET balance_cents=balance_cents-? WHERE id=? AND balance_cents>=?').run(charge,v.user_id,charge);if(!result.changes)failure('Saldo insuficiente.',409);
+98:    const r=db.prepare('INSERT INTO crossings(event_id,vehicle_id,user_id,station,charged_cents,created_at) VALUES(?,?,?,?,?,?)').run(eventId,v.id,v.user_id,station,charge,new Date().toISOString());
+99:    db.prepare('INSERT INTO ledger(user_id,amount_cents,kind,reference,created_at) VALUES(?,?,?,?,?)').run(v.user_id,-charge,'paso',eventId,new Date().toISOString());event(u.id,'crossing_registered',`crossing:${r.lastInsertRowid}`);db.exec('COMMIT');return send({id:Number(r.lastInsertRowid),event_id:eventId,charged_cents:charge},201);
+100:   }catch(e){db.exec('ROLLBACK');throw e;}
+102:  if(path==='/api/ledger'&&method==='GET'){const u=authenticated();return send({items:db.prepare('SELECT * FROM ledger WHERE user_id=? ORDER BY id DESC').all(u.id)});}
+104:   const u=authenticated();const rows=db.prepare('SELECT c.event_id,c.station,c.charged_cents,v.plate,u.name FROM crossings c JOIN vehicles v ON v.id=c.vehicle_id JOIN users u ON u.id=c.user_id WHERE c.user_id=?').all(u.id);
+107:  if(path==='/api/admin'&&method==='GET'){const u=authenticated();if(u.role!=='admin')failure('Acceso de administración requerido.',403);return send({items:db.prepare('SELECT id,name,email,role,balance_cents FROM users').all()});}
+108:  if(path==='/api/events'&&method==='GET'){const u=authenticated();if(u.role!=='admin')failure('Acceso de administración requerido.',403);return send({items:db.prepare('SELECT * FROM audit_events ORDER BY id DESC LIMIT 100').all()});}
+109:  if(path==='/api/debug'&&method==='GET'){if(!vulnerable)failure('Ruta no disponible.',404);return send({settings:{provider:'LOCAL-SQLITE',token:'SYNTHETIC-NOT-A-SECRET'},schema:db.prepare("SELECT name,sql FROM sqlite_master WHERE type='table'").all()});}
+
+## Restricciones de esquema
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('buyer','seller','admin')));
+CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, store TEXT NOT NULL, price_cents INTEGER NOT NULL CHECK(price_cents > 0), stock INTEGER NOT NULL CHECK(stock >= 0), art TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS orders (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), total_cents INTEGER NOT NULL CHECK(total_cents >= 0), status TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS order_items (id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id), product_id INTEGER NOT NULL REFERENCES products(id), quantity INTEGER NOT NULL CHECK(quantity > 0), price_cents INTEGER NOT NULL CHECK(price_cents >= 0));
+CREATE TABLE IF NOT EXISTS reviews (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), product_id INTEGER NOT NULL REFERENCES products(id), body TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS audit_events (id INTEGER PRIMARY KEY, actor_id INTEGER, action TEXT NOT NULL, resource TEXT NOT NULL, created_at TEXT NOT NULL);
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,name TEXT NOT NULL,email TEXT UNIQUE NOT NULL,password_hash TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN ('holder','operator','admin')),balance_cents INTEGER NOT NULL CHECK(balance_cents>=0));
+CREATE TABLE IF NOT EXISTS vehicles(id INTEGER PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id),plate TEXT UNIQUE NOT NULL,model TEXT NOT NULL,category TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS tariffs(id INTEGER PRIMARY KEY,category TEXT UNIQUE NOT NULL,price_cents INTEGER NOT NULL CHECK(price_cents>0));
+CREATE TABLE IF NOT EXISTS crossings(id INTEGER PRIMARY KEY,event_id TEXT NOT NULL,vehicle_id INTEGER NOT NULL REFERENCES vehicles(id),user_id INTEGER NOT NULL REFERENCES users(id),station TEXT NOT NULL,charged_cents INTEGER NOT NULL CHECK(charged_cents>=0),created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id),amount_cents INTEGER NOT NULL,kind TEXT NOT NULL,reference TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS audit_events(id INTEGER PRIMARY KEY,actor_id INTEGER,action TEXT NOT NULL,resource TEXT NOT NULL,created_at TEXT NOT NULL);

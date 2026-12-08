@@ -1,0 +1,41 @@
+{
+  "caso": "A-02-V",
+  "papel": "LC-COD-01",
+  "sistema": "LAB-A",
+  "modo": "vulnerable",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T18:17:16.132Z",
+  "descripcion": "Actualización de nombre válida y correo inválido; lectura del dato persistido",
+  "login_status": 200,
+  "antes": {
+    "id": 2,
+    "name": "Mateo Demo",
+    "email": "mateo@example.test"
+  },
+  "valido": {
+    "status": 200
+  },
+  "tras_valido": {
+    "id": 2,
+    "name": "Mateo Demo COD01-V",
+    "email": "mateo@example.test"
+  },
+  "invalido": {
+    "status": 400,
+    "error": "Nombre o correo inválidos."
+  },
+  "tras_invalido": {
+    "id": 2,
+    "name": "Mateo Demo COD01-V",
+    "email": "mateo@example.test"
+  },
+  "restauracion": {
+    "status": 200
+  },
+  "final": {
+    "id": 2,
+    "name": "Mateo Demo",
+    "email": "mateo@example.test"
+  },
+  "resumen": "válido 200 (persistido=true); inválido 400 (sin cambio=true)"
+}

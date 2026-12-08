@@ -1,0 +1,26 @@
+LC-COD-05 · Diferencias entre la rama vulnerable y el control corregido · commit 93a673361d3a254faffdac4c8fd3999271635414 · 2026-12-07T19:45:00Z
+El modo se elige por la variable LAB_MODE (vulnerable() en PHP, const vulnerable en Node). En cada línea, la rama vulnerable y la corregida conviven en la misma instrucción.
+
+## D1 · LC-COD-01 · chiqui-market/src/app.php:80
+$rows=vulnerable()?database()->query("SELECT * FROM products WHERE name LIKE '%$term%' ORDER BY id")->fetchAll():query('SELECT * FROM products WHERE name LIKE ? ORDER BY id',['%'.$term.'%']);
+
+## D2 · LC-COD-02 · chiqui-market/src/app.php:112
+$rows=query('SELECT r.*,u.name FROM reviews r JOIN users u ON u.id=r.user_id ORDER BY r.id DESC');respond(['items'=>$rows,'render_html'=>vulnerable()]);
+
+## D2 · LC-COD-02 · chiqui-market/public/app.js:22
+if(data.render_html)body.innerHTML=r.body;else body.textContent=r.body;
+
+## D3 · LC-COD-03 · chiqui-market/src/app.php:100
+$price=vulnerable()?(int)($i['price_cents']??$p['price_cents']):(int)$p['price_cents'];
+
+## D4 · LC-COD-03 · viapass/server.mjs:92
+const charge=vulnerable?Number(b.price_cents??tariff.price_cents):tariff.price_cents;
+
+## D5 · LC-COD-04 · viapass/server.mjs:16
+function csvCell(value){let s=String(value??'');if(!vulnerable&&/^[\s]*[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+
+## D6 · LC-COD-04 · chiqui-market/router.php:26
+catch(Throwable $e){respond(['error'=>vulnerable()?$e->getMessage():'No se pudo completar la operación.'],500);}
+
+## D6 · LC-COD-04 · viapass/server.mjs:118
+}catch(e){if(!res.headersSent)send({error:e.status?e.message:vulnerable?e.message:'No se pudo completar la operación.'},e.status||500);else res.end();}

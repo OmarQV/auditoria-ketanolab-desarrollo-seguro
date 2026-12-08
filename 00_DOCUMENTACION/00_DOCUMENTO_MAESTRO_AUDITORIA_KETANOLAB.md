@@ -1,3 +1,4 @@
+
 # Documento maestro de auditoría de sistemas
 
 | Información principal | Definición |
@@ -38,14 +39,14 @@ Los documentos SEPREC y SIAT se conservan íntegros bajo custodia local y se pub
 
 ## Equipo y productos
 
-| Integrante | Dominio | Horas |
-|---|---|---|
-| Omar Quispe Vargas | ACC — Identidades y accesos | 30 |
-| José Luis Quispe Vargas | COD — Código y aplicación | 36 |
-| Amílcar Quispe Santos | SUM — Componentes y riesgos | 32 |
-| Jhamil Calixto Mamani Quea | DAT — Datos y recuperación | 32 |
-| Alex David Tola Julián | INF — Infraestructura y configuración | 32 |
-| José Luis Gutiérrez Morales | GOB — Gobierno y documentación | 28 |
+| Integrante                  | Dominio                               | Horas |
+| --------------------------- | ------------------------------------- | ----- |
+| Omar Quispe Vargas          | ACC — Identidades y accesos           | 30    |
+| José Luis Quispe Vargas     | COD — Código y aplicación             | 36    |
+| Amílcar Quispe Santos       | SUM — Componentes y riesgos           | 32    |
+| Jhamil Calixto Mamani Quea  | DAT — Datos y recuperación            | 32    |
+| Alex David Tola Julián      | INF — Infraestructura y configuración | 32    |
+| José Luis Gutiérrez Morales | GOB — Gobierno y documentación        | 28    |
 
 Cada responsable prepara cinco procedimientos, con evidencia y conclusión. Los revisores están en PL-02 y en las guías individuales. La cantidad de hallazgos depende de los resultados y las causas se consolidan.
 

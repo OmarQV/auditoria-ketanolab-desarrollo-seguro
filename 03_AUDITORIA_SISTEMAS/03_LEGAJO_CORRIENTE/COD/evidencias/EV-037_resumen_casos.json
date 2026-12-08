@@ -1,0 +1,34 @@
+[
+  {
+    "caso": "A-03-V",
+    "legitima_total": 4200,
+    "alterada_status": 201,
+    "alterada_total": 1,
+    "autorizado": 4200,
+    "stock": "20->18"
+  },
+  {
+    "caso": "B-03-V",
+    "tarifa": 800,
+    "legitimo_cobro": 800,
+    "alterado_status": 201,
+    "alterado_cobro": 1,
+    "saldo": "10800->10000->9999"
+  },
+  {
+    "caso": "A-03-C",
+    "legitima_total": 4200,
+    "alterada_status": 201,
+    "alterada_total": 4200,
+    "autorizado": 4200,
+    "stock": "20->18"
+  },
+  {
+    "caso": "B-03-C",
+    "tarifa": 800,
+    "legitimo_cobro": 800,
+    "alterado_status": 201,
+    "alterado_cobro": 800,
+    "saldo": "10800->10000->9200"
+  }
+]

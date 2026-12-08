@@ -1,0 +1,31 @@
+{
+  "caso": "B-01-V",
+  "papel": "LC-COD-01",
+  "sistema": "LAB-B",
+  "modo": "vulnerable",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T18:17:17.057Z",
+  "descripcion": "Placa ficticia válida y placa con sintaxis SQL; lectura de vehicles",
+  "vehiculos_iniciales": 3,
+  "valido": {
+    "status": 201,
+    "entrada": "lab-c01v"
+  },
+  "persistido": [
+    {
+      "id": 202,
+      "user_id": 2,
+      "plate": "LAB-C01V",
+      "model": "Modelo de prueba COD01",
+      "category": "Liviano"
+    }
+  ],
+  "tras_valido": 4,
+  "invalido": {
+    "status": 400,
+    "entrada": "LAB-X'); DROP TABLE vehicles;--",
+    "error": "Usa una placa ficticia LAB- y un modelo válido."
+  },
+  "tras_invalido": 4,
+  "resumen": "válido 201 (normalizada a LAB-C01V); inválido 400; vehículos 3->4->4"
+}

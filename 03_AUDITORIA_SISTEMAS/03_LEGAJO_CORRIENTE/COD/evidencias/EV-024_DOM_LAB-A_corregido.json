@@ -1,0 +1,24 @@
+{
+  "captura": "DOM tras cargar la página en el navegador integrado (Chromium) y esperar 1,5 s",
+  "url": "http://127.0.0.1:8181/",
+  "ts": "2026-12-07T19:34:20.292Z",
+  "body_dataset_auditProof": null,
+  "em_element": false,
+  "img_element": false,
+  "reviews_innerHTML": [
+    "COD02 &lt;img src=\"x\" id=\"cod02-img\" onerror=\"document.body.dataset.auditProof='cod02'\"&gt;",
+    "COD02 &lt;em id=\"cod02-em\"&gt;marca enfasis&lt;/em&gt; fin",
+    "COD02 reseña de texto: buen producto."
+  ],
+  "reviews_textContent": [
+    "COD02 <img src=\"x\" id=\"cod02-img\" onerror=\"document.body.dataset.auditProof='cod02'\">",
+    "COD02 <em id=\"cod02-em\">marca enfasis</em> fin",
+    "COD02 reseña de texto: buen producto."
+  ],
+  "errores_consola": "ninguno",
+  "papel": "LC-COD-02",
+  "sistema": "LAB-A",
+  "modo": "corregido",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "script_de_lectura": "document.querySelectorAll('#reviews .review-item div') → innerHTML/textContent; document.body.dataset.auditProof; selectores #cod02-em y #cod02-img"
+}

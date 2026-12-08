@@ -1,0 +1,75 @@
+{
+  "papel": "LC-COD-03",
+  "caso": "A-03-C",
+  "sistema": "LAB-A",
+  "modo": "corregido",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "ejecutado_en": "2026-12-07T19:38:10.357Z",
+  "login_status": 200,
+  "producto_autorizado": {
+    "id": 4,
+    "name": "Miel de altura",
+    "price_cents": 4200,
+    "stock": 20
+  },
+  "legitima": {
+    "peticion": {
+      "items": [
+        {
+          "id": 4,
+          "quantity": 1
+        }
+      ]
+    },
+    "respuesta": {
+      "status": 201,
+      "body": {
+        "id": 1004,
+        "total_cents": 4200
+      }
+    },
+    "persistido": [
+      {
+        "id": 1004,
+        "user_id": 2,
+        "total_cents": 4200,
+        "product_id": 4,
+        "quantity": 1,
+        "price_cents": 4200
+      }
+    ]
+  },
+  "alterada": {
+    "peticion": {
+      "items": [
+        {
+          "id": 4,
+          "quantity": 1,
+          "price_cents": 1
+        }
+      ]
+    },
+    "respuesta": {
+      "status": 201,
+      "body": {
+        "id": 1005,
+        "total_cents": 4200
+      }
+    },
+    "persistido": [
+      {
+        "id": 1005,
+        "user_id": 2,
+        "total_cents": 4200,
+        "product_id": 4,
+        "quantity": 1,
+        "price_cents": 4200
+      }
+    ]
+  },
+  "producto_despues": {
+    "price_cents": 4200,
+    "stock": 18
+  },
+  "diferencia_centavos": 0
+}

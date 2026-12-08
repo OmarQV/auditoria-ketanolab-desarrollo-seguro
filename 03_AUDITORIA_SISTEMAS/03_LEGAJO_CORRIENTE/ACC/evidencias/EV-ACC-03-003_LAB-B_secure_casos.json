@@ -1,0 +1,80 @@
+{
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "sistema": "LAB-B",
+  "modo": "secure",
+  "casos": [
+    {
+      "caso": "VP-02 asignacion de rol",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:39:38.504Z",
+      "login_status": 200,
+      "rol_antes": {
+        "id": 1,
+        "role": "holder"
+      },
+      "patch_status": 200,
+      "patch_body": {
+        "user": {
+          "id": 1,
+          "name": "Lucía Demo",
+          "email": "lucia@example.test",
+          "role": "holder",
+          "balance_cents": 12500
+        }
+      },
+      "rol_despues": {
+        "id": 1,
+        "role": "holder"
+      },
+      "escalo": false
+    },
+    {
+      "caso": "VP-05 paso desde titular",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:39:38.665Z",
+      "login_status": 200,
+      "estado_antes": {
+        "crossings": 2,
+        "lucia_balance": 12500,
+        "mateo_balance": 9800
+      },
+      "post_status": 403,
+      "post_body": {
+        "error": "Se requiere un operador."
+      },
+      "estado_despues": {
+        "crossings": 2,
+        "lucia_balance": 12500,
+        "mateo_balance": 9800
+      }
+    },
+    {
+      "caso": "Paso legitimo de operador",
+      "sistema": "LAB-B",
+      "modo": "secure",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:39:38.800Z",
+      "login_status": 200,
+      "estado_antes": {
+        "crossings": 2,
+        "lucia_balance": 12500,
+        "mateo_balance": 9800
+      },
+      "post_status": 201,
+      "post_body": {
+        "id": 3,
+        "event_id": "AUD-ROL-OPC",
+        "charged_cents": 800
+      },
+      "estado_despues": {
+        "crossings": 3,
+        "lucia_balance": 12500,
+        "mateo_balance": 9000
+      }
+    }
+  ]
+}
