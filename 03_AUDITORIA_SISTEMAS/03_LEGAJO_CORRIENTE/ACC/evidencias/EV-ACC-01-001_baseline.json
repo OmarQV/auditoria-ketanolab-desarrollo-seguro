@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-07T21:26:50.951Z",
+  "authorization": "Solicitud directa de Omar en el chat para ejecutar LC-ACC-01 y LC-ACC-02 en laboratorio local sintético. No acredita aceptación firmada empresarial.",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "tracked_changes": "",
+  "node": "v24.22.1",
+  "node_sqlite": "3.53.4",
+  "php": {
+    "php": "8.2.12",
+    "pdo_drivers": [
+      "mysql",
+      "sqlite"
+    ],
+    "sqlite": "3.39.2"
+  },
+  "platform": "win32",
+  "arch": "x64",
+  "run_id": "acc-2026-12-07T21-26-50-950Z",
+  "runtime_relative": "runtime/acc-2026-12-07T21-26-50-950Z",
+  "source_files": [
+    {
+      "path": "apps/chiqui-market/src/app.php",
+      "sha256": "c4013772ef6da59229b97c9803a10d2100f8db27b4c2b644c56cdef5c9633698"
+    },
+    {
+      "path": "apps/chiqui-market/router.php",
+      "sha256": "da26099683fbe29e78d6a8489a2e8206ca205702a9824112a508676400a0db44"
+    },
+    {
+      "path": "apps/chiqui-market/database/schema.sql",
+      "sha256": "aec9c0391dff36a9d06a702e908022a6c635cd419481832c5c602ed6234cace5"
+    },
+    {
+      "path": "apps/viapass/server.mjs",
+      "sha256": "a76502adc366b9135295363e0f49a489c7c8e88159e1eb2b414e808603819a10"
+    },
+    {
+      "path": "apps/viapass/src/database.mjs",
+      "sha256": "234f27c15ca862442210b78c3ee37f2e08d800657f5fcfe7542d236c8519e729"
+    },
+    {
+      "path": "apps/viapass/database/schema.sql",
+      "sha256": "945c09479b97a27be9a8650d410949c1534e70dd4ff8963b4760f62f71844664"
+    }
+  ]
+}

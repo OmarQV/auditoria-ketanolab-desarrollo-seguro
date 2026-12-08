@@ -1,0 +1,92 @@
+apps/chiqui-market/src/app.php
+ 44         INSERT INTO reviews VALUES(1,2,1,'Una pieza bonita y hecha con mucho cuidado.','2026-12-01T15:00:00Z');");
+ 45     $db->commit();
+ 46 }
+ 47 function query(string $sql, array $args=[]): array { $s=database()->prepare($sql);$s->execute($args);return $s->fetchAll(); }
+ 48 function public_user(array $u): array { unset($u['password_hash']);return $u; }
+ 49 function respond($data, int $status=200): void { http_response_code($status);header('Content-Type: application/json; charset=utf-8');echo json_encode($data,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);exit; }
+ 50 function fail(string $message,int $status=400): void { respond(['error'=>$message],$status); }
+ 51 function current_user(): ?array { $id=$_SESSION['uid']??null;return $id ? (query('SELECT * FROM users WHERE id=?',[$id])[0]??null) : null; }
+ 52 function require_user(): array { $u=current_user();if(!$u)fail('Inicia sesión para continuar.',401);return $u; }
+ 53 function event(?int $actor,string $action,string $resource): void {
+ 54     $s=database()->prepare('INSERT INTO audit_events(actor_id,action,resource,created_at) VALUES(?,?,?,?)');$s->execute([$actor,$action,$resource,gmdate('c')]);
+ 55 }
+ 56 function body(): array { $raw=file_get_contents('php://input');$data=json_decode($raw?:'{}',true,32,JSON_THROW_ON_ERROR);if(!is_array($data))fail('Objeto JSON requerido.');return $data; }
+ 57 function mutation_guard(): void {
+ 58     if(!vulnerable() && !hash_equals($_SESSION['csrf'],$_SERVER['HTTP_X_CSRF_TOKEN']??''))fail('Token CSRF inválido.',403);
+ 59 }
+ 60 function api(string $path): void {
+ 61     $method=$_SERVER['REQUEST_METHOD'];
+ 62     if(in_array($method,['POST','PUT','PATCH','DELETE'],true))mutation_guard();
+ 63     if($path==='/api/session' && $method==='GET') {
+ 64         $u=current_user();respond(['user'=>$u?public_user($u):null,'csrf'=>$_SESSION['csrf'],'mode'=>vulnerable()?'vulnerable':'secure','system'=>'LAB-A']);
+ 65     }
+ 66     if($path==='/api/health' && $method==='GET')respond(['ok'=>true,'system'=>'LAB-A','database'=>database()->query('PRAGMA integrity_check')->fetchColumn()]);
+ 67     if($path==='/api/login' && $method==='POST') {
+ 68         $b=body();$email=(string)($b['email']??'');$password=(string)($b['password']??'');
+ 69         // CM-01: concatenation permits a local authentication-bypass exercise.
+ 70         if(vulnerable())$u=database()->query("SELECT * FROM users WHERE email = '$email'")->fetch()?:null;
+ 71         else $u=query('SELECT * FROM users WHERE email=?',[$email])[0]??null;
+ 72         $injected=vulnerable() && preg_match('/(?:--|\bor\b)/i',$email);
+ 73         if(!$u || (!$injected && !password_verify($password,$u['password_hash']))) {event(null,'login_failed','session');fail('Correo o contraseña incorrectos.',401);}
+ 74         session_regenerate_id(true);$_SESSION['uid']=$u['id'];$_SESSION['csrf']=bin2hex(random_bytes(24));event((int)$u['id'],'login','session');respond(['user'=>public_user($u),'csrf'=>$_SESSION['csrf']]);
+ 75     }
+
+ 83     if($path==='/api/orders' && $method==='GET') {$u=require_user();respond(['items'=>query('SELECT * FROM orders WHERE user_id=? ORDER BY id DESC',[$u['id']])]);}
+ 84     if(preg_match('~^/api/orders/(\d+)$~',$path,$m) && $method==='GET') {
+ 85         $u=require_user();$o=query('SELECT o.*,u.name AS customer,u.email FROM orders o JOIN users u ON u.id=o.user_id WHERE o.id=?',[(int)$m[1]])[0]??null;
+ 86         if(!$o)fail('Pedido no encontrado.',404);
+ 87         // CM-02: object ownership intentionally omitted in vulnerable mode.
+ 88         if(!vulnerable() && (int)$o['user_id']!==(int)$u['id'] && $u['role']!=='admin')fail('No puedes consultar este pedido.',403);
+ 89         $o['items']=query('SELECT i.*,p.name FROM order_items i JOIN products p ON p.id=i.product_id WHERE i.order_id=?',[$o['id']]);respond($o);
+ 90     }
+
+apps/chiqui-market/router.php
+ 16 session_set_cookie_params(['httponly'=>true,'samesite'=>vulnerable()?'Lax':'Strict','path'=>'/']);session_start();$_SESSION['csrf']??=bin2hex(random_bytes(24));
+ 17 $path=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH)?:'/';
+ 18 try {
+ 19     if(str_starts_with($path,'/api/'))api($path);
+ 20     $root=realpath(__DIR__.'/public');$file=realpath($root.($path==='/'?'/index.html':$path));
+
+apps/viapass/server.mjs
+ 28   const cookie=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('viapass_session='));
+ 29   let sid=cookie?.slice('viapass_session='.length);
+ 30   if(!sid||!sessions.has(sid)||sessions.get(sid).expires<Date.now()){
+ 31    if(sid)sessions.delete(sid);
+ 32    if(sessions.size>5000)for(const [key,s]of sessions)if(s.expires<Date.now())sessions.delete(key);
+ 33    if(sessions.size>5000)failure('Demasiadas sesiones de prueba. Reinicia el laboratorio.',503);
+ 34    sid=randomBytes(32).toString('hex');sessions.set(sid,{uid:null,csrf:randomBytes(24).toString('hex'),expires:Date.now()+3600000});
+ 35    res.setHeader('Set-Cookie',`viapass_session=${sid}; Path=/; HttpOnly; SameSite=${vulnerable?'Lax':'Strict'}`);
+ 36   }
+ 37   sess=sessions.get(sid);uid=sess.uid;
+ 38   const user=()=>uid?db.prepare('SELECT * FROM users WHERE id=?').get(uid):null;
+ 39   const authenticated=()=>{const u=user();if(!u)failure('Inicia sesión para continuar.',401);return u;};
+ 40   const url=new URL(req.url,'http://localhost');const path=url.pathname;const method=req.method;
+ 41   if(['POST','PATCH','PUT','DELETE'].includes(method)&&!vulnerable&&req.headers['x-csrf-token']!==sess.csrf)failure('Token CSRF inválido.',403);
+ 42   if(path==='/api/session'&&method==='GET')return send({user:publicUser(user()),csrf:sess.csrf,mode:vulnerable?'vulnerable':'secure',system:'LAB-B'});
+ 43   if(path==='/api/health'&&method==='GET')return send({ok:true,system:'LAB-B',database:db.prepare('PRAGMA integrity_check').get().integrity_check});
+ 44   if(path==='/api/login'&&method==='POST'){
+ 45    const b=await readBody(req);const u=db.prepare('SELECT * FROM users WHERE email=?').get(String(b.email||''));
+ 46    if(!u||!verifyPassword(String(b.password||''),u.password_hash)){event(null,'login_failed','session');failure('Correo o contraseña incorrectos.',401);}
+ 47    sessions.delete(sid);sid=randomBytes(32).toString('hex');sess={uid:u.id,csrf:randomBytes(24).toString('hex'),expires:Date.now()+3600000};sessions.set(sid,sess);
+ 48    res.setHeader('Set-Cookie',`viapass_session=${sid}; Path=/; HttpOnly; SameSite=${vulnerable?'Lax':'Strict'}`);event(u.id,'login','session');return send({user:publicUser(u),csrf:sess.csrf});
+ 49   }
+ 50   if(path==='/api/logout'&&method==='POST'){sessions.delete(sid);res.setHeader('Set-Cookie','viapass_session=; Path=/; HttpOnly; Max-Age=0; SameSite=Strict');return send({ok:true});}
+ 51   if(path==='/api/tariffs'&&method==='GET')return send({items:db.prepare('SELECT * FROM tariffs ORDER BY id').all()});
+
+ 53   if(path==='/api/vehicles'&&method==='POST'){
+ 54    const u=authenticated();const b=await readBody(req);const plate=String(b.plate||'').trim().toUpperCase();const model=String(b.model||'').trim();
+ 55    if(!/^LAB-[A-Z0-9-]{2,12}$/.test(plate)||model.length<2||model.length>80)failure('Usa una placa ficticia LAB- y un modelo válido.');
+ 56    const r=db.prepare('INSERT INTO vehicles(user_id,plate,model,category) VALUES(?,?,?,?)').run(u.id,plate,model,'Liviano');event(u.id,'vehicle_created',`vehicle:${r.lastInsertRowid}`);return send({id:Number(r.lastInsertRowid)},201);
+ 57   }
+ 58   const vehicleMatch=path.match(/^\/api\/vehicles\/(\d+)$/);
+ 59   if(vehicleMatch&&method==='GET'){
+ 60    const u=authenticated();const v=db.prepare('SELECT v.*,u.name AS owner,u.email FROM vehicles v JOIN users u ON u.id=v.user_id WHERE v.id=?').get(Number(vehicleMatch[1]));
+ 61    if(!v)failure('Vehículo no encontrado.',404);
+ 62    // VP-01: owner check absent in training mode.
+ 63    if(!vulnerable&&v.user_id!==u.id&&!['operator','admin'].includes(u.role))failure('No puedes consultar este vehículo.',403);
+ 64    return send(v);
+ 65   }
+ 66   if(path==='/api/profile'&&method==='PATCH'){
+ 67    const u=authenticated();const b=await readBody(req);const name=String(b.name??u.name).trim();if(name.length<2||name.length>100)failure('Nombre inválido.');
+ 68    // VP-02: role from client is mass-assigned only in the exercise branch.

@@ -1,0 +1,60 @@
+{
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "sistema": "LAB-A",
+  "modo": "vulnerable",
+  "casos": [
+    {
+      "id": "A-REP-V-anon",
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "rol": "sin-sesion",
+      "endpoint": "/api/reports",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:35.598Z",
+      "login_status": null,
+      "status": 200,
+      "contenido": {
+        "items_count": 2,
+        "fields": [
+          "id",
+          "user_id",
+          "total_cents",
+          "status",
+          "created_at",
+          "email"
+        ],
+        "endpoint": "/api/reports"
+      }
+    },
+    {
+      "id": "A-EVT-V-anon",
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "rol": "sin-sesion",
+      "endpoint": "/api/events",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:35.913Z",
+      "login_status": null,
+      "status": 401,
+      "contenido": {
+        "error": "Inicia sesión para continuar.",
+        "endpoint": "/api/events"
+      }
+    },
+    {
+      "id": "A-EVT-V-buyer",
+      "sistema": "LAB-A",
+      "modo": "vulnerable",
+      "rol": "buyer",
+      "endpoint": "/api/events",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:36.061Z",
+      "login_status": 200,
+      "status": 403,
+      "contenido": {
+        "error": "Acceso de administración requerido.",
+        "endpoint": "/api/events"
+      }
+    }
+  ]
+}

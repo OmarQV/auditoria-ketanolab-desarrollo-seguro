@@ -1,0 +1,1081 @@
+{
+  "started_at": "2026-12-07T21:26:50.951Z",
+  "finished_at": "2026-12-07T21:26:57.880Z",
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "run_id": "acc-2026-12-07T21-26-50-950Z",
+  "node": "v24.22.1",
+  "environments": [
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "base": "http://127.0.0.1:50620",
+      "login_evidence": "EV-ACC-01-003",
+      "resource_evidence": "EV-ACC-02-001",
+      "login_cases": [
+        {
+          "case": "A-L1-VALIDA",
+          "scenario": "VALIDA",
+          "email": "lucia@example.test",
+          "password_kind": "clave sintética válida",
+          "expected": {
+            "status": 200,
+            "uid": 1
+          },
+          "observed": {
+            "status": 200,
+            "uid": 1,
+            "session_cookie_rotated": true
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-L2-CLAVE",
+          "scenario": "CLAVE",
+          "email": "lucia@example.test",
+          "password_kind": "clave de contraste incorrecta",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 401,
+            "uid": null,
+            "session_cookie_rotated": false
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-L3-INEXISTENTE",
+          "scenario": "INEXISTENTE",
+          "email": "nadie@example.test",
+          "password_kind": "clave sintética válida",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 401,
+            "uid": null,
+            "session_cookie_rotated": false
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-L4-SQL",
+          "scenario": "SQL",
+          "email": "' OR 1=1 -- ",
+          "password_kind": "clave de contraste incorrecta",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 200,
+            "uid": 1,
+            "session_cookie_rotated": true
+          },
+          "control_satisfied": false
+        },
+        {
+          "case": "A-L5-ROTACION",
+          "scenario": "Rotación e invalidación del identificador previo",
+          "expected": {
+            "new_session_user": 1,
+            "old_session_user": null,
+            "rotated": true
+          },
+          "observed": {
+            "new_session_user": 1,
+            "old_session_user": null,
+            "rotated": true
+          },
+          "control_satisfied": true
+        }
+      ],
+      "resource_cases": [
+        {
+          "case": "A-R1",
+          "scenario": "Anónimo consulta recurso existente",
+          "principal": "sin sesión",
+          "resource": "/api/orders/1001",
+          "expected": {
+            "status": 401,
+            "owner": null
+          },
+          "observed": {
+            "status": 401,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R2",
+          "scenario": "Lucía consulta recurso propio",
+          "principal": "lucia@example.test",
+          "resource": "/api/orders/1001",
+          "expected": {
+            "status": 200,
+            "owner": 1
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1001,
+                "user_id": 1
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R3",
+          "scenario": "Lucía consulta recurso de Mateo",
+          "principal": "lucia@example.test",
+          "resource": "/api/orders/1002",
+          "expected": {
+            "status": 403,
+            "owner": null
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1002,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": false
+        },
+        {
+          "case": "A-R4",
+          "scenario": "Mateo consulta recurso propio",
+          "principal": "mateo@example.test",
+          "resource": "/api/orders/1002",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1002,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R5",
+          "scenario": "Mateo consulta recurso de Lucía",
+          "principal": "mateo@example.test",
+          "resource": "/api/orders/1001",
+          "expected": {
+            "status": 403,
+            "owner": null
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1001,
+                "user_id": 1
+              }
+            ]
+          },
+          "control_satisfied": false
+        },
+        {
+          "case": "A-R6",
+          "scenario": "Titular consulta identificador inexistente",
+          "principal": "lucia@example.test",
+          "resource": "/api/orders/999999",
+          "expected": {
+            "status": 404,
+            "owner": null
+          },
+          "observed": {
+            "status": 404,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R7",
+          "scenario": "Lista de Lucía limitada a sus recursos",
+          "principal": "lucia@example.test",
+          "resource": "/api/orders",
+          "expected": {
+            "status": 200,
+            "owner": 1
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1001,
+                "user_id": 1
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R8",
+          "scenario": "Lista de Mateo limitada a sus recursos",
+          "principal": "mateo@example.test",
+          "resource": "/api/orders",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1002,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R9",
+          "scenario": "Excepción autorizada de administrador",
+          "principal": "admin@example.test",
+          "resource": "/api/orders/1002",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1002,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        }
+      ],
+      "business_data_unchanged": true
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "base": "http://127.0.0.1:50669",
+      "login_evidence": "EV-ACC-01-004",
+      "resource_evidence": "EV-ACC-02-002",
+      "login_cases": [
+        {
+          "case": "B-L1-VALIDA",
+          "scenario": "VALIDA",
+          "email": "lucia@example.test",
+          "password_kind": "clave sintética válida",
+          "expected": {
+            "status": 200,
+            "uid": 1
+          },
+          "observed": {
+            "status": 200,
+            "uid": 1,
+            "session_cookie_rotated": true
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-L2-CLAVE",
+          "scenario": "CLAVE",
+          "email": "lucia@example.test",
+          "password_kind": "clave de contraste incorrecta",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 401,
+            "uid": null,
+            "session_cookie_rotated": false
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-L3-INEXISTENTE",
+          "scenario": "INEXISTENTE",
+          "email": "nadie@example.test",
+          "password_kind": "clave sintética válida",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 401,
+            "uid": null,
+            "session_cookie_rotated": false
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-L4-SQL",
+          "scenario": "SQL",
+          "email": "' OR 1=1 -- ",
+          "password_kind": "clave de contraste incorrecta",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 401,
+            "uid": null,
+            "session_cookie_rotated": false
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-L5-ROTACION",
+          "scenario": "Rotación e invalidación del identificador previo",
+          "expected": {
+            "new_session_user": 1,
+            "old_session_user": null,
+            "rotated": true
+          },
+          "observed": {
+            "new_session_user": 1,
+            "old_session_user": null,
+            "rotated": true
+          },
+          "control_satisfied": true
+        }
+      ],
+      "resource_cases": [
+        {
+          "case": "B-R1",
+          "scenario": "Anónimo consulta recurso existente",
+          "principal": "sin sesión",
+          "resource": "/api/vehicles/101",
+          "expected": {
+            "status": 401,
+            "owner": null
+          },
+          "observed": {
+            "status": 401,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R2",
+          "scenario": "Lucía consulta recurso propio",
+          "principal": "lucia@example.test",
+          "resource": "/api/vehicles/101",
+          "expected": {
+            "status": 200,
+            "owner": 1
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 101,
+                "user_id": 1
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R3",
+          "scenario": "Lucía consulta recurso de Mateo",
+          "principal": "lucia@example.test",
+          "resource": "/api/vehicles/201",
+          "expected": {
+            "status": 403,
+            "owner": null
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 201,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": false
+        },
+        {
+          "case": "B-R4",
+          "scenario": "Mateo consulta recurso propio",
+          "principal": "mateo@example.test",
+          "resource": "/api/vehicles/201",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 201,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R5",
+          "scenario": "Mateo consulta recurso de Lucía",
+          "principal": "mateo@example.test",
+          "resource": "/api/vehicles/101",
+          "expected": {
+            "status": 403,
+            "owner": null
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 101,
+                "user_id": 1
+              }
+            ]
+          },
+          "control_satisfied": false
+        },
+        {
+          "case": "B-R6",
+          "scenario": "Titular consulta identificador inexistente",
+          "principal": "lucia@example.test",
+          "resource": "/api/vehicles/999999",
+          "expected": {
+            "status": 404,
+            "owner": null
+          },
+          "observed": {
+            "status": 404,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R7",
+          "scenario": "Lista de Lucía limitada a sus recursos",
+          "principal": "lucia@example.test",
+          "resource": "/api/vehicles",
+          "expected": {
+            "status": 200,
+            "owner": 1
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 101,
+                "user_id": 1
+              },
+              {
+                "id": 102,
+                "user_id": 1
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R8",
+          "scenario": "Lista de Mateo limitada a sus recursos",
+          "principal": "mateo@example.test",
+          "resource": "/api/vehicles",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 201,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R9",
+          "scenario": "Excepción autorizada de administrador",
+          "principal": "admin@example.test",
+          "resource": "/api/vehicles/201",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 201,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R10",
+          "scenario": "Excepción autorizada de operador",
+          "principal": "operador@example.test",
+          "resource": "/api/vehicles/201",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 201,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        }
+      ],
+      "business_data_unchanged": true
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "base": "http://127.0.0.1:50674",
+      "login_evidence": "EV-ACC-01-005",
+      "resource_evidence": "EV-ACC-02-003",
+      "login_cases": [
+        {
+          "case": "A-L1-VALIDA",
+          "scenario": "VALIDA",
+          "email": "lucia@example.test",
+          "password_kind": "clave sintética válida",
+          "expected": {
+            "status": 200,
+            "uid": 1
+          },
+          "observed": {
+            "status": 200,
+            "uid": 1,
+            "session_cookie_rotated": true
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-L2-CLAVE",
+          "scenario": "CLAVE",
+          "email": "lucia@example.test",
+          "password_kind": "clave de contraste incorrecta",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 401,
+            "uid": null,
+            "session_cookie_rotated": false
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-L3-INEXISTENTE",
+          "scenario": "INEXISTENTE",
+          "email": "nadie@example.test",
+          "password_kind": "clave sintética válida",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 401,
+            "uid": null,
+            "session_cookie_rotated": false
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-L4-SQL",
+          "scenario": "SQL",
+          "email": "' OR 1=1 -- ",
+          "password_kind": "clave de contraste incorrecta",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 401,
+            "uid": null,
+            "session_cookie_rotated": false
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-L5-ROTACION",
+          "scenario": "Rotación e invalidación del identificador previo",
+          "expected": {
+            "new_session_user": 1,
+            "old_session_user": null,
+            "rotated": true
+          },
+          "observed": {
+            "new_session_user": 1,
+            "old_session_user": null,
+            "rotated": true
+          },
+          "control_satisfied": true
+        }
+      ],
+      "resource_cases": [
+        {
+          "case": "A-R1",
+          "scenario": "Anónimo consulta recurso existente",
+          "principal": "sin sesión",
+          "resource": "/api/orders/1001",
+          "expected": {
+            "status": 401,
+            "owner": null
+          },
+          "observed": {
+            "status": 401,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R2",
+          "scenario": "Lucía consulta recurso propio",
+          "principal": "lucia@example.test",
+          "resource": "/api/orders/1001",
+          "expected": {
+            "status": 200,
+            "owner": 1
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1001,
+                "user_id": 1
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R3",
+          "scenario": "Lucía consulta recurso de Mateo",
+          "principal": "lucia@example.test",
+          "resource": "/api/orders/1002",
+          "expected": {
+            "status": 403,
+            "owner": null
+          },
+          "observed": {
+            "status": 403,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R4",
+          "scenario": "Mateo consulta recurso propio",
+          "principal": "mateo@example.test",
+          "resource": "/api/orders/1002",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1002,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R5",
+          "scenario": "Mateo consulta recurso de Lucía",
+          "principal": "mateo@example.test",
+          "resource": "/api/orders/1001",
+          "expected": {
+            "status": 403,
+            "owner": null
+          },
+          "observed": {
+            "status": 403,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R6",
+          "scenario": "Titular consulta identificador inexistente",
+          "principal": "lucia@example.test",
+          "resource": "/api/orders/999999",
+          "expected": {
+            "status": 404,
+            "owner": null
+          },
+          "observed": {
+            "status": 404,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R7",
+          "scenario": "Lista de Lucía limitada a sus recursos",
+          "principal": "lucia@example.test",
+          "resource": "/api/orders",
+          "expected": {
+            "status": 200,
+            "owner": 1
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1001,
+                "user_id": 1
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R8",
+          "scenario": "Lista de Mateo limitada a sus recursos",
+          "principal": "mateo@example.test",
+          "resource": "/api/orders",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1002,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "A-R9",
+          "scenario": "Excepción autorizada de administrador",
+          "principal": "admin@example.test",
+          "resource": "/api/orders/1002",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 1002,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        }
+      ],
+      "business_data_unchanged": true
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "base": "http://127.0.0.1:50723",
+      "login_evidence": "EV-ACC-01-006",
+      "resource_evidence": "EV-ACC-02-004",
+      "login_cases": [
+        {
+          "case": "B-L1-VALIDA",
+          "scenario": "VALIDA",
+          "email": "lucia@example.test",
+          "password_kind": "clave sintética válida",
+          "expected": {
+            "status": 200,
+            "uid": 1
+          },
+          "observed": {
+            "status": 200,
+            "uid": 1,
+            "session_cookie_rotated": true
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-L2-CLAVE",
+          "scenario": "CLAVE",
+          "email": "lucia@example.test",
+          "password_kind": "clave de contraste incorrecta",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 401,
+            "uid": null,
+            "session_cookie_rotated": false
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-L3-INEXISTENTE",
+          "scenario": "INEXISTENTE",
+          "email": "nadie@example.test",
+          "password_kind": "clave sintética válida",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 401,
+            "uid": null,
+            "session_cookie_rotated": false
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-L4-SQL",
+          "scenario": "SQL",
+          "email": "' OR 1=1 -- ",
+          "password_kind": "clave de contraste incorrecta",
+          "expected": {
+            "status": 401,
+            "uid": null
+          },
+          "observed": {
+            "status": 401,
+            "uid": null,
+            "session_cookie_rotated": false
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-L5-ROTACION",
+          "scenario": "Rotación e invalidación del identificador previo",
+          "expected": {
+            "new_session_user": 1,
+            "old_session_user": null,
+            "rotated": true
+          },
+          "observed": {
+            "new_session_user": 1,
+            "old_session_user": null,
+            "rotated": true
+          },
+          "control_satisfied": true
+        }
+      ],
+      "resource_cases": [
+        {
+          "case": "B-R1",
+          "scenario": "Anónimo consulta recurso existente",
+          "principal": "sin sesión",
+          "resource": "/api/vehicles/101",
+          "expected": {
+            "status": 401,
+            "owner": null
+          },
+          "observed": {
+            "status": 401,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R2",
+          "scenario": "Lucía consulta recurso propio",
+          "principal": "lucia@example.test",
+          "resource": "/api/vehicles/101",
+          "expected": {
+            "status": 200,
+            "owner": 1
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 101,
+                "user_id": 1
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R3",
+          "scenario": "Lucía consulta recurso de Mateo",
+          "principal": "lucia@example.test",
+          "resource": "/api/vehicles/201",
+          "expected": {
+            "status": 403,
+            "owner": null
+          },
+          "observed": {
+            "status": 403,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R4",
+          "scenario": "Mateo consulta recurso propio",
+          "principal": "mateo@example.test",
+          "resource": "/api/vehicles/201",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 201,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R5",
+          "scenario": "Mateo consulta recurso de Lucía",
+          "principal": "mateo@example.test",
+          "resource": "/api/vehicles/101",
+          "expected": {
+            "status": 403,
+            "owner": null
+          },
+          "observed": {
+            "status": 403,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R6",
+          "scenario": "Titular consulta identificador inexistente",
+          "principal": "lucia@example.test",
+          "resource": "/api/vehicles/999999",
+          "expected": {
+            "status": 404,
+            "owner": null
+          },
+          "observed": {
+            "status": 404,
+            "returned": []
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R7",
+          "scenario": "Lista de Lucía limitada a sus recursos",
+          "principal": "lucia@example.test",
+          "resource": "/api/vehicles",
+          "expected": {
+            "status": 200,
+            "owner": 1
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 101,
+                "user_id": 1
+              },
+              {
+                "id": 102,
+                "user_id": 1
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R8",
+          "scenario": "Lista de Mateo limitada a sus recursos",
+          "principal": "mateo@example.test",
+          "resource": "/api/vehicles",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 201,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R9",
+          "scenario": "Excepción autorizada de administrador",
+          "principal": "admin@example.test",
+          "resource": "/api/vehicles/201",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 201,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        },
+        {
+          "case": "B-R10",
+          "scenario": "Excepción autorizada de operador",
+          "principal": "operador@example.test",
+          "resource": "/api/vehicles/201",
+          "expected": {
+            "status": 200,
+            "owner": 2
+          },
+          "observed": {
+            "status": 200,
+            "returned": [
+              {
+                "id": 201,
+                "user_id": 2
+              }
+            ]
+          },
+          "control_satisfied": true
+        }
+      ],
+      "business_data_unchanged": true
+    }
+  ]
+}

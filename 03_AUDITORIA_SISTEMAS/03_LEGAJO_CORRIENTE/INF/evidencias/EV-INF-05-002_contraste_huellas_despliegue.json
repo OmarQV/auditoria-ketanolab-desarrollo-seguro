@@ -1,0 +1,14 @@
+{
+  "paper": "LC-INF-05",
+  "captured": "2026-12-08T02:01:47.957Z",
+  "purpose": "Explicar las 12 diferencias de huella entre dist/ local y el despliegue",
+  "finding": "Las 12 diferencias corresponden a finales de línea: el clon local en Windows usa core.autocrlf=true (archivos de texto en CRLF), Vercel compila desde Git en LF. Tras normalizar CRLF->LF las 12 huellas coinciden con lo publicado; los 16 SVG generados por scripts/sync-assets.mjs ya coincidían.",
+  "git_eol": "i/lf w/crlf en apps/chiqui-market/src/app.php y apps/viapass/server.mjs (git ls-files --eol)",
+  "result": {
+    "files": 28,
+    "identical_raw": 16,
+    "identical_after_crlf_normalization": 12,
+    "different": 0
+  },
+  "demo_password_note": "client.js precarga lucia@example.test y la contraseña de práctica documentada en el README (cuenta sintética, campo de solo lectura en modo demostración). No es un secreto ni una credencial real."
+}

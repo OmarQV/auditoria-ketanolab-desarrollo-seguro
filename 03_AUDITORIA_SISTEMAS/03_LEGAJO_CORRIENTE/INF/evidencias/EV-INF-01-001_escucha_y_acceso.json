@@ -1,0 +1,264 @@
+{
+  "paper": "LC-INF-01",
+  "captured": {
+    "utc": "2026-12-08T01:57:17.030Z",
+    "bolivia": "2026-12-07T21:57:17.030-04:00"
+  },
+  "finished": {
+    "utc": "2026-12-08T01:57:32.406Z",
+    "bolivia": "2026-12-07T21:57:32.406-04:00"
+  },
+  "installation": "nativa (npm run lab / npm run secure), Windows 11 x64",
+  "listening": [
+    {
+      "proto": "TCP",
+      "local": "127.0.0.1:8081",
+      "state": "LISTENING",
+      "pid": 10608
+    },
+    {
+      "proto": "TCP",
+      "local": "127.0.0.1:8082",
+      "state": "LISTENING",
+      "pid": 12208
+    },
+    {
+      "proto": "TCP",
+      "local": "127.0.0.1:8181",
+      "state": "LISTENING",
+      "pid": 14428
+    },
+    {
+      "proto": "TCP",
+      "local": "127.0.0.1:8182",
+      "state": "LISTENING",
+      "pid": 32452
+    }
+  ],
+  "processes": [
+    {
+      "pid": 10608,
+      "ppid": 14528,
+      "name": "php.exe",
+      "commandLine": "\"<php-8.4-winget>/php.exe\" -S 127.0.0.1:8081 -t apps/chiqui-market/public apps/chiqui-market/router.php"
+    },
+    {
+      "pid": 12208,
+      "ppid": 14528,
+      "name": "node.exe",
+      "commandLine": "\"<nodejs>\\node.exe\" apps/viapass/server.mjs"
+    },
+    {
+      "pid": 14428,
+      "ppid": 21556,
+      "name": "php.exe",
+      "commandLine": "\"<php-8.4-winget>/php.exe\" -S 127.0.0.1:8181 -t apps/chiqui-market/public apps/chiqui-market/router.php"
+    },
+    {
+      "pid": 32452,
+      "ppid": 21556,
+      "name": "node.exe",
+      "commandLine": "\"<nodejs>\\node.exe\" apps/viapass/server.mjs"
+    }
+  ],
+  "access": [
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "port": 8081,
+      "via": "127.0.0.1",
+      "result": 200,
+      "reported_mode": "vulnerable"
+    },
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "port": 8081,
+      "via": "localhost (Host: localhost)",
+      "result": 200,
+      "reported_mode": "vulnerable"
+    },
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "port": 8081,
+      "via": "[::1] (IPv6 loopback)",
+      "result": "sin conexión (ECONNREFUSED)",
+      "reported_mode": null
+    },
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "port": 8081,
+      "via": "IP de red local [IP LAN]",
+      "result": "sin conexión (ECONNREFUSED)",
+      "reported_mode": null
+    },
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "port": 8081,
+      "via": "Host ajeno (Host: lab.example.test)",
+      "result": 403,
+      "reported_mode": null,
+      "body_excerpt": "Solo acceso local."
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "port": 8082,
+      "via": "127.0.0.1",
+      "result": 200,
+      "reported_mode": "vulnerable"
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "port": 8082,
+      "via": "localhost (Host: localhost)",
+      "result": 200,
+      "reported_mode": "vulnerable"
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "port": 8082,
+      "via": "[::1] (IPv6 loopback)",
+      "result": "sin conexión (ECONNREFUSED)",
+      "reported_mode": null
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "port": 8082,
+      "via": "IP de red local [IP LAN]",
+      "result": "sin conexión (ECONNREFUSED)",
+      "reported_mode": null
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "port": 8082,
+      "via": "Host ajeno (Host: lab.example.test)",
+      "result": 403,
+      "body_excerpt": "{\"error\":\"Solo acceso local.\"}"
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "port": 8181,
+      "via": "127.0.0.1",
+      "result": 200,
+      "reported_mode": "secure"
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "port": 8181,
+      "via": "localhost (Host: localhost)",
+      "result": 200,
+      "reported_mode": "secure"
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "port": 8181,
+      "via": "[::1] (IPv6 loopback)",
+      "result": "sin conexión (ECONNREFUSED)",
+      "reported_mode": null
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "port": 8181,
+      "via": "IP de red local [IP LAN]",
+      "result": "sin conexión (ECONNREFUSED)",
+      "reported_mode": null
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "port": 8181,
+      "via": "Host ajeno (Host: lab.example.test)",
+      "result": 403,
+      "reported_mode": null,
+      "body_excerpt": "Solo acceso local."
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "port": 8182,
+      "via": "127.0.0.1",
+      "result": 200,
+      "reported_mode": "secure"
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "port": 8182,
+      "via": "localhost (Host: localhost)",
+      "result": 200,
+      "reported_mode": "secure"
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "port": 8182,
+      "via": "[::1] (IPv6 loopback)",
+      "result": "sin conexión (ECONNREFUSED)",
+      "reported_mode": null
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "port": 8182,
+      "via": "IP de red local [IP LAN]",
+      "result": "sin conexión (ECONNREFUSED)",
+      "reported_mode": null
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "port": 8182,
+      "via": "Host ajeno (Host: lab.example.test)",
+      "result": 403,
+      "body_excerpt": "{\"error\":\"Solo acceso local.\"}"
+    }
+  ],
+  "activation": [
+    {
+      "system": "LAB-B",
+      "case": "vulnerable sin LAB_ALLOW_VULNERABLE",
+      "process_exited": true,
+      "exit_code": 1,
+      "message": "Error: Activación explícita del laboratorio requerida.\r",
+      "port_8092": "sin conexión (ECONNREFUSED)"
+    },
+    {
+      "system": "LAB-B",
+      "case": "vulnerable con NODE_ENV=production",
+      "process_exited": true,
+      "exit_code": 1,
+      "message": "Error: Laboratorio exclusivamente local.\r",
+      "port_8092": "sin conexión (ECONNREFUSED)"
+    },
+    {
+      "system": "LAB-A",
+      "case": "vulnerable sin LAB_ALLOW_VULNERABLE",
+      "port_8091": 503,
+      "body": "Activación explícita del laboratorio requerida."
+    },
+    {
+      "system": "LAB-A",
+      "case": "vulnerable con NODE_ENV=production",
+      "port_8091": 503,
+      "body": "Laboratorio exclusivamente local."
+    }
+  ],
+  "declared": {
+    "scripts/lab.mjs": "php -S 127.0.0.1:<puerto>; LAB_ALLOW_VULNERABLE=1 solo con --mode=vulnerable; puertos 8081/8082 vulnerable y 8181/8182 corregido",
+    "apps/viapass/server.mjs": "host = LAB_CONTAINER==='1' ? '0.0.0.0' : '127.0.0.1'; aborta si VERCEL o NODE_ENV=production; aborta si vulnerable sin LAB_ALLOW_VULNERABLE=1; 403 si Host no es localhost/127.0.0.1/[::1] o el par remoto no es loopback (fuera de contenedor)",
+    "apps/chiqui-market/router.php": "503 si VERCEL o NODE_ENV=production; 503 si vulnerable sin LAB_ALLOW_VULNERABLE=1; 403 si Host no es local o REMOTE_ADDR no es loopback (fuera de contenedor)",
+    "compose.yaml": "publica 127.0.0.1:8081/8082 (lab) y 127.0.0.1:8181/8182 (secure); dentro del contenedor escucha 0.0.0.0 con LAB_CONTAINER=1"
+  }
+}

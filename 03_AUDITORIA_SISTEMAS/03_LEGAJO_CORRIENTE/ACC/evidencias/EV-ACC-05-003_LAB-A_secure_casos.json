@@ -1,0 +1,97 @@
+{
+  "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+  "sistema": "LAB-A",
+  "modo": "secure",
+  "casos": [
+    {
+      "id": "A-REP-C-anon",
+      "sistema": "LAB-A",
+      "modo": "secure",
+      "rol": "sin-sesion",
+      "endpoint": "/api/reports",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:35.609Z",
+      "login_status": null,
+      "status": 403,
+      "contenido": {
+        "error": "Acceso de administración requerido.",
+        "endpoint": "/api/reports"
+      }
+    },
+    {
+      "id": "A-REP-C-buyer",
+      "sistema": "LAB-A",
+      "modo": "secure",
+      "rol": "buyer",
+      "endpoint": "/api/reports",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:35.759Z",
+      "login_status": 200,
+      "status": 403,
+      "contenido": {
+        "error": "Acceso de administración requerido.",
+        "endpoint": "/api/reports"
+      }
+    },
+    {
+      "id": "A-REP-C-admin",
+      "sistema": "LAB-A",
+      "modo": "secure",
+      "rol": "admin",
+      "endpoint": "/api/reports",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:35.904Z",
+      "login_status": 200,
+      "status": 200,
+      "contenido": {
+        "items_count": 2,
+        "fields": [
+          "id",
+          "user_id",
+          "total_cents",
+          "status",
+          "created_at",
+          "email"
+        ],
+        "endpoint": "/api/reports"
+      }
+    },
+    {
+      "id": "A-EVT-C-anon",
+      "sistema": "LAB-A",
+      "modo": "secure",
+      "rol": "sin-sesion",
+      "endpoint": "/api/events",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:35.920Z",
+      "login_status": null,
+      "status": 401,
+      "contenido": {
+        "error": "Inicia sesión para continuar.",
+        "endpoint": "/api/events"
+      }
+    },
+    {
+      "id": "A-EVT-C-admin",
+      "sistema": "LAB-A",
+      "modo": "secure",
+      "rol": "admin",
+      "endpoint": "/api/events",
+      "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+      "ts": "2026-12-07T22:53:36.202Z",
+      "login_status": 200,
+      "status": 200,
+      "contenido": {
+        "items_count": 3,
+        "fields": [
+          "id",
+          "actor_id",
+          "action",
+          "resource",
+          "created_at"
+        ],
+        "endpoint": "/api/events"
+      }
+    }
+  ]
+}

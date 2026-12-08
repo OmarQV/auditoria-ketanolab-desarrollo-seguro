@@ -1,0 +1,203 @@
+{
+  "paper": "LC-INF-04",
+  "captured": {
+    "utc": "2026-12-08T02:00:02.878Z",
+    "bolivia": "2026-12-07T22:00:02.878-04:00"
+  },
+  "finished": {
+    "utc": "2026-12-08T02:00:12.598Z",
+    "bolivia": "2026-12-07T22:00:12.598-04:00"
+  },
+  "versions": {
+    "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+    "working_tree_changes": "(ninguno)",
+    "node": "v24.12.0",
+    "php": {
+      "php": "8.4.28",
+      "ini": "php.ini propio con extension=pdo_sqlite",
+      "pdo": [
+        "sqlite"
+      ],
+      "sqlite": "3.54.1"
+    },
+    "php_origen": "winget PHP.PHP.NTS.8.4 (windows.php.net), instalado el 07/12/2026 para esta prueba",
+    "os": "Microsoft Windows 11 Pro 10.0.26200"
+  },
+  "processes": [
+    {
+      "local": "127.0.0.1:8081",
+      "pid": 10608,
+      "name": "php.exe",
+      "owner": "Windows\\[usuario-local]"
+    },
+    {
+      "local": "127.0.0.1:8082",
+      "pid": 12208,
+      "name": "node.exe",
+      "owner": "Windows\\[usuario-local]"
+    },
+    {
+      "local": "127.0.0.1:8181",
+      "pid": 14428,
+      "name": "php.exe",
+      "owner": "Windows\\[usuario-local]"
+    },
+    {
+      "local": "127.0.0.1:8182",
+      "pid": 32452,
+      "name": "node.exe",
+      "owner": "Windows\\[usuario-local]"
+    }
+  ],
+  "shell_elevated": "False",
+  "user_in_local_administrators": "True",
+  "declared": {
+    "LAB_MODE": "secure | vulnerable según --mode",
+    "LAB_ALLOW_VULNERABLE": "'1' solo en modo vulnerable; '0' en corregido",
+    "LAB_DB_PATH": "runtime/<modo>/<app>.sqlite",
+    "PORT": "VíaPass: 8082 / 8182 (PHP recibe el puerto en la línea de comandos)",
+    "secretos": "ninguna variable secreta; no existe .env en el repositorio"
+  },
+  "effective": [
+    {
+      "port": 8081,
+      "expected": "LAB-A/vulnerable",
+      "reported": "LAB-A/vulnerable"
+    },
+    {
+      "port": 8082,
+      "expected": "LAB-B/vulnerable",
+      "reported": "LAB-B/vulnerable"
+    },
+    {
+      "port": 8181,
+      "expected": "LAB-A/secure",
+      "reported": "LAB-A/secure"
+    },
+    {
+      "port": 8182,
+      "expected": "LAB-B/secure",
+      "reported": "LAB-B/secure"
+    }
+  ],
+  "data_separation": {
+    "files": {
+      "vulnerable": [
+        {
+          "name": "chiqui.sqlite",
+          "type": "archivo",
+          "bytes": 32768
+        },
+        {
+          "name": "sessions",
+          "type": "carpeta",
+          "bytes": null
+        },
+        {
+          "name": "viapass.sqlite",
+          "type": "archivo",
+          "bytes": 40960
+        }
+      ],
+      "secure": [
+        {
+          "name": "chiqui.sqlite",
+          "type": "archivo",
+          "bytes": 32768
+        },
+        {
+          "name": "sessions",
+          "type": "carpeta",
+          "bytes": null
+        },
+        {
+          "name": "viapass.sqlite",
+          "type": "archivo",
+          "bytes": 45056
+        }
+      ]
+    },
+    "acl": {
+      "runtime/vulnerable": [
+        "<ketanolab-apps>\\runtime\\vulnerable S-1-15-3-3557520199-3666692283-3112367039-3524159787-2791857073-3163583606-3692855932:(I)(F)",
+        "S-1-15-3-3557520199-3666692283-3112367039-3524159787-2791857073-3163583606-3692855932:(I)(OI)(CI)(IO)(F)",
+        "Windows\\[usuario-local]:(I)(OI)(CI)(F)",
+        "Windows\\CodexSandboxUsers:(I)(OI)(CI)(RX)",
+        "NT AUTHORITY\\SYSTEM:(I)(OI)(CI)(F)",
+        "BUILTIN\\Administradores:(I)(OI)(CI)(F)"
+      ],
+      "runtime/secure": [
+        "<ketanolab-apps>\\runtime\\secure S-1-15-3-3557520199-3666692283-3112367039-3524159787-2791857073-3163583606-3692855932:(I)(F)",
+        "S-1-15-3-3557520199-3666692283-3112367039-3524159787-2791857073-3163583606-3692855932:(I)(OI)(CI)(IO)(F)",
+        "Windows\\[usuario-local]:(I)(OI)(CI)(F)",
+        "Windows\\CodexSandboxUsers:(I)(OI)(CI)(RX)",
+        "NT AUTHORITY\\SYSTEM:(I)(OI)(CI)(F)",
+        "BUILTIN\\Administradores:(I)(OI)(CI)(F)"
+      ],
+      "runtime/vulnerable/sessions": [
+        "<ketanolab-apps>\\runtime\\vulnerable\\sessions S-1-15-3-3557520199-3666692283-3112367039-3524159787-2791857073-3163583606-3692855932:(I)(F)",
+        "S-1-15-3-3557520199-3666692283-3112367039-3524159787-2791857073-3163583606-3692855932:(I)(OI)(CI)(IO)(F)",
+        "Windows\\[usuario-local]:(I)(OI)(CI)(F)",
+        "Windows\\CodexSandboxUsers:(I)(OI)(CI)(RX)",
+        "NT AUTHORITY\\SYSTEM:(I)(OI)(CI)(F)",
+        "BUILTIN\\Administradores:(I)(OI)(CI)(F)"
+      ]
+    },
+    "recovery_point": {
+      "command": "node scripts/lab.mjs backup --mode=vulnerable",
+      "status": 0,
+      "dir": "<ketanolab-apps>\\backups\\vulnerable\\2026-12-08T02-00-11-181Z"
+    },
+    "legit_operations": [
+      {
+        "system": "LAB-B/vulnerable",
+        "action": "POST /api/vehicles placa LAB-INF04 como lucia",
+        "status": 201
+      },
+      {
+        "system": "LAB-A/vulnerable",
+        "action": "POST /api/reviews producto 1 como lucia",
+        "status": 201
+      }
+    ],
+    "before": {
+      "LAB-B/vulnerable": [
+        "LAB-101",
+        "LAB-102"
+      ],
+      "LAB-B/secure": [
+        "LAB-101",
+        "LAB-102"
+      ],
+      "LAB-A/vulnerable": 1,
+      "LAB-A/secure": 1
+    },
+    "after": {
+      "LAB-B/vulnerable": [
+        "LAB-101",
+        "LAB-102",
+        "LAB-INF04"
+      ],
+      "LAB-B/secure": [
+        "LAB-101",
+        "LAB-102"
+      ],
+      "LAB-A/vulnerable": 2,
+      "LAB-A/secure": 1
+    }
+  },
+  "compose": {
+    "modality_used": "nativa",
+    "compose_file_sha256": "0120c39da3dda9e689c35eeaca46654625af7950d449cf636d13bb3a10d75ab9",
+    "docker_daemon": "no disponible (Docker Desktop detenido)",
+    "digest": "no obtenido: no se construyeron ni ejecutaron imágenes",
+    "static_review": [
+      "puertos publicados solo en 127.0.0.1",
+      "read_only: true, tmpfs /tmp, cap_drop ALL, no-new-privileges",
+      "usuario no root (1000:1000 en Chiqui, node en VíaPass)",
+      "volúmenes distintos por modo",
+      "imágenes base por etiqueta (php:8.4-cli, node:24-bookworm-slim), sin digest fijado",
+      "LAB_CONTAINER=1 escucha 0.0.0.0 dentro del contenedor y omite la verificación del par remoto; la restricción depende de la publicación en 127.0.0.1"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+# EV-INF-02-003 · Extracto de código: servicio de archivos estáticos y ubicación de datos privados
+# Commit 93a673361d3a254faffdac4c8fd3999271635414 · obtenido con git show 93a6733:<archivo> | sed -n (número de línea del archivo en el commit)
+
+## apps/chiqui-market/router.php, líneas 15-15
+  15  $sessionDir=dirname(database_path()).'/sessions';if(!is_dir($sessionDir))mkdir($sessionDir,0700,true);session_save_path($sessionDir);
+
+## apps/chiqui-market/router.php, líneas 18-24
+  18  try {
+  19      if(str_starts_with($path,'/api/'))api($path);
+  20      $root=realpath(__DIR__.'/public');$file=realpath($root.($path==='/'?'/index.html':$path));
+  21      if(!$file || !is_file($file) || !str_starts_with($file,$root.DIRECTORY_SEPARATOR)) {http_response_code(404);exit('Recurso no encontrado.');}
+  22      $types=['html'=>'text/html; charset=utf-8','css'=>'text/css; charset=utf-8','js'=>'text/javascript; charset=utf-8','svg'=>'image/svg+xml'];
+  23      $ext=pathinfo($file,PATHINFO_EXTENSION);if(!isset($types[$ext])){http_response_code(404);exit;}
+  24      header('Content-Type: '.$types[$ext]);readfile($file);
+
+## apps/chiqui-market/src/app.php, líneas 5-8
+   5  function vulnerable(): bool { return getenv('LAB_MODE') === 'vulnerable'; }
+   6  function database_path(): string {
+   7      return getenv('LAB_DB_PATH') ?: dirname(__DIR__, 3).'/runtime/secure/chiqui.sqlite';
+   8  }
+
+## apps/viapass/server.mjs, líneas 12-12
+  12  const webroot=realpathSync(fileURLToPath(new URL('./public',import.meta.url)));
+
+## apps/viapass/server.mjs, líneas 110-117
+ 110    if(path.startsWith('/api/'))failure('Recurso no encontrado.',404);
+ 111    if(!['GET','HEAD'].includes(method))failure('Método no permitido.',405);
+ 112    const file=resolve(webroot,'.'+(path==='/'?'/index.html':decodeURIComponent(path)));
+ 113    if(!file.startsWith(webroot+sep))failure('Recurso no encontrado.',404);
+ 114    let real;try{real=realpathSync(file);if(!statSync(real).isFile())failure('Recurso no encontrado.',404);}catch{failure('Recurso no encontrado.',404);}
+ 115    if(!real.startsWith(webroot+sep))failure('Recurso no encontrado.',404);
+ 116    const type={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml'}[extname(real)];if(!type)failure('Recurso no encontrado.',404);
+ 117    res.writeHead(200,{'Content-Type':type});res.end(method==='HEAD'?'':readFileSync(real));

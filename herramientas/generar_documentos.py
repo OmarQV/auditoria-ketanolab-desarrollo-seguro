@@ -135,6 +135,12 @@ def audit_team(doc):
         rows.append([entry['name'],entry['role'],'LC-'+entry['program']+'-01 a 05',entry['reviewer']])
     make_table(doc,rows)
 
+def picture(doc,caption,path):
+    p=doc.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.keep_with_next=True;p.paragraph_format.space_after=Pt(2)
+    shape=p.add_run().add_picture(str(path),width=Inches(6.4))
+    if shape.height>Inches(6.8):shape.width=int(shape.width*Inches(6.8)/shape.height);shape.height=Inches(6.8)
+    c=doc.add_paragraph();rich(c,caption,9);c.paragraph_format.space_after=Pt(8)
+
 def append_paper(doc,entry,first=True):
     set_section(doc.sections[-1] if first else doc.add_section(WD_SECTION_START.NEW_PAGE),entry['code'])
     text=(ROOT/entry['path']).read_text(encoding='utf-8')
@@ -143,6 +149,8 @@ def append_paper(doc,entry,first=True):
     while i<len(lines):
         line=lines[i].strip()
         if not line:i+=1;continue
+        if line.startswith('!['):
+            m=re.match(r'!\[(.*)\]\((.+)\)$',line);picture(doc,m.group(1),(ROOT/entry['path']).parent/m.group(2));i+=1;continue
         if line=='[[ORGANIGRAMA]]':organigram(doc);i+=1;continue
         if line=='[[ARQUITECTURA]]':architecture(doc);i+=1;continue
         if line=='[[FLUJO_DESARROLLO]]':development_flow(doc);i+=1;continue
@@ -189,7 +197,7 @@ def build_docx(phase=None):
 
 def main():
     phase=next((arg.split('=',1)[1] for arg in sys.argv if arg.startswith('--phase=')),None)
-    if phase not in (None,'LP','PL'):raise ValueError('Phase must be LP or PL')
+    if phase not in (None,'LP','PL','LC'):raise ValueError('Phase must be LP, PL or LC')
     outputs=build_docx(phase);print(json.dumps({'docx_created':len(outputs)}),flush=True)
     filelist=ROOT/'03_AUDITORIA_SISTEMAS/00_CONTROL'/('EXPORTAR_'+(phase or 'TODOS')+'.json')
     filelist.write_text(json.dumps([Path(p).relative_to(ROOT).as_posix() for p in outputs],ensure_ascii=False,indent=2),encoding='utf-8')
