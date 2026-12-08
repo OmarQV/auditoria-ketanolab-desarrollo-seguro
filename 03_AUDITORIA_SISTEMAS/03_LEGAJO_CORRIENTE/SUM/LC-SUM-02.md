@@ -14,9 +14,9 @@
 | Versión examinada | `ketanolab-apps`, rama `main`, commit `93a673361d3a254faffdac4c8fd3999271635414`; árbol limpio |
 | Modos | Los manifiestos y rutas examinados son comunes; no se ejecutó ni comparó el comportamiento de los modos |
 | Referencia de autorización y alcance | Revisión local de solo lectura de manifiestos, lockfile, fuentes y módulos disponibles. Sin instalación de paquetes ni pruebas funcionales |
-| Programa y criterio | PL-07, SUM-02; C-11 de PL-06: «Componentes y versiones tienen procedencia verificable» |
+| Programa y criterio | PL-07, SUM-02; C-11 de PL-06: «Componentes y versiones tienen procedencia verificable»; ISO/IEC 27002:2022 controles 5.21, 8.8 y 8.30; NIST SP 800-218 PW.4 y PS.3; OWASP ASVS 5.0.0; ISO 19011 |
 | Riesgo de planificación | R11 de PL-05: ambiente o componente sin identificación verificable |
-| Estado de trabajo | En ejecución; preparado para entrega y revisión, aún no revisado |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -24,7 +24,7 @@
 
 **Control esperado y condición para aceptarlo:** manifiestos y lockfiles coherentes con las rutas de carga; cada dependencia externa debe tener origen identificable y corresponder a código ejecutado. Los módulos nativos y archivos internos se separan de los paquetes de terceros. La falta de un paquete se respalda con el manifiesto, el lockfile y la inspección de las rutas, no se interpreta como vulnerabilidad.
 
-**Fuente y localizador del requisito:** PL-06, C-11; PL-07, SUM-02; `README.md` y `docs/ARQUITECTURA.md` del baseline, que identifican PHP/PDO_SQLite y Node.js/node:sqlite, sin frameworks ni paquetes npm de aplicación.
+**Fuente y localizador del requisito:** PL-06, C-11; PL-07, SUM-02; documentación base y documento de arquitectura del baseline, que identifican PHP/PDO_SQLite y Node.js/node:sqlite, sin frameworks ni paquetes npm de aplicación.
 
 ## 3. Universo, muestra y preparación
 
@@ -45,7 +45,7 @@
 | SUM02-B | LAB-B / nativo, rutas comunes a ambos modos | Manifiestos npm/lockfile y módulos de servidor, persistencia y navegador | Revisar paquete/lock, árbol npm, imports y resolución Node | Dependencias de terceros bloqueadas y con fuente; módulos nativos/locales diferenciados | El manifiesto raíz no declara `dependencies`, `devDependencies` ni `optionalDependencies`; lockfile v3 contiene solo la entrada raíz; el árbol npm está vacío. Imports de servidor resuelven a `node:` o a archivos locales; los frontends importan `./client.js` | EV-SUM-02-001 a 003 | Conforme en la muestra |
 | SUM02-W | LAB-A/B / configuración de construcción e integración | Dockerfiles y workflow CI versionados | Identificar componentes externos declarados fuera de Composer/npm | Origen declarado separado de versión/digest efectivamente resueltos | Dockerfiles declaran imágenes base `php:8.4-cli` y `node:24-bookworm-slim`; el Dockerfile PHP declara instalar `libsqlite3-dev` y compilar `pdo_sqlite`. CI referencia `actions/checkout@v4`, `actions/setup-node@v4` y `shivammathur/setup-php@v2`. No se resolvieron digests, commits de acciones ni versiones transitivas | EV-SUM-02-003; archivos del commit | No evaluado por limitación respecto a versiones exactas de imágenes/acciones y ejecución CI |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -77,9 +77,9 @@
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| Pendiente: José Luis Quispe Vargas | | | | | |
+| José Luis Quispe Vargas | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 

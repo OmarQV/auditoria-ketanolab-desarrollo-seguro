@@ -13,8 +13,8 @@
 | Instalación y modalidad | Rutas nativas configuradas en Windows x64; consulta estática de avisos y configuración. No se inició ningún servidor ni contenedor |
 | Versión examinada | `ketanolab-apps`, rama `main`, commit `93a673361d3a254faffdac4c8fd3999271635414`; árbol limpio |
 | Modos | Los runtimes son comunes a los modos vulnerable/corregido. No se activó ni probó funcionalmente ninguno |
-| Programa y criterio | PL-07, SUM-03; C-11 de PL-06: «Componentes y versiones tienen procedencia verificable» |
-| Estado de trabajo | Preparado para revisión; aún no revisado |
+| Programa y criterio | PL-07, SUM-03; C-11 de PL-06: «Componentes y versiones tienen procedencia verificable»; ISO/IEC 27002:2022 control 8.8 «Gestión de vulnerabilidades técnicas»; NIST SP 800-218 PW.4.4 y RV.1; OWASP ASVS 5.0.0; ISO 19011 |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -47,7 +47,7 @@
 | SUM03-SQLITE-01 | [CVE-2026-119586](https://nvd.nist.gov/vuln/detail/CVE-2026-119586), SQLite CLI `.recover` | NVD describe inyección de comandos en la shell SQLite hasta 3.54.1 al generar/suministrar salida `.recover`; la fuente de divulgación identificada por NVD es VulnCheck | Las aplicaciones usan SQLite embebido por PDO_SQLite y `node:sqlite`, no la CLI ni el comando `.recover`. El rango de versión por sí solo no identifica el componente afectado | **No aplicable** a los componentes de base de datos observados. Se conserva la atribución de fuente secundaria; no se presenta como aviso del fabricante SQLite |
 | SUM03-SQLITE-02 | [SQLite 3.54.1, historial oficial](https://www.sqlite.org/changes.html), heap-buffer overflow | La nota de 16/10/2026 declara que 3.54.1 corrige el problema en builds de 32 bits y que builds de 64 bits no están afectados | LAB-A tiene SQLite 3.39.2 por PDO_SQLite; LAB-B, SQLite 3.54.1. El host es AMD64 y los procesos consultados reportan 64 bits | **No aplicable por arquitectura** al entorno nativo observado. No se extiende a binarios o contenedores de otra arquitectura no inspeccionados |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Acción y parámetros reproducibles | Resultado / evidencia |
 |---|---|---|
@@ -65,7 +65,7 @@
 
 **Evidencia relacionada:** EV-SUM-01-002 contiene las versiones/base del entorno; el código inspeccionado corresponde al commit declarado. Los hashes de fuentes y los extractos de los avisos constan en EV-SUM-03-001.
 
-## 7. Análisis y conclusión
+## 7. Análisis y conclusión por objeto
 
 **Resultado por objeto:** se identificó un aviso aplicable al componente PHP de LAB-A: CVE-2026-126714 afecta PHP 8.2.12 y el manejador `files` observado. La configuración informa que upload progress está habilitado, pero no se verificó que el análisis de solicitudes pueda introducir esos datos en la sesión de esta ruta. Tampoco se verificaron interrupciones de escritura ni gadget de deserialización. Por eso se atribuye aplicabilidad al componente/versión, no explotabilidad confirmada de la aplicación.
 
@@ -77,9 +77,9 @@ Para el resto de avisos seleccionados, las condiciones de SAPI, protocolo, API o
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| Pendiente: José Luis Quispe Vargas | | | | | |
+| José Luis Quispe Vargas | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 

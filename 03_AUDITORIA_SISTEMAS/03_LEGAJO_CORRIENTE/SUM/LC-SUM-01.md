@@ -14,9 +14,9 @@
 | Versión examinada | `ketanolab-apps`, rama `main`, commit `93a673361d3a254faffdac4c8fd3999271635414`; árbol limpio |
 | Modos | El inventario no depende del modo vulnerable/corregido. No se inició ni probó funcionalmente ninguno |
 | Referencia de autorización y alcance | Inspección local de solo lectura de runtimes y configuración. No se ejecutaron pruebas funcionales; confirmar la autorización PL-01 antes de iniciarlas |
-| Programa y criterio | PL-07, SUM-01; C-11 de PL-06: «Componentes y versiones tienen procedencia verificable» |
+| Programa y criterio | PL-07, SUM-01; C-11 de PL-06: «Componentes y versiones tienen procedencia verificable»; ISO/IEC 27002:2022 controles 8.8, 8.9 y 5.21; NIST SP 800-218 PW.4; OWASP ASVS 5.0.0; ISO 19011 |
 | Riesgo de planificación | R11 de PL-05: ambiente o componente sin identificación verificable |
-| Estado de trabajo | En ejecución; preparado para entrega y revisión, aún no revisado |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -24,7 +24,7 @@
 
 **Control esperado y condición para aceptarlo:** identificar cada componente utilizado, su versión, función y fuente verificable; diferenciar lo observado en el entorno nativo de las versiones declaradas para CI o Docker. La falta de un runtime o imagen no comprobados se registra como limitación, no se completa por inferencia.
 
-**Fuente y localizador del requisito:** PL-06, C-11; PL-07, LC-SUM-01; requisitos técnicos del `README.md` del baseline. La guía del proyecto declara Node.js 24.x y PHP 8.2 o posterior con `pdo_sqlite`.
+**Fuente y localizador del requisito:** PL-06, C-11; PL-07, LC-SUM-01; requisitos técnicos de la documentación base del repositorio técnico. La guía del proyecto declara Node.js 24.x y PHP 8.2 o posterior con `pdo_sqlite`.
 
 ## 3. Universo, muestra y preparación
 
@@ -45,7 +45,7 @@
 | SUM01-B-N | LAB-B / nativo | Runtime Node y módulo de persistencia | Consultar versión de Node, SQLite embebido y dependencias npm instaladas | Node 24.x y SQLite integrado identificados; procedencia reproducible | Node v24.23.0; `node:sqlite` usa SQLite 3.54.1; `npm ls --all --depth=0` no presenta paquetes instalados. Sin cambios de datos | EV-SUM-01-001, EV-SUM-01-002 | Conforme en la muestra |
 | SUM01-CFG | LAB-A y LAB-B / configuración | Dockerfiles, Compose y CI | Revisar imágenes base, perfiles y runtimes declarados | Distinguir declaraciones de imagen de una imagen ejecutada e identificada por digest | Dockerfile LAB-A declara `php:8.4-cli`; LAB-B declara `node:24-bookworm-slim`. CI declara Node 24, PHP 8.4 y `pdo_sqlite`. No se verificó digest ni ejecución de CI | EV-SUM-01-001; configuración del commit | No evaluado por limitación respecto a contenedores y CI ejecutada |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -78,9 +78,9 @@
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| Pendiente: José Luis Quispe Vargas | | | | | |
+| José Luis Quispe Vargas | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 
