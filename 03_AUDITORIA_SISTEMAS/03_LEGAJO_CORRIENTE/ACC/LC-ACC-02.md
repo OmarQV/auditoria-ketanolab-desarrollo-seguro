@@ -6,7 +6,7 @@
 |---|---|
 | Código | LC-ACC-02 |
 | Autor | Omar Quispe Vargas |
-| Revisor asignado | Alex David Tola Julián |
+| Revisor asignado | Alex David Tola Julian |
 | Fecha y hora reales de ejecución; zona | 07/12/2026, 17:26 a 17:27 (UTC−4, La Paz); registros técnicos en UTC 21:26–21:27 |
 | Objeto y sistema | LAB-A Chiqui Market y LAB-B VíaPass |
 | Instalación y modalidad | Nativa, equipo del autor; una instancia aislada por sistema y modo (LAB-A V :50620, LAB-B V :50669, LAB-A C :50674, LAB-B C :50723), base propia en `runtime/acc-2026-12-07T21-26-50-950Z` |
@@ -16,7 +16,7 @@
 | Referencia de autorización y alcance | PL-01 y PL-10; pruebas locales con datos sintéticos (EV-ACC-01-001). La aceptación firmada se conserva en GOB-01 cuando se reciba |
 | Programa y criterio | PL-07, LC-ACC-02; C-02 de PL-06. Requisito v5.0.0-8.2.2 de OWASP ASVS 5.0.0 (N-04). Control 5.15 de ISO/IEC 27002:2022 (N-03). Práctica PW.5.1 de NIST SP 800-218 (N-05) |
 | Riesgo de planificación | R02 de PL-05 (consulta de pedidos o vehículos de otro titular; P4 × I4 = 16 Alto) |
-| Estado de trabajo | Revisado |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -77,7 +77,7 @@
 | B-R9 | LAB-B / V y C | admin; vehículo 201 | GET /api/vehicles/201 | 200 (excepción) | 200 | EV-ACC-02-002/004 | **V** |
 | B-R10 | LAB-B / V y C | operador; vehículo 201 | GET /api/vehicles/201 | 200 (excepción) | 200 | EV-ACC-02-002/004 | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -123,9 +123,9 @@ Todos los soportes son originales, sin transformación posterior. Cookies, token
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| Alex David Tola Julián | 07/12/2026 | Revisó la cédula, sus evidencias (EV-ACC-02-001 a 007) y los casos determinantes A-R3/A-R5 y B-R3/B-R5 | Sin observaciones | — | Revisado |
+| Alex David Tola Julian | 07/12/2026 | Revisó la cédula, sus evidencias (EV-ACC-02-001 a 007) y los casos determinantes A-R3/A-R5 y B-R3/B-R5 | Sin observaciones | — | Revisado |
 
 ## 9. Registro de esfuerzo
 

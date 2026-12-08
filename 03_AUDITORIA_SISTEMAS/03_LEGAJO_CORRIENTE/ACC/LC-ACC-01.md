@@ -6,7 +6,7 @@
 |---|---|
 | Código | LC-ACC-01 |
 | Autor | Omar Quispe Vargas |
-| Revisor asignado | Alex David Tola Julián |
+| Revisor asignado | Alex David Tola Julian |
 | Fecha y hora reales de ejecución; zona | 07/12/2026, 17:26 a 17:27 (UTC−4, La Paz); registros técnicos en UTC 21:26–21:27 |
 | Objeto y sistema | LAB-A Chiqui Market y LAB-B VíaPass |
 | Instalación y modalidad | Nativa, equipo del autor; una instancia aislada por sistema y modo, con puertos efímeros (LAB-A V :50620, LAB-B V :50669, LAB-A C :50674, LAB-B C :50723) y base propia en `runtime/acc-2026-12-07T21-26-50-950Z` del repositorio técnico |
@@ -16,7 +16,7 @@
 | Referencia de autorización y alcance | PL-01 y PL-10; pruebas locales con datos sintéticos; solicitud directa del coordinador para ejecutar LC-ACC-01 y LC-ACC-02 (EV-ACC-01-001). La aceptación firmada del alcance se conserva en GOB-01 cuando se reciba |
 | Programa y criterio | PL-07, LC-ACC-01; C-01 y C-04 de PL-06. Requisitos v5.0.0-1.2.4, v5.0.0-7.2.4, v5.0.0-7.2.3 y v5.0.0-3.3.4 de OWASP ASVS 5.0.0 (N-04). Control 8.28 de ISO/IEC 27002:2022 (N-03). Práctica PW.5.1 de NIST SP 800-218 (N-05). Códigos N-xx del índice de NORMATIVA |
 | Riesgo de planificación | R01 de PL-05 (manipulación de consulta para eludir autenticación; P4 × I4 = 16 Alto) |
-| Estado de trabajo | Revisado |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -78,7 +78,7 @@
 | B-L4-C | LAB-B / C | lucia | Email `' OR 1=1 -- ` con clave incorrecta | 401 | 401 (consulta parametrizada) | EV-ACC-01-006 | **V** |
 | B-L5-C | LAB-B / C | lucia | Rotación de sesión tras autenticar | Token nuevo; sesión previa inválida | Cumple | EV-ACC-01-006 | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -129,9 +129,9 @@ Todos los soportes son originales generados en esta ejecución, sin transformaci
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| Alex David Tola Julián | 07/12/2026 | Revisó la cédula, sus evidencias (EV-ACC-01-001 a 008) y la conclusión del caso determinante A-L4-V (CM-01) | Sin observaciones | — | Revisado |
+| Alex David Tola Julian | 07/12/2026 | Revisó la cédula, sus evidencias (EV-ACC-01-001 a 008) y la conclusión del caso determinante A-L4-V (CM-01) | Sin observaciones | — | Revisado |
 
 ## 9. Registro de esfuerzo
 
