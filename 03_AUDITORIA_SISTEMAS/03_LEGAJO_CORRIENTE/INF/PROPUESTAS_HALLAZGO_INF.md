@@ -2,7 +2,7 @@
 
 > Estas son propuestas, no hallazgos emitidos. Cada una sigue la [plantilla de hallazgo](../HALLAZGOS/PLANTILLA_HALLAZGO.md). Omar Quispe Vargas asigna el correlativo H después de revisar. Hasta entonces se identifican como P-INF-0X.
 
-Autor: Alex David Tola Julián · Fecha real: 07/12/2026 · Estado: **Propuesto** · Revisor: Omar Quispe Vargas.
+Autor: Alex David Tola Julian · Fecha real: 07/12/2026 · Estado: **Validado (08/12/2026, H-013 a H-015)** · Revisor: Omar Quispe Vargas.
 
 ---
 
@@ -10,8 +10,8 @@ Autor: Alex David Tola Julián · Fecha real: 07/12/2026 · Estado: **Propuesto*
 
 | Campo | Registro |
 |---|---|
-| Autor y revisor real | Autor: Alex David Tola Julián. Revisor: pendiente (Omar Quispe Vargas) |
-| Fecha real y estado | 07/12/2026 · Propuesto |
+| Autor y revisor real | Autor: Alex David Tola Julian. Revisor: Omar Quispe Vargas |
+| Fecha real y estado | 07/12/2026 · Validado como H-013 (revisado el 08/12/2026) |
 | Objeto, modo y versión | LAB-A Chiqui Market y LAB-B VíaPass, modo vulnerable, commit 93a673361d3a254faffdac4c8fd3999271635414 |
 | Cédulas y casos de origen | LC-INF-03 (A-02-V, B-02-V; contraste A-02-C, B-02-C, X-06) |
 | Evidencias | EV-INF-03-001, EV-INF-03-007; original EV-INF-03-ORIG en custodia restringida |
@@ -50,7 +50,7 @@ Valoración del objeto examinado en laboratorio, no una estimación de pérdidas
 
 | Acción PA | Responsable acordado | Plazo acordado | Soporte del acuerdo | Nueva prueba RT |
 |---|---|---|---|---|
-| Por asignar | Por acordar (ver nota de independencia) | Pendiente | Pendiente | Por asignar |
+| PA-013 | José Luis Quispe Vargas (propuesto en LR-06) | 11/12/2026 (propuesto) | Pendiente de acuerdo con la entidad | RT-013 (verificador: Omar Quispe Vargas) |
 
 ---
 
@@ -58,8 +58,8 @@ Valoración del objeto examinado en laboratorio, no una estimación de pérdidas
 
 | Campo | Registro |
 |---|---|
-| Autor y revisor real | Autor: Alex David Tola Julián. Revisor: pendiente (Omar Quispe Vargas) |
-| Fecha real y estado | 07/12/2026 · Propuesto |
+| Autor y revisor real | Autor: Alex David Tola Julian. Revisor: Omar Quispe Vargas |
+| Fecha real y estado | 07/12/2026 · Validado como H-014 (revisado el 08/12/2026) |
 | Objeto, modo y versión | LAB-A y LAB-B, modo vulnerable, commit 93a6733 |
 | Cédulas y casos de origen | LC-INF-03 (A-01-V, B-01-V; contraste A-01-C, B-01-C, X-02) |
 | Evidencias | EV-INF-03-001, EV-INF-03-002, EV-INF-03-003, EV-INF-03-007 |
@@ -91,7 +91,7 @@ En modo vulnerable, `GET /` y `GET /api/session` de ambos sistemas responden **s
 
 | Acción PA | Responsable acordado | Plazo acordado | Soporte del acuerdo | Nueva prueba RT |
 |---|---|---|---|---|
-| Por asignar | Por acordar | Pendiente | Pendiente | Por asignar |
+| PA-014 | José Luis Quispe Vargas (propuesto en LR-06) | 15/12/2026 (propuesto) | Pendiente de acuerdo con la entidad | RT-014 (verificador: Omar Quispe Vargas) |
 
 ---
 
@@ -99,8 +99,8 @@ En modo vulnerable, `GET /` y `GET /api/session` de ambos sistemas responden **s
 
 | Campo | Registro |
 |---|---|
-| Autor y revisor real | Autor: Alex David Tola Julián. Revisor: pendiente (Omar Quispe Vargas) |
-| Fecha real y estado | 07/12/2026 · Propuesto (el revisor puede reclasificarlo como observación) |
+| Autor y revisor real | Autor: Alex David Tola Julian. Revisor: Omar Quispe Vargas |
+| Fecha real y estado | 07/12/2026 · Validado como H-015 (revisado el 08/12/2026) |
 | Objeto, modo y versión | LAB-A Chiqui Market, modos vulnerable **y corregido**, commit 93a6733, PHP 8.4.28 |
 | Cédulas y casos de origen | LC-INF-03 (X-03; contraste X-04) |
 | Evidencias | EV-INF-03-001 (`all_headers`), EV-INF-03-004 |
@@ -130,7 +130,7 @@ OWASP ASVS 5.0.0 **v5.0.0-13.4.6** («no exponer información detallada de versi
 
 | Acción PA | Responsable acordado | Plazo acordado | Soporte del acuerdo | Nueva prueba RT |
 |---|---|---|---|---|
-| Por asignar | Por acordar | Pendiente | Pendiente | Por asignar |
+| PA-015 | José Luis Quispe Vargas (propuesto en LR-06) | 18/12/2026 (propuesto) | Pendiente de acuerdo con la entidad | RT-015 (verificador: Omar Quispe Vargas) |
 
 ---
 
@@ -142,4 +142,4 @@ El autor de estas propuestas es titular del repositorio ketanolab-apps y figura 
 
 | Interlocutor o revisor real | Fecha real | Comentario o revisión | Respuesta del auditor y soporte |
 |---|---|---|---|
-| | | | |
+| Omar Quispe Vargas (coordinador y revisor INF) | 08/12/2026 | Validación de P-INF-01 a P-INF-03 como H-013, H-014 y H-015; separación de corrección y reprueba aplicada | Incorporados en LR-03, LR-06 y LR-07 |
