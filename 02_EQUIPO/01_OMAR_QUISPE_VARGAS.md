@@ -4,7 +4,7 @@
 |---|---|
 | Función | Identidades y accesos |
 | Programa | ACC; cinco procedimientos LC-ACC-01 a LC-ACC-05 |
-| Revisor asignado | Alex David Tola Julián |
+| Revisor asignado | Alex David Tola Julian |
 | Presupuesto del encargo | 30 horas previstas; registrar aparte las horas efectivas |
 | Carpeta de trabajo | `03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/` |
 
@@ -62,7 +62,7 @@ Consultar reportes, administración y eventos con usuario sin sesión, titular/c
 2. Guardar soportes publicables en `ACC/evidencias/` y completar su `INDICE.md` con la [plantilla de evidencias](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/PLANTILLA_INDICE_EVIDENCIAS.md). Identificar evidencia como `EV-ACC-01-001`, calcular SHA-256 y conservar originales restringidos bajo custodia.
 3. Actualizar tus cinco filas del [control de ejecución](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md): estado real, cobertura, limitación, referencia y horas efectivas. No marcar revisión antes de recibirla.
 4. Proponer una [ficha de hallazgo](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/PLANTILLA_HALLAZGO.md) solo con deficiencia sustentada; pedir a Omar correlativo H. Si comparas una corrección, documentar [nueva prueba](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/REPRUEBAS/PLANTILLA_REPRUEBA.md) con datos equivalentes y una operación legítima.
-5. Entregar tu rama o cambio documental a **Alex David Tola Julián**. Resolver observaciones y conservar registro de quién revisó, cuándo y qué comprobó.
+5. Entregar tu rama o cambio documental a **Alex David Tola Julian**. Resolver observaciones y conservar registro de quién revisó, cuándo y qué comprobó.
 
 ## Coordinación y revisión que te corresponde
 

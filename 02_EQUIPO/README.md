@@ -8,7 +8,7 @@ Distribución del equipo actualizada para la planificación del 07/12/2026. Cada
 | José Luis Quispe Vargas | Auditor de código y aplicación | [Instrucciones de fase 3](02_JOSE_LUIS_QUISPE_VARGAS.md) |
 | Amílcar Quispe Santos | Auditor de dependencias y analista de riesgos | [Instrucciones de fase 3](03_AMILCAR_QUISPE_SANTOS.md) |
 | Jhamil Calixto Mamani Quea | Auditor de datos y continuidad | [Instrucciones de fase 3](04_JHAMIL_CALIXTO_MAMANI_QUEA.md) |
-| Alex David Tola Julián | Auditor de infraestructura y arquitectura | [Instrucciones de fase 3](05_ALEX_DAVID_TOLA_JULIAN.md) |
+| Alex David Tola Julian | Auditor de infraestructura y arquitectura | [Instrucciones de fase 3](05_ALEX_DAVID_TOLA_JULIAN.md) |
 | José Luis Gutiérrez Morales | Auditor de gobierno y documentación | [Instrucciones de fase 3](06_JOSE_LUIS_GUTIERREZ_MORALES.md) |
 
 ## Arranque de fase 3
