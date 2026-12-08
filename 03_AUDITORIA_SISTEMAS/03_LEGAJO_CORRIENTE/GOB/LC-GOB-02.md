@@ -5,7 +5,7 @@
 | Campo | Registro |
 |---|---|
 | Código | LC-GOB-02 |
-| Autor asignado | Jose Luis Gutierrez Morales |
+| Autor | José Luis Gutiérrez Morales |
 | Revisor asignado | Jhamil Calixto Mamani Quea |
 | Fecha de revisión documental | 07/12/2026; Bolivia UTC−4; hora exacta no registrada |
 | Objeto y sistema | ENT / LAB-A / LAB-B |
@@ -13,9 +13,9 @@
 | Versión examinada | `93a673361d3a254faffdac4c8fd3999271635414` como referencia técnica declarada; documentación de main y rama DAT; hash del corte documental no obtenido |
 | Modos | Vulnerable y corregido según soportes de origen; no ejecutados por GOB-02 |
 | Autorización y alcance | PL-01 / LC-GOB-01; soporte efectivo del acuerdo no acreditado |
-| Programa y criterio | PL-07 LC-GOB-02; PL-06 C-12; guía GOB, procedimiento 2 |
+| Programa y criterio | PL-07 LC-GOB-02; PL-06 C-12; ISO 19011 cl. 6.3 y 6.4; ISO/IEC 27001:2022 cl. 6.1.2-6.1.3; ISO/IEC 27002:2022; ISO/IEC 27005:2022; ISO 31000:2018; OWASP ASVS 5.0.0; NIST SP 800-218; COBIT 2019 APO12 |
 | Riesgo de planificación | R12 (9, medio); universo R01–R12 |
-| Estado | En ejecución — análisis documental elaborado |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -29,7 +29,7 @@ Comprobar que la respuesta de auditoría vincule riesgos con criterios, procedim
 | Selección | Censo de planificación; revisión de los resultados registrados para ACC/COD y PR DAT; documentación GOB local separada |
 | Roles y cuentas | No aplica a ejecución propia; selección de cuentas y roles referenciada en cédulas de origen |
 | Estado inicial y recuperación | No se alteran datos ni laboratorios; se examina información publicada |
-| Exclusiones y límites | Sin pruebas activas, sin descarga de originales, sin recálculo de huellas externas, sin revisión independiente de DAT ni de GOB-02 |
+| Exclusiones y límites | Sin pruebas activas, sin descarga de originales, sin recálculo de huellas externas, sin revisión independiente de DAT en el corte del examen |
 | Equivalencia de modos | Según referencias de terceros; no verificada independientemente |
 | Justificación | EV-GOB-02-004 |
 
@@ -43,7 +43,7 @@ Comprobar que la respuesta de auditoría vincule riesgos con criterios, procedim
 | GOB-02-M | ENT/LAB | Selección por dominio | Examinar pertinencia de muestra | Justificación según riesgo | Censo de planificación; selección dirigida reportada ACC/COD/DAT; sin certificar suficiencia de originales | EV-GOB-02-004 | Parcial por limitación |
 | GOB-02-F | ENT/LAB | Fuentes F01–F13 | Registrar localizadores | Soportes identificables | Fuentes y corte registrados; ramas mutables y originales no inspeccionados | EV-GOB-02-005 | Conforme en localización documental; integridad no evaluada |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción reproducible | Fecha | Evidencia |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@ Comprobar que la respuesta de auditoría vincule riesgos con criterios, procedim
 | 2 | GOB-02-E | Leer las 30 filas de main; incorporar DAT solo como entrega externa al corte; contar estados sin duplicar | 07/12/2026 | EV-GOB-02-002; F05/F08/F11 |
 | 3 | GOB-02-D | Comparar hallazgos y referencias de ACC/COD con las observaciones y criterios de DAT | 07/12/2026 | EV-GOB-02-003; F05/F09/F10 |
 | 4 | GOB-02-M | Contrastar muestras reportadas con objetos y riesgos previstos; identificar límites | 07/12/2026 | EV-GOB-02-004; F03/F05/F09 |
-| 5 | GOB-02-F | Registrar fuentes y calcular SHA-256 de los cinco archivos derivados mediante Python hashlib.sha256 | 07/12/2026 | EV-GOB-02-005; INDICE.md |
+| 5 | GOB-02-F | Registrar fuentes y calcular SHA-256 de los cinco archivos derivados mediante Python hashlib.sha256 | 07/12/2026 | EV-GOB-02-005 e índice GOB |
 
 No se ejecutaron pruebas HTTP, SQL, restauraciones, verificadores de DAT ni revisión cruzada independiente durante este procedimiento. Las acciones de coordinación se consignan como propuestas, no como comunicaciones enviadas.
 
@@ -59,11 +59,11 @@ No se ejecutaron pruebas HTTP, SQL, restauraciones, verificadores de DAT ni revi
 
 | Código EV | Caso | Archivo | Origen | SHA-256 | Custodia |
 |---|---|---|---|---|---|
-| EV-GOB-02-001 | GOB-02-P | [EV-GOB-02-001_Matriz_riesgo_control_programa.md](evidencias/EV-GOB-02-001_Matriz_riesgo_control_programa.md) | Derivado de revisión documental, 07/12/2026 | `47700a2827a38395ef168209d8751628548efc6632d2c0a57875c4c9a15c5fa8` | Carpeta GOB; entrega al responsable |
-| EV-GOB-02-002 | GOB-02-E | [EV-GOB-02-002_Cobertura_procedimientos.md](evidencias/EV-GOB-02-002_Cobertura_procedimientos.md) | Derivado de revisión documental, 07/12/2026 | `3951e66faeae83bd70d31e0ca7998c1c670dab662de85267aac63e5dae7b283e` | Carpeta GOB; entrega al responsable |
-| EV-GOB-02-003 | GOB-02-D | [EV-GOB-02-003_Brechas_y_referencias_cruzadas.md](evidencias/EV-GOB-02-003_Brechas_y_referencias_cruzadas.md) | Derivado de revisión documental, 07/12/2026 | `d9fd5c1b87804497a14816f58db5ee974e17a67d9ab634669c32d9c4f9a22d7b` | Carpeta GOB; entrega al responsable |
-| EV-GOB-02-004 | GOB-02-M | [EV-GOB-02-004_Justificacion_muestra.md](evidencias/EV-GOB-02-004_Justificacion_muestra.md) | Derivado de revisión documental, 07/12/2026 | `56ebcf320d5362b1b4834ccfdb23dc4e3b3f47b8e5b1460e480bfac22f0733dc` | Carpeta GOB; entrega al responsable |
-| EV-GOB-02-005 | GOB-02-F | [EV-GOB-02-005_Fuentes_y_corte.md](evidencias/EV-GOB-02-005_Fuentes_y_corte.md) | Derivado de revisión documental, 07/12/2026 | `909756d568f37dcc9a8f4260df3a1f8e358715adfb0948d3903c4bff4c0d8eab` | Carpeta GOB; entrega al responsable |
+| EV-GOB-02-001 | GOB-02-P | Matriz riesgo, control y programa | Derivado de revisión documental, 07/12/2026 | `47700a2827a38395ef168209d8751628548efc6632d2c0a57875c4c9a15c5fa8` | Carpeta GOB; entrega al responsable |
+| EV-GOB-02-002 | GOB-02-E | Cobertura de los 30 procedimientos al corte | Derivado de revisión documental, 07/12/2026 | `3951e66faeae83bd70d31e0ca7998c1c670dab662de85267aac63e5dae7b283e` | Carpeta GOB; entrega al responsable |
+| EV-GOB-02-003 | GOB-02-D | Brechas y referencias cruzadas entre dominios | Derivado de revisión documental, 07/12/2026 | `d9fd5c1b87804497a14816f58db5ee974e17a67d9ab634669c32d9c4f9a22d7b` | Carpeta GOB; entrega al responsable |
+| EV-GOB-02-004 | GOB-02-M | Justificación de muestra por dominio | Derivado de revisión documental, 07/12/2026 | `56ebcf320d5362b1b4834ccfdb23dc4e3b3f47b8e5b1460e480bfac22f0733dc` | Carpeta GOB; entrega al responsable |
+| EV-GOB-02-005 | GOB-02-F | Fuentes documentales y corte examinado | Derivado de revisión documental, 07/12/2026 | `909756d568f37dcc9a8f4260df3a1f8e358715adfb0948d3903c4bff4c0d8eab` | Carpeta GOB; entrega al responsable |
 
 Los índices originales ACC/COD/DAT conservan sus propias referencias. Las huellas de este cuadro identifican exclusivamente los archivos entregados; no acreditan integridad de los originales externos.
 
@@ -80,10 +80,9 @@ Los índices originales ACC/COD/DAT conservan sus propias referencias. Las huell
 
 ## 8. Revisión y resolución
 
-| Revisor asignado | Fecha real | Alcance | Resultado |
-|---|---|---|---|
-| Jhamil Calixto Mamani Quea | — | Inspección de matrices y fuentes, verificación de recuentos y límites | Sin revisión independiente registrada |
-
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
+|---|---|---|---|---|---|
+| Jhamil Calixto Mamani Quea | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 

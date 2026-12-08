@@ -5,7 +5,7 @@
 | Campo | Registro |
 |---|---|
 | Código | LC-GOB-01 |
-| Autor asignado | Jose Luis Gutierrez Morales |
+| Autor | José Luis Gutiérrez Morales |
 | Revisor asignado | Jhamil Calixto Mamani Quea |
 | Fecha de revisión documental | 07/12/2026, Bolivia (UTC−4); hora exacta no registrada |
 | Objeto y sistema | ENT, LAB-A y LAB-B |
@@ -13,9 +13,9 @@
 | Versión examinada | `93a673361d3a254faffdac4c8fd3999271635414` (referencia pública y manifiesto ACC); estado local de GOB no comprobado |
 | Modos | Vulnerable y corregido, según documentación |
 | Autorización y alcance | PL-01, PL-11 y EV-GOB-01-002 a 004 (modelos académicos) |
-| Programa y criterio | PL-07 LC-GOB-01; PL-06 C-12 |
+| Programa y criterio | PL-07 LC-GOB-01; PL-06 C-12; ISO 19011 cl. 6.2 y 6.3; ISO/IEC 27001:2022; ISO/IEC 27002:2022 controles 5.8 y 8.25; NIST SP 800-218 PO.1; COBIT 2019 APO12 y APO13 |
 | Riesgo | R12, nivel medio (9) según PL-05 |
-| Estado | En ejecución — revisión documental desarrollada |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -32,7 +32,7 @@ Determinar si el encargo cuenta con límites, objetos, responsables y versión d
 | Estado inicial y recuperación | Mecanismos descritos; no se verificó el punto efectivo de datos de GOB/DAT |
 | Exclusiones | Producción, pruebas activas en demos públicas, pagos reales y datos de clientes |
 | Equivalencia entre modos | Separación prevista en documentación; no comprobada mediante ejecución GOB |
-| Limitaciones | Sin acuerdo efectivo recibido; no se accedió a PL-10 ni a clon local; no hay revisión independiente registrada |
+| Limitaciones | Sin acuerdo efectivo recibido; no se accedió a PL-10 ni a clon local |
 
 ## 4. Casos y resultados
 
@@ -44,7 +44,7 @@ Determinar si el encargo cuenta con límites, objetos, responsables y versión d
 | B-01-V/C | LAB-B / ambos modos | Commit, README y baseline ACC | Comparar referencia y diseño del entorno | Versión y límites identificados | Coincidencia de versión declarada; sin prueba local propia | EV-GOB-01-005, 006 | Conforme en identificación documental; funcionamiento no evaluado |
 | GOB-01-ALC | ENT/LAB | 30 procedimientos | Conciliar PL-01 con PL-07 | Cobertura dentro del alcance | Los seis programas guardan correspondencia temática con los objetos y restricciones | EV-GOB-01-007 | Conforme en diseño documental |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción y herramienta | Fecha | Evidencia |
 |---|---|---|---|---|
@@ -54,23 +54,23 @@ Determinar si el encargo cuenta con límites, objetos, responsables y versión d
 | 4 | A/B | Consulta de página de commit y manifiesto ACC; comparación de identificadores | 07/12/2026 | EV-GOB-01-005 |
 | 5 | A/B | Inspección de documentación técnica de ambos modos y sus condiciones | 07/12/2026 | EV-GOB-01-006 |
 | 6 | GOB-01-ALC | Comparación de los seis programas con las condiciones de PL-01 | 07/12/2026 | EV-GOB-01-007 |
-| 7 | Todos | Generación del índice y cálculo SHA-256 de los soportes entregados | 07/12/2026 | evidencias/INDICE.md |
+| 7 | Todos | Generación del índice y cálculo SHA-256 de los soportes entregados | 07/12/2026 | Índice de evidencias GOB |
 
 No se realizaron pruebas activas, instalación local ni comprobación de restauración. Los documentos administrativos se elaboraron en esta fecha con fechas del escenario 16, 18 y 27 de noviembre. No se les atribuye recepción o firma efectiva.
 
 ## 6. Evidencias y custodia
 
-Los siete soportes se encuentran en [evidencias/INDICE.md](evidencias/INDICE.md), que registra caso, fuente, fecha, versión, huella y naturaleza. Las referencias EV-GOB-01-005 y 006 son registros derivados; EV-ACC-01-001 conserva su identidad y custodia en ACC. No se incorporan datos privados ni credenciales.
+Los siete soportes se encuentran registrados en el índice de evidencias del dominio GOB, que consigna caso, fuente, fecha, versión, huella y naturaleza. Las referencias EV-GOB-01-005 y 006 son registros derivados; EV-ACC-01-001 conserva su identidad y custodia en ACC. No se incorporan datos privados ni credenciales.
 
 | Código | Localizador | Clasificación |
 |---|---|---|
-| EV-GOB-01-001 | [EV-GOB-01-001_Matriz_documental.md](evidencias/EV-GOB-01-001_Matriz_documental.md) | Derivado |
-| EV-GOB-01-002 | [EV-GOB-01-002_Carta_autorizacion.md](evidencias/EV-GOB-01-002_Carta_autorizacion.md) | Modelo académico |
-| EV-GOB-01-003 | [EV-GOB-01-003_Acta_alcance.md](evidencias/EV-GOB-01-003_Acta_alcance.md) | Modelo académico |
-| EV-GOB-01-004 | [EV-GOB-01-004_Acta_planificacion.md](evidencias/EV-GOB-01-004_Acta_planificacion.md) | Modelo académico |
-| EV-GOB-01-005 | [EV-GOB-01-005_Baseline.txt](evidencias/EV-GOB-01-005_Baseline.txt) | Derivado |
-| EV-GOB-01-006 | [EV-GOB-01-006_Laboratorio.md](evidencias/EV-GOB-01-006_Laboratorio.md) | Derivado |
-| EV-GOB-01-007 | [EV-GOB-01-007_Matriz_concordancia.md](evidencias/EV-GOB-01-007_Matriz_concordancia.md) | Derivado |
+| EV-GOB-01-001 | Matriz documental del encargo | Derivado |
+| EV-GOB-01-002 | Modelo de carta de autorización (CA-001/2026) | Modelo académico |
+| EV-GOB-01-003 | Modelo de acta de alcance (AA-001/2026) | Modelo académico |
+| EV-GOB-01-004 | Modelo de acta de planificación (AP-001/2026) | Modelo académico |
+| EV-GOB-01-005 | Registro de baseline 93a6733 | Derivado |
+| EV-GOB-01-006 | Síntesis de condiciones de laboratorio | Derivado |
+| EV-GOB-01-007 | Matriz de concordancia PL-01 frente a PL-07 | Derivado |
 
 ## 7. Análisis y conclusión por objeto
 
@@ -85,9 +85,9 @@ Los siete soportes se encuentran en [evidencias/INDICE.md](evidencias/INDICE.md)
 
 ## 8. Revisión y resolución
 
-| Revisor asignado | Alcance de revisión | Registro |
-|---|---|---|
-| Jhamil Calixto Mamani Quea | Inspección de la cédula, fuentes, soportes y conclusiones | Sin revisión independiente registrada |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
+|---|---|---|---|---|---|
+| Jhamil Calixto Mamani Quea | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 
@@ -98,12 +98,7 @@ Los siete soportes se encuentran en [evidencias/INDICE.md](evidencias/INDICE.md)
 **Marcas empleadas en los soportes:** V (verificación documental) y D (diferencia documentada).
 
 ## Fuentes principales
-- [PL-01](https://github.com/OmarQV/auditoria-ketanolab-desarrollo-seguro/blob/main/03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-01_ENCARGO_Y_ALCANCE.md)
-- [PL-05](https://github.com/OmarQV/auditoria-ketanolab-desarrollo-seguro/blob/main/03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-05_RIESGOS.md)
-- [PL-06](https://github.com/OmarQV/auditoria-ketanolab-desarrollo-seguro/blob/main/03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-06_CONTROL_INTERNO.md)
-- [PL-07](https://github.com/OmarQV/auditoria-ketanolab-desarrollo-seguro/blob/main/03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md)
-- [PL-11](https://github.com/OmarQV/auditoria-ketanolab-desarrollo-seguro/blob/main/03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-11_REVISION_DEL_PLAN.md)
-- [Guía fase 3](https://github.com/OmarQV/auditoria-ketanolab-desarrollo-seguro/blob/main/03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_GUIA_FASE_3.md)
-- [Guía GOB](https://github.com/OmarQV/auditoria-ketanolab-desarrollo-seguro/blob/main/02_EQUIPO/06_JOSE_LUIS_GUTIERREZ_MORALES.md)
-- [Commit](https://github.com/Alex-David-Tola-Julian/ketanolab-apps/commit/93a673361d3a254faffdac4c8fd3999271635414)
-- [EV-ACC-01-001](https://github.com/OmarQV/auditoria-ketanolab-desarrollo-seguro/blob/main/03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/evidencias/EV-ACC-01-001_baseline.json)
+
+- Legajo de planificación: PL-01, PL-05, PL-06, PL-07 y PL-11.
+- Guía común de ejecución de fase 3 y guía individual del programa GOB.
+- Repositorio técnico ketanolab-apps, commit 93a673361d3a254faffdac4c8fd3999271635414, y manifiesto EV-ACC-01-001.

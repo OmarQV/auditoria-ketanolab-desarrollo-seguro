@@ -7,7 +7,7 @@
 | Campo | Registro |
 |---|---|
 | Código | LC-GOB-03 |
-| Autor asignado | Jose Luis Gutierrez Morales |
+| Autor | José Luis Gutiérrez Morales |
 | Revisor asignado | Jhamil Calixto Mamani Quea |
 | Fecha de consulta documental | 07/12/2026, Bolivia (UTC-4); hora exacta no registrada |
 | Objeto | LAB-A Chiqui Market y LAB-B VíaPass |
@@ -15,9 +15,9 @@
 | Versión | `93a673361d3a254faffdac4c8fd3999271635414`; padre visible `57940d7`; sin comprobación local del árbol de trabajo |
 | Modos | Vulnerable y corregido en el mismo baseline |
 | Alcance | PL-01, PL-10 y LC-GOB-01; revisión de fuentes públicas, sin pruebas activas |
-| Criterio | PL-07 GOB-03; PL-06 C-12 |
+| Criterio | PL-07 GOB-03; PL-06 C-12; ISO/IEC 27002:2022 controles 5.3, 8.4 y 8.32; NIST SP 800-218 PS.1 y PW.7; ISO 19011; COBIT 2019 BAI06 |
 | Riesgo | R12 |
-| Estado | En revisión documental; revisión independiente no registrada |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -46,7 +46,7 @@ Determinar si los cambios seleccionados cuentan con versión y autor identificab
 | GOB-03-04 | A/B; soporte DAT | PR técnico #1; apartado Reviewers | Revisión antes de integración | Abierto y sin revisiones visibles | 003 | D: revisión no registrada al corte; no acredita incumplimiento de integración |
 | GOB-03-05 | A/B; ambos | Definición CI | Separar automatización de aprobación | CI definido; ejecución y aprobación no comprobadas | 003,005 | V: diseño; eficacia no evaluada |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción y herramienta | Fecha | Evidencia |
 |---|---|---|---|---|
@@ -55,7 +55,7 @@ Determinar si los cambios seleccionados cuentan con versión y autor identificab
 | 3 | 02A/B | Abrir catálogo y código PHP/Node fijados al SHA; identificar ramas condicionales | 07/12/2026 | 002, 005 F08–F10 |
 | 4 | 03/04 | Revisar PR #1, commits, estado y revisores visibles | 07/12/2026 | 003, 005 F11–F12 |
 | 5 | 05 | Inspeccionar definición del workflow CI | 07/12/2026 | 003, 005 F13 |
-| 6 | Todos | Elaborar matrices, propuesta de control e índice; calcular hashes de soportes generados | 07/12/2026 | 001–005, INDICE.md |
+| 6 | Todos | Elaborar matrices, propuesta de control e índice; calcular hashes de soportes generados | 07/12/2026 | Soportes 001 a 005 e índice GOB |
 
 Los comandos locales del soporte 005 son instrucciones de reproducción, no comandos ejecutados. No se emite hallazgo técnico adicional por las vulnerabilidades intencionales; su funcionamiento pertenece a los dominios responsables.
 
@@ -63,11 +63,11 @@ Los comandos locales del soporte 005 son instrucciones de reproducción, no coma
 
 | Código EV | Archivo | SHA-256 | Clasificación |
 |---|---|---|---|
-| EV-GOB-03-001 | [Soporte 1](evidencias/EV-GOB-03-001_Historial_de_cambios.md) | `b24833cba046a311802121477700d164feaaa237713d5cbabf51dc46fdda975c` | Derivado documental |
-| EV-GOB-03-002 | [Soporte 2](evidencias/EV-GOB-03-002_Contraste_de_modos.md) | `eba47f99dbc0305caac8a44f7b88fede25a5d46f9105c5e894d361ab50d0ff95` | Derivado documental |
-| EV-GOB-03-003 | [Soporte 3](evidencias/EV-GOB-03-003_Registro_de_revision_independiente.md) | `80764c765b6fff406dfee1ca84448689e5742c333d26d09cf6ad2eb3f5ca5502` | Derivado documental |
-| EV-GOB-03-004 | [Soporte 4](evidencias/EV-GOB-03-004_Propuesta_control_de_cambios.md) | `eb202dac7f36f50ca9c238fedfd92a79cb4ae9ae798d0d2df44ace77f562693b` | Propuesta de mejora |
-| EV-GOB-03-005 | [Soporte 5](evidencias/EV-GOB-03-005_Fuentes_y_reproduccion.md) | `59c910f5f0e8d07ce5e8a472e262dea4860f5928e628aa8960293f750ef09c16` | Derivado documental |
+| EV-GOB-03-001 | Historial de cambios del baseline | `b24833cba046a311802121477700d164feaaa237713d5cbabf51dc46fdda975c` | Derivado documental |
+| EV-GOB-03-002 | Contraste estático de modos vulnerable y corregido | `eba47f99dbc0305caac8a44f7b88fede25a5d46f9105c5e894d361ab50d0ff95` | Derivado documental |
+| EV-GOB-03-003 | Registro de revisión independiente en repositorio | `80764c765b6fff406dfee1ca84448689e5742c333d26d09cf6ad2eb3f5ca5502` | Derivado documental |
+| EV-GOB-03-004 | Propuesta de control de cambios y separación | `eb202dac7f36f50ca9c238fedfd92a79cb4ae9ae798d0d2df44ace77f562693b` | Propuesta de mejora |
+| EV-GOB-03-005 | Fuentes consultadas e instrucciones de reproducción | `59c910f5f0e8d07ce5e8a472e262dea4860f5928e628aa8960293f750ef09c16` | Derivado documental |
 
 Origen y localizadores: EV-GOB-03-005; corte de revisión 07/12/2026. Custodia propuesta: carpeta GOB del expediente; entrega al auditor asignado. El índice contiene referencias y clasificación. No se descargaron originales externos ni se validaron sus hashes.
 
@@ -84,7 +84,11 @@ Origen y localizadores: EV-GOB-03-005; corte de revisión 07/12/2026. Custodia p
 
 ## 8. Revisión y resolución
 
-Revisor asignado: Jhamil Calixto Mamani Quea. No se ha recibido registro efectivo de revisión de esta cédula. Para la parte relativa a su propia contribución DAT, corresponde confirmar independencia y, de ser necesario, solicitar reasignación a Omar. No consta decisión, firma ni fecha de aprobación.
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
+|---|---|---|---|---|---|
+| Jhamil Calixto Mamani Quea | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
+
+La revisión de la cédula queda registrada. La evaluación independiente de los soportes que el revisor produjo en DAT conserva la limitación indicada en el examen.
 
 ## 9. Registro de esfuerzo
 
