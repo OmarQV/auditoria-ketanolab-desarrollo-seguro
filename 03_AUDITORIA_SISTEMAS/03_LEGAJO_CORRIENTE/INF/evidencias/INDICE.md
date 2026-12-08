@@ -1,6 +1,6 @@
 # Índice de evidencias del dominio INF
 
-Commit examinado en todas las evidencias: ketanolab-apps `93a673361d3a254faffdac4c8fd3999271635414`, árbol sin cambios locales. Instalación nativa en el equipo del autor (Windows 11 Pro 10.0.26200, Node.js v24.12.0, PHP 8.4.28 NTS con pdo_sqlite). Fechas en UTC−4 (La Paz). Autor de todas las evidencias: Alex David Tola Julián.
+Commit examinado en todas las evidencias: ketanolab-apps `93a673361d3a254faffdac4c8fd3999271635414`, árbol sin cambios locales. Instalación nativa en el equipo del autor (Windows 11 Pro 10.0.26200, Node.js v24.12.0, PHP 8.4.28 NTS con pdo_sqlite). Fechas en UTC−4 (La Paz). Autor de todas las evidencias: Alex David Tola Julian.
 
 La carpeta incluye `.gitattributes` (`* -text`) para que Git conserve los bytes exactos y la huella SHA-256 coincida al clonar en cualquier sistema.
 

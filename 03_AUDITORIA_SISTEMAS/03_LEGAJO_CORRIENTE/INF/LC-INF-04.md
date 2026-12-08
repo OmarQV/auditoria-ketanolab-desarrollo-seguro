@@ -5,7 +5,7 @@
 | Campo | Registro |
 |---|---|
 | Código | LC-INF-04 |
-| Autor | Alex David Tola Julián |
+| Autor | Alex David Tola Julian |
 | Revisor asignado | Omar Quispe Vargas |
 | Fecha y hora reales de ejecución; zona | 07/12/2026, 21:55 (baseline) y 22:00:02 a 22:00:40 (UTC−4, La Paz) |
 | Objeto y sistema | LAB-A Chiqui Market y LAB-B VíaPass; ambiente de ejecución del equipo del autor |
@@ -15,9 +15,9 @@
 | Modos | Vulnerable (V) y corregido (C) |
 | Referencia de autorización y alcance | Igual que LC-INF-01. Solo se crearon registros sintéticos con un cliente sintético y se respaldó la base antes |
 | Independencia | Ver LC-INF-01 |
-| Programa y criterio | PL-07, LC-INF-04; C-10 y C-11 de PL-06. N-03 ISO/IEC 27002:2022 controles 8.9 «Gestión de la configuración», 8.31 «Separación de los entornos de desarrollo, prueba y producción» y 8.32 «Gestión de cambios»; N-02 NIST SP 800-218 PO.5.1 (ambientes separados y protegidos) |
+| Programa y criterio | PL-07, LC-INF-04; C-10 y C-11 de PL-06. N-03 ISO/IEC 27002:2022 controles 8.9 «Gestión de la configuración», 8.31 «Separación de los entornos de desarrollo, prueba y producción» y 8.32 «Gestión de cambios»; N-05 NIST SP 800-218 PO.5.1 (ambientes separados y protegidos); N-11 ISO 19011 |
 | Riesgo de planificación | R11 de PL-05 (componente sin procedencia verificable; P3 × I3 = 9 Medio) |
-| Estado de trabajo | En revisión |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -65,7 +65,7 @@
 | X-06 | Árbol | — | Buscar `.env` y secretos | Ninguno | Sin `.env`; únicas credenciales: la contraseña sintética documentada | EV-INF-04-001 | **V** |
 | X-07 | Compose (estático) | — | Revisión de `compose.yaml` y Dockerfiles | Puertos en loopback; sin privilegios | Puertos `127.0.0.1:…`, `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, usuarios no root, volúmenes separados por modo. Imágenes base por etiqueta, **sin digest** fijado | EV-INF-04-001 `compose` | **I** — no ejecutado |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@
 
 | Código EV | Caso / sistema / modo | Archivo y localizador | Origen, autor y fecha real | SHA-256 del archivo | Clasificación y custodio |
 |---|---|---|---|---|---|
-| EV-INF-04-001 | X-02 a X-07, A-01, B-01 | `evidencias/EV-INF-04-001_configuracion_ambiente.json` | Script del autor, 07/12/2026 22:00 | `a0ae7919…` (completo en [INDICE](evidencias/INDICE.md)) | Derivada: rutas, usuario y SID anonimizados · Alex |
+| EV-INF-04-001 | X-02 a X-07, A-01, B-01 | `evidencias/EV-INF-04-001_configuracion_ambiente.json` | Script del autor, 07/12/2026 22:00 | `a0ae7919…` (completo en el índice de evidencias INF) | Derivada: rutas, usuario y SID anonimizados · Alex |
 | EV-INF-04-002 | X-01 | `evidencias/EV-INF-04-002_baseline_ketanolab-apps.json` | `npm run baseline`, 07/12/2026 21:55 | `f52a91c4…` | Pública · Alex |
 | EV-INF-04-003 | Script | `evidencias/EV-INF-04-003_script_inf04.mjs` | Alex | `a398db3f…` | Pública · Alex |
 | EV-INF-04-004 | Anonimización | `evidencias/EV-INF-04-004_script_anonimizacion.py` | Alex | `7010a5b6…` | Pública · Alex |
@@ -95,21 +95,21 @@
 **Conclusión global del procedimiento y efecto de las limitaciones:** El ambiente queda identificado y es reproducible: el código coincide con la línea base y las diferencias de versión de Node (24.12 frente a 24.22) y PHP (8.4 frente a 8.2) se documentan; las pruebas del laboratorio pasan igual. La separación entre modos es efectiva: una escritura en V no altera C.
 
 Dos puntos para el revisor, sin hallazgo propuesto:
-1. En Windows los permisos de `runtime/` son los heredados del perfil del usuario. El `0700` del código no restringe nada, y en este equipo otras identidades locales (CodexSandboxUsers, un AppContainer) tienen acceso. En un laboratorio local de un solo usuario el efecto es bajo, pero conviene documentarlo en `docs/OPERACION.md`.
+1. En Windows los permisos de `runtime/` son los heredados del perfil del usuario. El `0700` del código no restringe nada, y en este equipo otras identidades locales (CodexSandboxUsers, un AppContainer) tienen acceso. En un laboratorio local de un solo usuario el efecto es bajo, pero conviene documentarlo en la guía de operación del repositorio técnico.
 2. Las imágenes base de Compose se fijan por etiqueta y no por digest, lo que reduce la procedencia verificable (C-11). Debe confirmarse si el coordinador ejecuta Compose.
 
 **Referencias relacionadas:** LC-INF-01 (escucha en contenedor); LC-INF-05 (versión de Node en Vercel).
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| | | | | | |
+| Omar Quispe Vargas | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 
 | Integrante | Fecha real | Actividad | Horas efectivas | Producto o referencia |
 |---|---|---|---|---|
-| Alex David Tola Julián | 07/12/2026 | Baseline, inventario de ambiente, permisos, prueba de separación, anonimización, redacción | *(anotar)* | LC-INF-04, EV-INF-04-001 a 004 |
+| Alex David Tola Julian | 07/12/2026 | Baseline, inventario de ambiente, permisos, prueba de separación, anonimización, redacción | *(anotar)* | LC-INF-04, EV-INF-04-001 a 004 |
 
 Marcas: **V** verificado, **D** diferencia documentada, **I** indagación con contraste y **R** revisión efectuada.

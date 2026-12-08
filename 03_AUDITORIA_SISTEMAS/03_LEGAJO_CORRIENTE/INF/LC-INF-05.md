@@ -5,7 +5,7 @@
 | Campo | Registro |
 |---|---|
 | Código | LC-INF-05 |
-| Autor | Alex David Tola Julián |
+| Autor | Alex David Tola Julian |
 | Revisor asignado | Omar Quispe Vargas |
 | Fecha y hora reales de ejecución; zona | 07/12/2026, 22:01:12 a 22:01:47 (UTC−4, La Paz) |
 | Objeto y sistema | Vista estática de demostración de ketanolab-apps (LAB-A y LAB-B en modo demostración) publicada en Vercel |
@@ -15,9 +15,9 @@
 | Modos | Demostración (sin backend). Los modos V y C no se publican |
 | Referencia de autorización y alcance | Igual que LC-INF-01. Solo lectura (GET) sobre el dominio propio del laboratorio en Vercel; sin pruebas a Ketanolab |
 | Independencia | El autor es titular del proyecto Vercel y del repositorio. Ver LC-INF-01 |
-| Programa y criterio | PL-07, LC-INF-05; C-10 y C-11 de PL-06. N-03 ISO/IEC 27002:2022 controles 8.31 y 8.32; N-04 OWASP ASVS 5.0.0 v5.0.0-13.4.1, 13.4.7, 3.4.1 a 3.4.6. Regla del laboratorio: README («la vista publicada es estática; el backend vulnerable no se publica») |
+| Programa y criterio | PL-07, LC-INF-05; C-10 y C-11 de PL-06. N-03 ISO/IEC 27002:2022 controles 8.31 y 8.32; N-04 OWASP ASVS 5.0.0 v5.0.0-13.4.1, 13.4.7, 3.4.1 a 3.4.6; N-11 ISO 19011. Regla del laboratorio: documentación base («la vista publicada es estática; el backend vulnerable no se publica») |
 | Riesgo de planificación | R08 y R11 de PL-05 |
-| Estado de trabajo | En revisión |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -62,7 +62,7 @@
 | D-07 | Despliegue | 18 rutas | `GET` a rutas privadas | 404 o rechazo genérico | 404 en 17; `app.php` 403 genérico de Vercel, sin contenido fuente | EV-INF-05-001 `deployment` | **V** |
 | D-08 | Despliegue | `/` | Cabeceras en vivo | Cabeceras de seguridad | CSP, `X-Frame-Options: DENY`, `nosniff`, `no-referrer`, `Strict-Transport-Security` | EV-INF-05-001 `deployment` | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -75,7 +75,7 @@
 
 | Código EV | Caso / sistema / modo | Archivo y localizador | Origen, autor y fecha real | SHA-256 del archivo | Clasificación y custodio |
 |---|---|---|---|---|---|
-| EV-INF-05-001 | D-01 a D-08 | `evidencias/EV-INF-05-001_build_y_despliegue.json` | Script del autor, 07/12/2026 22:01 | `798d8419…` (completo en [INDICE](evidencias/INDICE.md)) | Pública · Alex |
+| EV-INF-05-001 | D-01 a D-08 | `evidencias/EV-INF-05-001_build_y_despliegue.json` | Script del autor, 07/12/2026 22:01 | `798d8419…` (completo en el índice de evidencias INF) | Pública · Alex |
 | EV-INF-05-002 | D-06 | `evidencias/EV-INF-05-002_contraste_huellas_despliegue.json` | Script del autor, 07/12/2026 22:01 | `9c876a47…` | Pública · Alex |
 | EV-INF-05-003 | Script | `evidencias/EV-INF-05-003_script_inf05.mjs` | Alex | `f42097d9…` | Pública · Alex |
 
@@ -92,14 +92,14 @@
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| | | | | | |
+| Omar Quispe Vargas | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 
 | Integrante | Fecha real | Actividad | Horas efectivas | Producto o referencia |
 |---|---|---|---|---|
-| Alex David Tola Julián | 07/12/2026 | Compilación, búsqueda, comparación de huellas con el despliegue, redacción | *(anotar)* | LC-INF-05, EV-INF-05-001 a 003 |
+| Alex David Tola Julian | 07/12/2026 | Compilación, búsqueda, comparación de huellas con el despliegue, redacción | *(anotar)* | LC-INF-05, EV-INF-05-001 a 003 |
 
 Marcas: **V** verificado, **D** diferencia documentada, **I** indagación con contraste y **R** revisión efectuada.
