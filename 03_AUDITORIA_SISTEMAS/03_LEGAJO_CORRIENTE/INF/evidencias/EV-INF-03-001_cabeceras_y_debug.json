@@ -1,0 +1,470 @@
+{
+  "paper": "LC-INF-03",
+  "captured": {
+    "utc": "2026-12-08T01:58:29.070Z",
+    "bolivia": "2026-12-07T21:58:29.070-04:00"
+  },
+  "finished": {
+    "utc": "2026-12-08T01:58:29.400Z",
+    "bolivia": "2026-12-07T21:58:29.400-04:00"
+  },
+  "headerCases": [
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "port": 8081,
+      "path": "/",
+      "status": 200,
+      "security_headers": {
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null
+      },
+      "all_headers": {
+        "host": "127.0.0.1:8081",
+        "date": "Tue, 08 Dec 2026 01:58:29 GMT",
+        "connection": "close",
+        "x-powered-by": "PHP/8.4.28",
+        "x-lab-system": "LAB-A",
+        "set-cookie": [
+          "chiqui_session=[OMITIDO]; path=/; HttpOnly; SameSite=Lax"
+        ],
+        "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+        "cache-control": "no-store, no-cache, must-revalidate",
+        "pragma": "no-cache",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "html_vs_csp": {
+        "inline_scripts": 0,
+        "inline_style_blocks": 0,
+        "style_attributes": 0,
+        "event_handler_attributes": 0,
+        "external_origins": []
+      },
+      "referenced_assets": [
+        {
+          "ref": "styles.css",
+          "status": 200,
+          "type": "text/css; charset=utf-8"
+        },
+        {
+          "ref": "app.js",
+          "status": 200,
+          "type": "text/javascript; charset=utf-8"
+        },
+        {
+          "ref": "assets/market-hero.svg",
+          "status": 200,
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "port": 8081,
+      "path": "/api/session",
+      "status": 200,
+      "security_headers": {
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null
+      },
+      "all_headers": {
+        "host": "127.0.0.1:8081",
+        "date": "Tue, 08 Dec 2026 01:58:29 GMT",
+        "connection": "close",
+        "x-powered-by": "PHP/8.4.28",
+        "x-lab-system": "LAB-A",
+        "set-cookie": [
+          "chiqui_session=[OMITIDO]; path=/; HttpOnly; SameSite=Lax"
+        ],
+        "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+        "cache-control": "no-store, no-cache, must-revalidate",
+        "pragma": "no-cache",
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "port": 8082,
+      "path": "/",
+      "status": 200,
+      "security_headers": {
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null
+      },
+      "all_headers": {
+        "cache-control": "no-store",
+        "x-lab-system": "LAB-B",
+        "set-cookie": [
+          "viapass_session=[OMITIDO]; Path=/; HttpOnly; SameSite=Lax"
+        ],
+        "content-type": "text/html; charset=utf-8",
+        "date": "Tue, 08 Dec 2026 01:58:29 GMT",
+        "connection": "close",
+        "transfer-encoding": "chunked"
+      },
+      "html_vs_csp": {
+        "inline_scripts": 0,
+        "inline_style_blocks": 0,
+        "style_attributes": 0,
+        "event_handler_attributes": 0,
+        "external_origins": []
+      },
+      "referenced_assets": [
+        {
+          "ref": "styles.css",
+          "status": 200,
+          "type": "text/css; charset=utf-8"
+        },
+        {
+          "ref": "app.js",
+          "status": 200,
+          "type": "text/javascript; charset=utf-8"
+        },
+        {
+          "ref": "assets/route.svg",
+          "status": 200,
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "port": 8082,
+      "path": "/api/session",
+      "status": 200,
+      "security_headers": {
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null
+      },
+      "all_headers": {
+        "cache-control": "no-store",
+        "x-lab-system": "LAB-B",
+        "set-cookie": [
+          "viapass_session=[OMITIDO]; Path=/; HttpOnly; SameSite=Lax"
+        ],
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 08 Dec 2026 01:58:29 GMT",
+        "connection": "close",
+        "transfer-encoding": "chunked"
+      }
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "port": 8181,
+      "path": "/",
+      "status": 200,
+      "security_headers": {
+        "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer"
+      },
+      "all_headers": {
+        "host": "127.0.0.1:8181",
+        "date": "Tue, 08 Dec 2026 01:58:29 GMT",
+        "connection": "close",
+        "x-powered-by": "PHP/8.4.28",
+        "x-lab-system": "LAB-A",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "x-frame-options": "DENY",
+        "set-cookie": [
+          "chiqui_session=[OMITIDO]; path=/; HttpOnly; SameSite=Strict"
+        ],
+        "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+        "cache-control": "no-store, no-cache, must-revalidate",
+        "pragma": "no-cache",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "html_vs_csp": {
+        "inline_scripts": 0,
+        "inline_style_blocks": 0,
+        "style_attributes": 0,
+        "event_handler_attributes": 0,
+        "external_origins": []
+      },
+      "referenced_assets": [
+        {
+          "ref": "styles.css",
+          "status": 200,
+          "type": "text/css; charset=utf-8"
+        },
+        {
+          "ref": "app.js",
+          "status": 200,
+          "type": "text/javascript; charset=utf-8"
+        },
+        {
+          "ref": "assets/market-hero.svg",
+          "status": 200,
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "port": 8181,
+      "path": "/api/session",
+      "status": 200,
+      "security_headers": {
+        "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer"
+      },
+      "all_headers": {
+        "host": "127.0.0.1:8181",
+        "date": "Tue, 08 Dec 2026 01:58:29 GMT",
+        "connection": "close",
+        "x-powered-by": "PHP/8.4.28",
+        "x-lab-system": "LAB-A",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "x-frame-options": "DENY",
+        "set-cookie": [
+          "chiqui_session=[OMITIDO]; path=/; HttpOnly; SameSite=Strict"
+        ],
+        "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+        "cache-control": "no-store, no-cache, must-revalidate",
+        "pragma": "no-cache",
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "port": 8182,
+      "path": "/",
+      "status": 200,
+      "security_headers": {
+        "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer"
+      },
+      "all_headers": {
+        "cache-control": "no-store",
+        "x-lab-system": "LAB-B",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "set-cookie": [
+          "viapass_session=[OMITIDO]; Path=/; HttpOnly; SameSite=Strict"
+        ],
+        "content-type": "text/html; charset=utf-8",
+        "date": "Tue, 08 Dec 2026 01:58:29 GMT",
+        "connection": "close",
+        "transfer-encoding": "chunked"
+      },
+      "html_vs_csp": {
+        "inline_scripts": 0,
+        "inline_style_blocks": 0,
+        "style_attributes": 0,
+        "event_handler_attributes": 0,
+        "external_origins": []
+      },
+      "referenced_assets": [
+        {
+          "ref": "styles.css",
+          "status": 200,
+          "type": "text/css; charset=utf-8"
+        },
+        {
+          "ref": "app.js",
+          "status": 200,
+          "type": "text/javascript; charset=utf-8"
+        },
+        {
+          "ref": "assets/route.svg",
+          "status": 200,
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "port": 8182,
+      "path": "/api/session",
+      "status": 200,
+      "security_headers": {
+        "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer"
+      },
+      "all_headers": {
+        "cache-control": "no-store",
+        "x-lab-system": "LAB-B",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "set-cookie": [
+          "viapass_session=[OMITIDO]; Path=/; HttpOnly; SameSite=Strict"
+        ],
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 08 Dec 2026 01:58:29 GMT",
+        "connection": "close",
+        "transfer-encoding": "chunked"
+      }
+    }
+  ],
+  "debugCases": [
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "port": 8081,
+      "request": "GET /api/debug sin sesión",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "top_level_keys": [
+        "database",
+        "users",
+        "settings"
+      ],
+      "users": [
+        {
+          "id": 1,
+          "email": "lucia@example.test",
+          "role": "buyer",
+          "password_hash": "[OMITIDO en copia pública; $2y$12$… 60 caracteres]"
+        },
+        {
+          "id": 2,
+          "email": "mateo@example.test",
+          "role": "buyer",
+          "password_hash": "[OMITIDO en copia pública; $2y$12$… 60 caracteres]"
+        },
+        {
+          "id": 3,
+          "email": "tienda@example.test",
+          "role": "seller",
+          "password_hash": "[OMITIDO en copia pública; $2y$12$… 60 caracteres]"
+        },
+        {
+          "id": 4,
+          "email": "admin@example.test",
+          "role": "admin",
+          "password_hash": "[OMITIDO en copia pública; $2y$12$… 60 caracteres]"
+        }
+      ],
+      "settings": {
+        "payment": "SIMULATED",
+        "support_token": "SYNTHETIC-NOT-A-SECRET"
+      },
+      "database": "chiqui.sqlite"
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "port": 8082,
+      "request": "GET /api/debug sin sesión",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "top_level_keys": [
+        "settings",
+        "schema"
+      ],
+      "schema_tables": [
+        {
+          "name": "users",
+          "sql_chars": 235
+        },
+        {
+          "name": "vehicles",
+          "sql_chars": 161
+        },
+        {
+          "name": "tariffs",
+          "sql_chars": 124
+        },
+        {
+          "name": "crossings",
+          "sql_chars": 269
+        },
+        {
+          "name": "ledger",
+          "sql_chars": 187
+        },
+        {
+          "name": "audit_events",
+          "sql_chars": 135
+        }
+      ],
+      "settings": {
+        "provider": "LOCAL-SQLITE",
+        "token": "SYNTHETIC-NOT-A-SECRET"
+      }
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "port": 8181,
+      "request": "GET /api/debug sin sesión",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "body": "{\"error\":\"Ruta no disponible.\"}"
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "port": 8182,
+      "request": "GET /api/debug sin sesión",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "body": "{\"error\":\"Ruta no disponible.\"}"
+    }
+  ],
+  "errorCases": [
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "request": "POST /api/login con JSON truncado",
+      "status": 400,
+      "body": "{\"error\":\"JSON inválido.\"}"
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "request": "POST /api/login con JSON truncado",
+      "status": 400,
+      "body": "{\"error\":\"JSON inválido.\"}"
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "request": "POST /api/login con JSON truncado",
+      "status": 400,
+      "body": "{\"error\":\"JSON inválido.\"}"
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "request": "POST /api/login con JSON truncado",
+      "status": 400,
+      "body": "{\"error\":\"JSON inválido.\"}"
+    }
+  ],
+  "restricted_original": {
+    "file": "EVIDENCIA_RESTRINGIDA/INF/EV-INF-03-ORIG_debug_completo.json",
+    "sha256": "fa93bd30b9008cd0f44ac1a8834496f9b2a17f8ff24476f6f4a53385f619af2a",
+    "reason": "contiene hashes de contraseñas sintéticas completos"
+  }
+}

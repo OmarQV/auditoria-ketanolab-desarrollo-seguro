@@ -1,0 +1,78 @@
+{
+  "paper": "LC-INF-03",
+  "captured": {
+    "utc": "2026-12-08T02:02:35.422Z",
+    "bolivia": "2026-12-07T22:02:35.422-04:00"
+  },
+  "php_ini_note": "php.ini de la instalación copiado de php.ini-development sin cambiar expose_php (valor por defecto On)",
+  "results": [
+    {
+      "system": "LAB-A",
+      "mode": "vulnerable",
+      "port": 8081,
+      "get_version_headers": {
+        "x-powered-by": "PHP/8.4.28",
+        "server": null
+      },
+      "trace": {
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 6003,
+        "echoes_request_headers": false,
+        "body_sha256": "1eedfccbb315f967a88768873a9985db80394a32341726899ff3cf31d2ea5350",
+        "same_as_GET_body": true
+      }
+    },
+    {
+      "system": "LAB-B",
+      "mode": "vulnerable",
+      "port": 8082,
+      "get_version_headers": {
+        "x-powered-by": null,
+        "server": null
+      },
+      "trace": {
+        "status": 405,
+        "content_type": "application/json; charset=utf-8",
+        "bytes": 33,
+        "echoes_request_headers": false,
+        "body_sha256": "29b2b6080bf977ba877db84d0eb04cd4ede4cfab3c4b29dd71637a8a6c37e3f8",
+        "same_as_GET_body": false
+      }
+    },
+    {
+      "system": "LAB-A",
+      "mode": "secure",
+      "port": 8181,
+      "get_version_headers": {
+        "x-powered-by": "PHP/8.4.28",
+        "server": null
+      },
+      "trace": {
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 6003,
+        "echoes_request_headers": false,
+        "body_sha256": "1eedfccbb315f967a88768873a9985db80394a32341726899ff3cf31d2ea5350",
+        "same_as_GET_body": true
+      }
+    },
+    {
+      "system": "LAB-B",
+      "mode": "secure",
+      "port": 8182,
+      "get_version_headers": {
+        "x-powered-by": null,
+        "server": null
+      },
+      "trace": {
+        "status": 405,
+        "content_type": "application/json; charset=utf-8",
+        "bytes": 33,
+        "echoes_request_headers": false,
+        "body_sha256": "29b2b6080bf977ba877db84d0eb04cd4ede4cfab3c4b29dd71637a8a6c37e3f8",
+        "same_as_GET_body": false
+      }
+    }
+  ]
+}
