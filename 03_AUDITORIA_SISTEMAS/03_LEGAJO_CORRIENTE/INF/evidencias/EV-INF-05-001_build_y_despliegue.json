@@ -1,0 +1,605 @@
+{
+  "paper": "LC-INF-05",
+  "captured": {
+    "utc": "2026-12-08T02:01:12.285Z",
+    "bolivia": "2026-12-07T22:01:12.285-04:00"
+  },
+  "finished": {
+    "utc": "2026-12-08T02:01:21.739Z",
+    "bolivia": "2026-12-07T22:01:21.739-04:00"
+  },
+  "build": {
+    "command": "node scripts/build-preview.mjs (equivale a npm run build:preview)",
+    "exit": 0,
+    "stdout": "Demo estática generada en dist/. No contiene PHP, bases de datos, API ni archivos del laboratorio."
+  },
+  "output_files": [
+    {
+      "path": "chiqui-market/app.js",
+      "bytes": 7443,
+      "sha256": "7f38338b15b01d57a89c3bef577f4fc660f23dbf5787e633a865cc101664cfe8"
+    },
+    {
+      "path": "chiqui-market/assets/bag.svg",
+      "bytes": 518,
+      "sha256": "673aa9ac37a48591a7148f5775589ea0fd714deef0df8ffc9a8a6d21f4a9cfdd"
+    },
+    {
+      "path": "chiqui-market/assets/book.svg",
+      "bytes": 501,
+      "sha256": "e86e04380f4c367887dffbaaff3c29834290ab8eabef170779b65fca283366e9"
+    },
+    {
+      "path": "chiqui-market/assets/candle.svg",
+      "bytes": 639,
+      "sha256": "011d9a127d1615ba7ad54b425d946b43c3c29836fc692d79b9c38d6c48fed329"
+    },
+    {
+      "path": "chiqui-market/assets/chocolate.svg",
+      "bytes": 734,
+      "sha256": "ebfcefdf458cbbc10d5ad0f7da1a345e6f8120a328b41e957625ccbe823bc5d9"
+    },
+    {
+      "path": "chiqui-market/assets/coffee.svg",
+      "bytes": 608,
+      "sha256": "764259795c5484d2bb30d7ee188f86957fd5f86ebec9920f5f89e713729b57ac"
+    },
+    {
+      "path": "chiqui-market/assets/cup.svg",
+      "bytes": 605,
+      "sha256": "d8cb4ceaa75752e91b3f0a57a96a5f227bd3cd7b93e729587c4ad953df2d1659"
+    },
+    {
+      "path": "chiqui-market/assets/granola.svg",
+      "bytes": 596,
+      "sha256": "dc231c03d83a6885af16dfca31943409d51a6da9af187329a574d630f97d9520"
+    },
+    {
+      "path": "chiqui-market/assets/honey.svg",
+      "bytes": 604,
+      "sha256": "b55366b73122a62dd97f1bab4290360d4ecc3c8177072900a99bcdbdea7fdb67"
+    },
+    {
+      "path": "chiqui-market/assets/jam.svg",
+      "bytes": 600,
+      "sha256": "c641716f4d77f0cbb9bd7d4d1f62fa44c9fb97509deb24a2ff41891b0480586f"
+    },
+    {
+      "path": "chiqui-market/assets/market-hero.svg",
+      "bytes": 1521,
+      "sha256": "604cb59f2a0ac482d265349c2f82ac86f051dd1ef471d33e387914edb79a9b4c"
+    },
+    {
+      "path": "chiqui-market/assets/plant.svg",
+      "bytes": 490,
+      "sha256": "710c150974b6372b73cf22d994a003d8e8cebf2e618f2d95a11a8d76bfbdc261"
+    },
+    {
+      "path": "chiqui-market/assets/pouch.svg",
+      "bytes": 473,
+      "sha256": "b69f65adc341d7021b4f45da21e7d0601a2e207eabba110bc2c05cf4c3ab0457"
+    },
+    {
+      "path": "chiqui-market/assets/tea.svg",
+      "bytes": 528,
+      "sha256": "7db3dcaaa5cd7fe5b586794202e74a4f36ff8d49485a383ea2024ba9a99986c8"
+    },
+    {
+      "path": "chiqui-market/client.js",
+      "bytes": 3148,
+      "sha256": "167d4d0571184760d3a3603e823d6b94a77d9278ca2a26c523408b915265a361"
+    },
+    {
+      "path": "chiqui-market/demo.js",
+      "bytes": 5655,
+      "sha256": "28ebb82cee539a326ec13761571576c234ca6a98f4f2d52be39968820f7fda76"
+    },
+    {
+      "path": "chiqui-market/index.html",
+      "bytes": 6023,
+      "sha256": "24f9657915d1aaaf699106ad80be9081cae539218fba68180f7e5eafd71f3a9b"
+    },
+    {
+      "path": "chiqui-market/styles.css",
+      "bytes": 19773,
+      "sha256": "abeb1ba337953997119c68a55c6d0c9ba1652a80d8b77de0c5599d27f520ab07"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1631,
+      "sha256": "35cfed29b1adae40342ae16a268e9ce02cd353e0d25e0975d0de6f4a8b8f0d45"
+    },
+    {
+      "path": "portal.css",
+      "bytes": 2384,
+      "sha256": "2b522ec6864a0b6016cfab5d1876b0d4b013b040bb7761611e0eb657f3600e0b"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 26,
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    },
+    {
+      "path": "viapass/app.js",
+      "bytes": 6825,
+      "sha256": "8ff9c99d1679b39bbf34db7a928fddba1e18849bee5772c3b067d0261667b1ae"
+    },
+    {
+      "path": "viapass/assets/car.svg",
+      "bytes": 550,
+      "sha256": "5efd3485ab803c33cb59533ab580ce12f6bbbfebaa9a7d079b05ef051eb568f1"
+    },
+    {
+      "path": "viapass/assets/route.svg",
+      "bytes": 867,
+      "sha256": "d2030b2fbc395babaa02f947565ca535e7566b7a0b9956e8393ff410505e909b"
+    },
+    {
+      "path": "viapass/client.js",
+      "bytes": 3148,
+      "sha256": "167d4d0571184760d3a3603e823d6b94a77d9278ca2a26c523408b915265a361"
+    },
+    {
+      "path": "viapass/demo.js",
+      "bytes": 5655,
+      "sha256": "28ebb82cee539a326ec13761571576c234ca6a98f4f2d52be39968820f7fda76"
+    },
+    {
+      "path": "viapass/index.html",
+      "bytes": 7657,
+      "sha256": "55e2b6659735636e137b538638b89421fa4ac4ddd88fcedf07acfdaf77596c98"
+    },
+    {
+      "path": "viapass/styles.css",
+      "bytes": 19773,
+      "sha256": "abeb1ba337953997119c68a55c6d0c9ba1652a80d8b77de0c5599d27f520ab07"
+    }
+  ],
+  "scan": [
+    {
+      "check": "extensión de backend (.php .mjs .sql .sqlite .db .env)",
+      "matches": []
+    },
+    {
+      "check": "cabecera SQLite",
+      "matches": []
+    },
+    {
+      "check": "código PHP",
+      "matches": []
+    },
+    {
+      "check": "definición SQL CREATE TABLE",
+      "matches": []
+    },
+    {
+      "check": "token sintético del debug",
+      "matches": []
+    },
+    {
+      "check": "hash bcrypt/scrypt",
+      "matches": []
+    },
+    {
+      "check": "contraseña de práctica documentada",
+      "matches": [
+        "chiqui-market/client.js",
+        "viapass/client.js"
+      ]
+    },
+    {
+      "check": "variables del laboratorio (LAB_ALLOW_VULNERABLE, LAB_DB_PATH)",
+      "matches": []
+    },
+    {
+      "check": "ruta /api/debug",
+      "matches": []
+    },
+    {
+      "check": "originales institucionales (NIT, SEPREC, SIAT, .pdf/.docx)",
+      "matches": []
+    },
+    {
+      "check": "claves privadas o tokens (BEGIN PRIVATE KEY, ghp_, sk-)",
+      "matches": []
+    }
+  ],
+  "client_api_references": [
+    {
+      "path": "chiqui-market/app.js",
+      "api_paths": [
+        "/api/session",
+        "/api/orders",
+        "/api/orders/",
+        "/api/reviews",
+        "/api/login",
+        "/api/checkout",
+        "/api/products",
+        "/api/profile",
+        "/api/logout",
+        "/api/reports"
+      ],
+      "preview_flag": false
+    },
+    {
+      "path": "chiqui-market/client.js",
+      "api_paths": [],
+      "preview_flag": true
+    },
+    {
+      "path": "chiqui-market/demo.js",
+      "api_paths": [
+        "/api/session",
+        "/api/login",
+        "/api/logout",
+        "/api/products",
+        "/api/reviews",
+        "/api/profile",
+        "/api/orders",
+        "/api/checkout",
+        "/api/reports",
+        "/api/vehicles",
+        "/api/crossings",
+        "/api/topups",
+        "/api/ledger"
+      ],
+      "preview_flag": false
+    },
+    {
+      "path": "viapass/app.js",
+      "api_paths": [
+        "/api/session",
+        "/api/vehicles",
+        "/api/crossings",
+        "/api/vehicles/",
+        "/api/ledger",
+        "/api/login",
+        "/api/logout",
+        "/api/topups",
+        "/api/profile",
+        "/api/report"
+      ],
+      "preview_flag": true
+    },
+    {
+      "path": "viapass/client.js",
+      "api_paths": [],
+      "preview_flag": true
+    },
+    {
+      "path": "viapass/demo.js",
+      "api_paths": [
+        "/api/session",
+        "/api/login",
+        "/api/logout",
+        "/api/products",
+        "/api/reviews",
+        "/api/profile",
+        "/api/orders",
+        "/api/checkout",
+        "/api/reports",
+        "/api/vehicles",
+        "/api/crossings",
+        "/api/topups",
+        "/api/ledger"
+      ],
+      "preview_flag": false
+    }
+  ],
+  "publish_config": {
+    "vercel.json": {
+      "$schema": "https://openapi.vercel.sh/vercel.json",
+      "framework": null,
+      "buildCommand": "npm run build:preview",
+      "outputDirectory": "dist",
+      "headers": [
+        {
+          "source": "/(.*)",
+          "headers": [
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self'; img-src 'self' data: blob:; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+            }
+          ]
+        }
+      ]
+    },
+    ".vercelignore": [
+      ".git",
+      ".env*",
+      "runtime",
+      "backups",
+      "artifacts",
+      "legacy",
+      "docs",
+      "tests",
+      "apps/chiqui-market/src",
+      "apps/chiqui-market/database",
+      "apps/chiqui-market/router.php",
+      "apps/chiqui-market/manage.php",
+      "apps/viapass/src",
+      "apps/viapass/database",
+      "apps/viapass/server.mjs",
+      "apps/viapass/manage.mjs"
+    ],
+    "package.json engines": {
+      "node": ">=24.0.0 <25"
+    },
+    ".node-version": "24"
+  },
+  "deployment": {
+    "url": "https://ketanolab.vercel.app",
+    "vercel_deployment": "dpl_D6bVpyasVnAgE1Z2U9hV3ptzF8Hb (Production, creado 07/12/2026 08:00 -04:00, estado Ready; vinculado al commit 93a6733 por el estado de GitHub)",
+    "files": [
+      {
+        "path": "chiqui-market/app.js",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      },
+      {
+        "path": "chiqui-market/assets/bag.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/book.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/candle.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/chocolate.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/coffee.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/cup.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/granola.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/honey.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/jam.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/market-hero.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/plant.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/pouch.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/assets/tea.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "chiqui-market/client.js",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      },
+      {
+        "path": "chiqui-market/demo.js",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      },
+      {
+        "path": "chiqui-market/index.html",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      },
+      {
+        "path": "chiqui-market/styles.css",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      },
+      {
+        "path": "portal.css",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      },
+      {
+        "path": "robots.txt",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "viapass/app.js",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      },
+      {
+        "path": "viapass/assets/car.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "viapass/assets/route.svg",
+        "status": 200,
+        "same_sha256_as_local_build": true
+      },
+      {
+        "path": "viapass/client.js",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      },
+      {
+        "path": "viapass/demo.js",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      },
+      {
+        "path": "viapass/index.html",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      },
+      {
+        "path": "viapass/styles.css",
+        "status": 200,
+        "same_sha256_as_local_build": false
+      }
+    ],
+    "excluded_routes": [
+      {
+        "path": "/api/debug",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/api/login",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/api/session",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/api/products",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/runtime/",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/runtime/vulnerable/chiqui.sqlite",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/legacy/",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/legacy/catalogo-liberaciones/data/releases.sqlite",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/apps/chiqui-market/src/app.php",
+        "status": 403,
+        "bytes": 59,
+        "looks_private": false
+      },
+      {
+        "path": "/apps/viapass/server.mjs",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/apps/chiqui-market/database/schema.sql",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/package.json",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/compose.yaml",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/docs/",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/.env",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/.git/config",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/scripts/lab.mjs",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      },
+      {
+        "path": "/tests/labs.test.mjs",
+        "status": 404,
+        "bytes": 79,
+        "looks_private": false
+      }
+    ],
+    "home_security_headers": {
+      "content-security-policy": "default-src 'self'; img-src 'self' data: blob:; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "x-frame-options": "DENY",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload"
+    }
+  }
+}

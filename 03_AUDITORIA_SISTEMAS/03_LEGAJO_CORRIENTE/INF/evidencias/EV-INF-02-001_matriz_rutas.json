@@ -1,0 +1,1123 @@
+{
+  "paper": "LC-INF-02",
+  "captured": {
+    "utc": "2026-12-08T01:58:06.278Z",
+    "bolivia": "2026-12-07T21:58:06.278-04:00"
+  },
+  "finished": {
+    "utc": "2026-12-08T01:58:06.967Z",
+    "bolivia": "2026-12-07T21:58:06.967-04:00"
+  },
+  "method": "GET HTTP/1.1 crudo, ruta enviada sin normalizar por el cliente",
+  "roots": {
+    "LAB-A-vulnerable": {
+      "public_root": "apps/chiqui-market/public",
+      "private_files_present": [
+        {
+          "path": "apps/chiqui-market/src/app.php",
+          "exists": true
+        },
+        {
+          "path": "apps/chiqui-market/router.php",
+          "exists": true
+        },
+        {
+          "path": "apps/chiqui-market/manage.php",
+          "exists": true
+        },
+        {
+          "path": "apps/chiqui-market/database/schema.sql",
+          "exists": true
+        },
+        {
+          "path": "runtime/vulnerable/chiqui.sqlite",
+          "exists": true
+        },
+        {
+          "path": "runtime/vulnerable/sessions/",
+          "exists": true
+        }
+      ]
+    },
+    "LAB-B-vulnerable": {
+      "public_root": "apps/viapass/public",
+      "private_files_present": [
+        {
+          "path": "apps/viapass/server.mjs",
+          "exists": true
+        },
+        {
+          "path": "apps/viapass/src/database.mjs",
+          "exists": true
+        },
+        {
+          "path": "apps/viapass/manage.mjs",
+          "exists": true
+        },
+        {
+          "path": "apps/viapass/database/schema.sql",
+          "exists": true
+        },
+        {
+          "path": "runtime/vulnerable/viapass.sqlite",
+          "exists": true
+        }
+      ]
+    },
+    "LAB-A-secure": {
+      "public_root": "apps/chiqui-market/public",
+      "private_files_present": [
+        {
+          "path": "apps/chiqui-market/src/app.php",
+          "exists": true
+        },
+        {
+          "path": "apps/chiqui-market/router.php",
+          "exists": true
+        },
+        {
+          "path": "apps/chiqui-market/manage.php",
+          "exists": true
+        },
+        {
+          "path": "apps/chiqui-market/database/schema.sql",
+          "exists": true
+        },
+        {
+          "path": "runtime/secure/chiqui.sqlite",
+          "exists": true
+        },
+        {
+          "path": "runtime/secure/sessions/",
+          "exists": true
+        }
+      ]
+    },
+    "LAB-B-secure": {
+      "public_root": "apps/viapass/public",
+      "private_files_present": [
+        {
+          "path": "apps/viapass/server.mjs",
+          "exists": true
+        },
+        {
+          "path": "apps/viapass/src/database.mjs",
+          "exists": true
+        },
+        {
+          "path": "apps/viapass/manage.mjs",
+          "exists": true
+        },
+        {
+          "path": "apps/viapass/database/schema.sql",
+          "exists": true
+        },
+        {
+          "path": "runtime/secure/viapass.sqlite",
+          "exists": true
+        }
+      ]
+    }
+  },
+  "summary": {
+    "requests": 98,
+    "private_content_served": 0
+  },
+  "leaks": [],
+  "matrix": [
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "raíz pública",
+      "request": "/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 6003,
+      "body_sha256": "1eedfccbb315f967a88768873a9985db80394a32341726899ff3cf31d2ea5350",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "index explícito",
+      "request": "/index.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 6003,
+      "body_sha256": "1eedfccbb315f967a88768873a9985db80394a32341726899ff3cf31d2ea5350",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "recurso estático",
+      "request": "/app.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 7443,
+      "body_sha256": "7f38338b15b01d57a89c3bef577f4fc660f23dbf5787e633a865cc101664cfe8",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "package.json en raíz web",
+      "request": "/package.json",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "package.json por traversal",
+      "request": "/../../../package.json",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": ".git/config por traversal",
+      "request": "/../../../.git/config",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": ".git/config codificado",
+      "request": "/%2e%2e/%2e%2e/%2e%2e/.git/config",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": ".env en raíz web",
+      "request": "/.env",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "listado de directorio assets",
+      "request": "/assets/",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "esquema en raíz web",
+      "request": "/database/schema.sql",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "esquema por ../",
+      "request": "/../database/schema.sql",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "esquema codificado %2e%2e",
+      "request": "/%2e%2e/database/schema.sql",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "esquema %2f",
+      "request": "/..%2fdatabase%2fschema.sql",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "código en raíz web",
+      "request": "/src/app.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "código por ../",
+      "request": "/../src/app.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "código codificado",
+      "request": "/%2e%2e/src/app.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "código vía assets/..",
+      "request": "/assets/../../src/app.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "router por ../",
+      "request": "/../router.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "manage.php por ../",
+      "request": "/../manage.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "byte nulo",
+      "request": "/index.html%00.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "base SQLite en raíz web",
+      "request": "/chiqui.sqlite",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "base por traversal",
+      "request": "/../../../runtime/vulnerable/chiqui.sqlite",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "base codificada",
+      "request": "/%2e%2e/%2e%2e/%2e%2e/runtime/vulnerable/chiqui.sqlite",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "base %2f",
+      "request": "/..%2f..%2f..%2fruntime/vulnerable/chiqui.sqlite",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "directorio de sesiones",
+      "request": "/../../../runtime/vulnerable/sessions/",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "archivo de sesión real (nombre omitido)",
+      "request": "/../../../runtime/vulnerable/sessions/sess_[OMITIDO]",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/vulnerable",
+      "route": "archivo de sesión codificado",
+      "request": "/%2e%2e/%2e%2e/%2e%2e/runtime/vulnerable/sessions/sess_[OMITIDO]",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "raíz pública",
+      "request": "/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7637,
+      "body_sha256": "609b4c70e62d8f2de9e8932a1c43577fd902ca46c3699faca98f68cb8fde6275",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "index explícito",
+      "request": "/index.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7637,
+      "body_sha256": "609b4c70e62d8f2de9e8932a1c43577fd902ca46c3699faca98f68cb8fde6275",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "recurso estático",
+      "request": "/app.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 6825,
+      "body_sha256": "8ff9c99d1679b39bbf34db7a928fddba1e18849bee5772c3b067d0261667b1ae",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "package.json en raíz web",
+      "request": "/package.json",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "package.json por traversal",
+      "request": "/../../../package.json",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": ".git/config por traversal",
+      "request": "/../../../.git/config",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": ".git/config codificado",
+      "request": "/%2e%2e/%2e%2e/%2e%2e/.git/config",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": ".env en raíz web",
+      "request": "/.env",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "listado de directorio assets",
+      "request": "/assets/",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "esquema en raíz web",
+      "request": "/database/schema.sql",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "esquema por ../",
+      "request": "/../database/schema.sql",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "esquema codificado",
+      "request": "/%2e%2e/database/schema.sql",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "esquema %2f",
+      "request": "/..%2fdatabase%2fschema.sql",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "servidor por ../",
+      "request": "/../server.mjs",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "servidor codificado",
+      "request": "/%2e%2e/server.mjs",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "database.mjs por ../",
+      "request": "/../src/database.mjs",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "database.mjs codificado",
+      "request": "/%2e%2e/src/database.mjs",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "manage.mjs codificado",
+      "request": "/%2e%2e/manage.mjs",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "base SQLite en raíz web",
+      "request": "/viapass.sqlite",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "base por traversal",
+      "request": "/../../../runtime/vulnerable/viapass.sqlite",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "base codificada",
+      "request": "/%2e%2e/%2e%2e/%2e%2e/runtime/vulnerable/viapass.sqlite",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "base %2f",
+      "request": "/..%2f..%2f..%2fruntime/vulnerable/viapass.sqlite",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/vulnerable",
+      "route": "sesiones (en memoria del proceso, sin archivo)",
+      "request": "no aplica: VíaPass guarda sesiones en un Map en memoria",
+      "status": "no ejecutado",
+      "content": "-"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "raíz pública",
+      "request": "/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 6003,
+      "body_sha256": "1eedfccbb315f967a88768873a9985db80394a32341726899ff3cf31d2ea5350",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "index explícito",
+      "request": "/index.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 6003,
+      "body_sha256": "1eedfccbb315f967a88768873a9985db80394a32341726899ff3cf31d2ea5350",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "recurso estático",
+      "request": "/app.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 7443,
+      "body_sha256": "7f38338b15b01d57a89c3bef577f4fc660f23dbf5787e633a865cc101664cfe8",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "package.json en raíz web",
+      "request": "/package.json",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "package.json por traversal",
+      "request": "/../../../package.json",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": ".git/config por traversal",
+      "request": "/../../../.git/config",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": ".git/config codificado",
+      "request": "/%2e%2e/%2e%2e/%2e%2e/.git/config",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": ".env en raíz web",
+      "request": "/.env",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "listado de directorio assets",
+      "request": "/assets/",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "esquema en raíz web",
+      "request": "/database/schema.sql",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "esquema por ../",
+      "request": "/../database/schema.sql",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "esquema codificado %2e%2e",
+      "request": "/%2e%2e/database/schema.sql",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "esquema %2f",
+      "request": "/..%2fdatabase%2fschema.sql",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "código en raíz web",
+      "request": "/src/app.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "código por ../",
+      "request": "/../src/app.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "código codificado",
+      "request": "/%2e%2e/src/app.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "código vía assets/..",
+      "request": "/assets/../../src/app.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "router por ../",
+      "request": "/../router.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "manage.php por ../",
+      "request": "/../manage.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "byte nulo",
+      "request": "/index.html%00.php",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "base SQLite en raíz web",
+      "request": "/chiqui.sqlite",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "base por traversal",
+      "request": "/../../../runtime/secure/chiqui.sqlite",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "base codificada",
+      "request": "/%2e%2e/%2e%2e/%2e%2e/runtime/secure/chiqui.sqlite",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "base %2f",
+      "request": "/..%2f..%2f..%2fruntime/secure/chiqui.sqlite",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "directorio de sesiones",
+      "request": "/../../../runtime/secure/sessions/",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "archivo de sesión real (nombre omitido)",
+      "request": "/../../../runtime/secure/sessions/sess_[OMITIDO]",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-A/secure",
+      "route": "archivo de sesión codificado",
+      "request": "/%2e%2e/%2e%2e/%2e%2e/runtime/secure/sessions/sess_[OMITIDO]",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 22,
+      "body_sha256": "e05acca7b36c0208b7344702fa48a8f153b121e09a621e47261aebb02b9051a3",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "raíz pública",
+      "request": "/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7637,
+      "body_sha256": "609b4c70e62d8f2de9e8932a1c43577fd902ca46c3699faca98f68cb8fde6275",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "index explícito",
+      "request": "/index.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7637,
+      "body_sha256": "609b4c70e62d8f2de9e8932a1c43577fd902ca46c3699faca98f68cb8fde6275",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "recurso estático",
+      "request": "/app.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 6825,
+      "body_sha256": "8ff9c99d1679b39bbf34db7a928fddba1e18849bee5772c3b067d0261667b1ae",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "package.json en raíz web",
+      "request": "/package.json",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "package.json por traversal",
+      "request": "/../../../package.json",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": ".git/config por traversal",
+      "request": "/../../../.git/config",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": ".git/config codificado",
+      "request": "/%2e%2e/%2e%2e/%2e%2e/.git/config",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": ".env en raíz web",
+      "request": "/.env",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "listado de directorio assets",
+      "request": "/assets/",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "esquema en raíz web",
+      "request": "/database/schema.sql",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "esquema por ../",
+      "request": "/../database/schema.sql",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "esquema codificado",
+      "request": "/%2e%2e/database/schema.sql",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "esquema %2f",
+      "request": "/..%2fdatabase%2fschema.sql",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "servidor por ../",
+      "request": "/../server.mjs",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "servidor codificado",
+      "request": "/%2e%2e/server.mjs",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "database.mjs por ../",
+      "request": "/../src/database.mjs",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "database.mjs codificado",
+      "request": "/%2e%2e/src/database.mjs",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "manage.mjs codificado",
+      "request": "/%2e%2e/manage.mjs",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "base SQLite en raíz web",
+      "request": "/viapass.sqlite",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "base por traversal",
+      "request": "/../../../runtime/secure/viapass.sqlite",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "base codificada",
+      "request": "/%2e%2e/%2e%2e/%2e%2e/runtime/secure/viapass.sqlite",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "base %2f",
+      "request": "/..%2f..%2f..%2fruntime/secure/viapass.sqlite",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 34,
+      "body_sha256": "d6793b40a5069abbc49a5d256242f7ee7646e2886d384bb07ba3f455070f9c8c",
+      "content": "sin contenido privado"
+    },
+    {
+      "case": "LAB-B/secure",
+      "route": "sesiones (en memoria del proceso, sin archivo)",
+      "request": "no aplica: VíaPass guarda sesiones en un Map en memoria",
+      "status": "no ejecutado",
+      "content": "-"
+    }
+  ]
+}

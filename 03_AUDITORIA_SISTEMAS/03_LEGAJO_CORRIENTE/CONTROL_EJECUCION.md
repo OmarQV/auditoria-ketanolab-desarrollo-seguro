@@ -26,11 +26,11 @@ Estados: Por iniciar → En ejecución → En revisión → Con observaciones / 
 | LC-DAT-03 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Por iniciar | | | | | |
 | LC-DAT-04 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Por iniciar | | | | | |
 | LC-DAT-05 | Jhamil Calixto Mamani Quea | José Luis Gutiérrez Morales | Por iniciar | | | | | |
-| LC-INF-01 | Alex David Tola Julián | Omar Quispe Vargas | Por iniciar | | | | | |
-| LC-INF-02 | Alex David Tola Julián | Omar Quispe Vargas | Por iniciar | | | | | |
-| LC-INF-03 | Alex David Tola Julián | Omar Quispe Vargas | Por iniciar | | | | | |
-| LC-INF-04 | Alex David Tola Julián | Omar Quispe Vargas | Por iniciar | | | | | |
-| LC-INF-05 | Alex David Tola Julián | Omar Quispe Vargas | Por iniciar | | | | | |
+| LC-INF-01 | Alex David Tola Julián | Omar Quispe Vargas | En revisión | 4 procesos × 5 vías de acceso (20 casos) + 4 casos de activación; instalación nativa. Compose no ejecutado (Docker detenido) | [LC-INF-01](INF/LC-INF-01.md); EV-INF-01-001 a 003 en [INDICE](INF/evidencias/INDICE.md) | LAB-A V/C y LAB-B V/C: conforme en la muestra (solo 127.0.0.1; Host ajeno 403; modo vulnerable exige activación) | | 07/12/2026 |
+| LC-INF-02 | Alex David Tola Julián | Omar Quispe Vargas | En revisión | 98 GET (LAB-A 27 y LAB-B 23 rutas por modo, incluye `../`, codificadas y byte nulo) + contraste con código; solo GET | [LC-INF-02](INF/LC-INF-02.md); EV-INF-02-001 a 003 en [INDICE](INF/evidencias/INDICE.md) | LAB-A V/C y LAB-B V/C: conforme en la muestra (0 contenido privado servido). Sesiones de LAB-B en memoria: no aplica | | 07/12/2026 |
+| LC-INF-03 | Alex David Tola Julián | Omar Quispe Vargas | En revisión | 8 respuestas de cabeceras, 4 `/api/debug`, 4 errores, 4 versión/TRACE, 2 flujos UI con CSP. CSRF de VP-08 en LC-ACC-04 | [LC-INF-03](INF/LC-INF-03.md); EV-INF-03-001 a 007 en [INDICE](INF/evidencias/INDICE.md); original en custodia restringida | LAB-A V: deficiencia comprobada (CM-06, CM-08). LAB-B V: deficiencia comprobada (VP-07, VP-08 cabeceras). LAB-A C y LAB-B C: conforme en la muestra (LAB-A C con `X-Powered-By`, propuesta P-INF-03) | | 07/12/2026 |
+| LC-INF-04 | Alex David Tola Julián | Omar Quispe Vargas | En revisión | 4 instancias; versiones, proceso, modo efectivo, ACL de `runtime/`, 1 escritura por sistema en V con contraste en C. Compose solo revisión estática | [LC-INF-04](INF/LC-INF-04.md); EV-INF-04-001 a 004 en [INDICE](INF/evidencias/INDICE.md) | LAB-A y LAB-B V/C: conforme en la muestra (separación efectiva). Diferencia documentada de versiones Node/PHP. Compose: no evaluado por limitación | | 07/12/2026 |
+| LC-INF-05 | Alex David Tola Julián | Omar Quispe Vargas | En revisión | 28 archivos de `dist/` contra lo publicado; 18 rutas privadas; cabeceras en vivo de ketanolab.vercel.app | [LC-INF-05](INF/LC-INF-05.md); EV-INF-05-001 a 003 en [INDICE](INF/evidencias/INDICE.md) | Demostración Vercel: conforme en la muestra (28/28 coinciden; sin backend). Modos V/C: no aplicable justificado (no se publican). Observación: Node 26.x en Vercel vs. 24 declarado | | 07/12/2026 |
 | LC-GOB-01 | José Luis Gutiérrez Morales | Jhamil Calixto Mamani Quea | Por iniciar | | | | | |
 | LC-GOB-02 | José Luis Gutiérrez Morales | Jhamil Calixto Mamani Quea | Por iniciar | | | | | |
 | LC-GOB-03 | José Luis Gutiérrez Morales | Jhamil Calixto Mamani Quea | Por iniciar | | | | | |
@@ -41,7 +41,7 @@ Estados: Por iniciar → En ejecución → En revisión → Con observaciones / 
 
 | Fecha real | Autor | Decisión / bloqueo / cambio de alcance | Afectados | Soporte o acción y responsable |
 |---|---|---|---|---|
-| | | | | |
+| 07/12/2026 | Alex David Tola Julián | INF entregado a revisión con 3 propuestas de hallazgo sin correlativo (P-INF-01 depuración, P-INF-02 cabeceras, P-INF-03 versión PHP). Limitación: Docker detenido, Compose no evaluado. Independencia: el autor es titular de ketanolab-apps/Vercel y responsable de PA-001 a 007 | INF; HALLAZGOS | [Propuestas](INF/PROPUESTAS_HALLAZGO_INF.md). Omar: asignar H, responsable PA y revisor de RT |
 
 Omar asigna correlativos de hallazgos y nuevas pruebas en la tabla siguiente al existir soporte. La reserva de un código no acredita validación ni cierre.
 
