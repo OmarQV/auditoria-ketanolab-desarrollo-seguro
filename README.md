@@ -15,8 +15,8 @@
 | Fase Conocer | Quince documentos LP, más carátula; integrado de dieciséis hojas |
 | Fase Planificar | Doce documentos PL, más carátula; treinta procedimientos y 190 horas previstas |
 | Construcción y despliegue | Dos laboratorios locales disponibles; demostración estática separada |
-| Trabajo de campo | Treinta procedimientos previstos; aún sin ejecución registrada |
-| Entrega final | Informe, riesgos, correcciones verificadas y Manual de Desarrollo Seguro |
+| Trabajo de campo | Treinta cédulas en Markdown con revisión confirmada por la coordinación |
+| Entrega final | Nueve documentos LR-01 a LR-09 en Markdown con revisión confirmada (informe, carta, matriz, validación, manual revisado, plan de acción, seguimiento, entrega y memorándum) |
 
 ## Empieza por tu función
 
@@ -28,7 +28,8 @@
 | Auditar y defender tu trabajo | [Guía individual del equipo](02_EQUIPO/README.md) |
 | Empezar la fase 3 | [Guía común, preparación y entrega](03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_GUIA_FASE_3.md) |
 | Documentar una prueba | [Plantilla común de cédula](03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/PLANTILLA_PAPEL_DE_TRABAJO.md) |
-| Registrar el trabajo de campo | [Control de los 30 procedimientos](03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md) |
+| Consultar las cédulas revisadas | [Índice de los 30 papeles](03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/INDICE_CEDULAS.md) |
+| Consultar el estado de revisión | [Control de los 30 procedimientos](03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md) |
 | Imprimir carátulas e índices | [Aperturas del cartapacio y sus legajos](03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/README.md) |
 | Imprimir el permanente | [PDF integrado](03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.pdf) |
 | Imprimir la planificación | [PDF integrado](03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/LEGAJO_PLANIFICACION.pdf) |
@@ -73,7 +74,7 @@ El permanente conserva el contexto. La planificación define qué comprobar. El 
 | José Luis Quispe Vargas | Auditor de código y aplicación | P1 | COD-01 a 05 |
 | Amílcar Quispe Santos | Auditor de dependencias y analista de riesgos | P1 | SUM-01 a 05 |
 | Jhamil Calixto Mamani Quea | Auditor de datos y continuidad | P2 | DAT-01 a 05 |
-| Alex David Tola Julián | Auditor de infraestructura y arquitectura | P3 | INF-01 a 05 |
+| Alex David Tola Julian | Auditor de infraestructura y arquitectura | P3 | INF-01 a 05 |
 | José Luis Gutiérrez Morales | Auditor de gobierno y documentación | P3 | GOB-01 a 05 |
 
 El código y sus modos vulnerable y corregido se conservan en el repositorio técnico separado. Cada auditor registra versión, procedimiento, evidencia y conclusión. Las revisiones cruzadas están en PL-02. Cinco papeles por persona son una meta de cobertura; los hallazgos dependen de resultados comprobados.
@@ -86,14 +87,14 @@ El código y sus modos vulnerable y corregido se conservan en el repositorio té
 - [x] Documentos y PDF del permanente y planificación.
 - [x] Modelo funcional de organigrama identificado para validación.
 - [x] Instrucciones de fase 3 para cada integrante, guía de arranque y plantillas uniformes.
-- [x] Control de treinta procedimientos con estado inicial Por iniciar.
+- [x] Control de treinta procedimientos actualizado con la revisión confirmada por la coordinación.
 - [x] Registro de los certificados SIAT y SEPREC recibidos, con custodia local de originales.
 - [ ] Incorporación de la copia NIT en LP-02-NIT.
 - [ ] Validación del organigrama y acuerdos del relevamiento.
 - [x] Dos laboratorios locales disponibles en el repositorio técnico.
-- [ ] Registrar la recepción y condiciones de la instalación que se usará en cada prueba.
-- [ ] Pruebas, hallazgos, correcciones y nuevas pruebas ejecutados.
-- [ ] Informe final y manual revisado con resultados.
+- [x] Registro de condiciones de instalación y ejecución en las treinta cédulas del legajo corriente.
+- [x] Pruebas, quince hallazgos validados y comparaciones en modo corregido documentados (pendientes RT-015 y RT-016 posteriores al baseline).
+- [x] Informe final, carta de gerencia, plan de acción y Manual de Desarrollo Seguro revisados en Markdown (pendiente exportación final Word/PDF de cierre).
 
 ## Cómo trabajar desde ahora
 

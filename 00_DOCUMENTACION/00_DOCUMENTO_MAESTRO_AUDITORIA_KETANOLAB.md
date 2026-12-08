@@ -11,7 +11,7 @@
 | Objeto técnico | Chiqui Market y VíaPass, laboratorios sintéticos |
 | Código de referencia | ketanolab-apps, commit 93a6733 |
 | Tecnología | PHP/PDO_SQLite y Node/node:sqlite |
-| Entrega actual | Fases Conocer y Planificar, con Word/PDF individuales e integrados |
+| Entrega actual | Legajos permanente y de planificación en Word/PDF. Legajo corriente con treinta cédulas revisadas y legajo de resumen con nueve documentos revisados en Markdown |
 | Equipo | Seis auditores, treinta procedimientos y revisión cruzada |
 | Presupuesto de trabajo | 190 horas previstas; cronograma relativo de cinco semanas |
 
@@ -45,14 +45,14 @@ Los documentos SEPREC y SIAT se conservan íntegros bajo custodia local y se pub
 | José Luis Quispe Vargas     | COD — Código y aplicación             | 36    |
 | Amílcar Quispe Santos       | SUM — Componentes y riesgos           | 32    |
 | Jhamil Calixto Mamani Quea  | DAT — Datos y recuperación            | 32    |
-| Alex David Tola Julián      | INF — Infraestructura y configuración | 32    |
+| Alex David Tola Julian      | INF — Infraestructura y configuración | 32    |
 | José Luis Gutiérrez Morales | GOB — Gobierno y documentación        | 28    |
 
 Cada responsable prepara cinco procedimientos, con evidencia y conclusión. Los revisores están en PL-02 y en las guías individuales. La cantidad de hallazgos depende de los resultados y las causas se consolidan.
 
-## Inicio de la ejecución
+## Legajo corriente
 
-La fase 3 cuenta con [guía de arranque](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_GUIA_FASE_3.md), instrucciones por integrante, plantilla común de cédula e índice de evidencia. El [control de ejecución](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md) enumera los treinta procedimientos con estado inicial Por iniciar. Cada autor registra su trabajo real y lo entrega al revisor de PL-02; la disponibilidad de estas instrucciones no acredita ejecución.
+Las [treinta cédulas](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/INDICE_CEDULAS.md) siguen una estructura común de identificación, criterio, muestra, resultados, procedimiento, evidencia, conclusión, revisión y esfuerzo. El [control de ejecución](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md) incorpora la revisión confirmada por la coordinación y conserva las observaciones y limitaciones técnicas de cada procedimiento.
 
 ## Productos de cierre planificados
 

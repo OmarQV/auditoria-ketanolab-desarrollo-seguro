@@ -60,14 +60,14 @@
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-05_INVENTARIO.md",
       "code": "LP-05",
       "title": "Inventario del alcance",
-      "author": "Alex David Tola Julián y Jhamil Calixto Mamani Quea",
+      "author": "Alex David Tola Julian y Jhamil Calixto Mamani Quea",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-06_ARQUITECTURA.md",
       "code": "LP-06",
       "title": "Arquitectura de las aplicaciones",
-      "author": "Alex David Tola Julián",
+      "author": "Alex David Tola Julian",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
@@ -88,7 +88,7 @@
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-09_ANTECEDENTES_SEGURIDAD.md",
       "code": "LP-09",
       "title": "Antecedentes del encargo",
-      "author": "Omar Quispe Vargas y Alex David Tola Julián",
+      "author": "Omar Quispe Vargas y Alex David Tola Julian",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
@@ -179,7 +179,7 @@
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-10_LABORATORIO.md",
       "code": "PL-10",
       "title": "Baseline y condiciones del laboratorio",
-      "author": "Alex David Tola Julián José Luis Quispe Vargas y Jhamil Calixto Mamani Quea",
+      "author": "Alex David Tola Julian José Luis Quispe Vargas y Jhamil Calixto Mamani Quea",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
@@ -190,9 +190,121 @@
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/LC-00_INDICE.md",
+      "code": "LC-00",
+      "title": "Índice del legajo corriente",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/LC-ACC-01.md",
+      "code": "LC-ACC-01",
+      "title": "Login y consultas",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/LC-ACC-02.md",
+      "code": "LC-ACC-02",
+      "title": "Pertenencia de recursos",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/LC-ACC-03.md",
+      "code": "LC-ACC-03",
+      "title": "Privilegios y operación",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/LC-ACC-04.md",
+      "code": "LC-ACC-04",
+      "title": "CSRF y cierre de sesión",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/LC-ACC-05.md",
+      "code": "LC-ACC-05",
+      "title": "Reportes y bitácora",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/LC-COD-01.md",
+      "code": "LC-COD-01",
+      "title": "Entradas y persistencia",
+      "author": "José Luis Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/LC-COD-02.md",
+      "code": "LC-COD-02",
+      "title": "Representación de reseñas",
+      "author": "José Luis Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/LC-COD-03.md",
+      "code": "LC-COD-03",
+      "title": "Precios y tarifas",
+      "author": "José Luis Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/LC-COD-04.md",
+      "code": "LC-COD-04",
+      "title": "CSV y errores",
+      "author": "José Luis Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/LC-COD-05.md",
+      "code": "LC-COD-05",
+      "title": "Correcciones y manual",
+      "author": "José Luis Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/SUM/LC-SUM-01.md",
+      "code": "LC-SUM-01",
+      "title": "Inventario técnico de LAB-A y LAB-B",
+      "author": "Amílcar Quispe Santos",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/SUM/LC-SUM-02.md",
+      "code": "LC-SUM-02",
+      "title": "Dependencias y procedencia",
+      "author": "Amílcar Quispe Santos",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/SUM/LC-SUM-03.md",
+      "code": "LC-SUM-03",
+      "title": "Avisos aplicables a LAB-A y LAB-B",
+      "author": "Amílcar Quispe Santos",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/SUM/LC-SUM-04.md",
+      "code": "LC-SUM-04",
+      "title": "Datos y configuración de entrega",
+      "author": "Amílcar Quispe Santos",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/SUM/LC-SUM-05.md",
+      "code": "LC-SUM-05",
+      "title": "Reproducibilidad",
+      "author": "Amílcar Quispe Santos",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
       "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-01.md",
       "code": "LC-DAT-01",
-      "title": "Restricciones, relaciones y datos sintéticos",
+      "title": "Restricciones, relaciones y datos sintéticos de ambos esquemas",
       "author": "Jhamil Calixto Mamani Quea",
       "legajo": "03_LEGAJO_CORRIENTE"
     },
@@ -206,26 +318,271 @@
     {
       "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-03.md",
       "code": "LC-DAT-03",
-      "title": "Cargo único de paso",
+      "title": "Repetición de paso, restricción única y diferencias de saldo",
       "author": "Jhamil Calixto Mamani Quea",
       "legajo": "03_LEGAJO_CORRIENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-04.md",
       "code": "LC-DAT-04",
-      "title": "Copia consistente",
+      "title": "Copia consistente, integridad y hashes",
       "author": "Jhamil Calixto Mamani Quea",
       "legajo": "03_LEGAJO_CORRIENTE"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-05.md",
       "code": "LC-DAT-05",
-      "title": "Restauración y aceptación",
+      "title": "Restauración aislada, conciliación y tiempo observado",
       "author": "Jhamil Calixto Mamani Quea",
       "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/INF/LC-INF-01.md",
+      "code": "LC-INF-01",
+      "title": "Escucha y exposición",
+      "author": "Alex David Tola Julian",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/INF/LC-INF-02.md",
+      "code": "LC-INF-02",
+      "title": "Raíces y archivos privados",
+      "author": "Alex David Tola Julian",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/INF/LC-INF-03.md",
+      "code": "LC-INF-03",
+      "title": "Cabeceras y depuración",
+      "author": "Alex David Tola Julian",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/INF/LC-INF-04.md",
+      "code": "LC-INF-04",
+      "title": "Ambiente, versiones y separación",
+      "author": "Alex David Tola Julian",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/INF/LC-INF-05.md",
+      "code": "LC-INF-05",
+      "title": "Despliegue de demostración",
+      "author": "Alex David Tola Julian",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/GOB/LC-GOB-01.md",
+      "code": "LC-GOB-01",
+      "title": "Encargo y límites",
+      "author": "José Luis Gutiérrez Morales",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/GOB/LC-GOB-02.md",
+      "code": "LC-GOB-02",
+      "title": "Riesgos y cobertura",
+      "author": "José Luis Gutiérrez Morales",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/GOB/LC-GOB-03.md",
+      "code": "LC-GOB-03",
+      "title": "Cambios y revisión",
+      "author": "José Luis Gutiérrez Morales",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/GOB/LC-GOB-04.md",
+      "code": "LC-GOB-04",
+      "title": "Custodia de evidencia",
+      "author": "José Luis Gutiérrez Morales",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/GOB/LC-GOB-05.md",
+      "code": "LC-GOB-05",
+      "title": "Comunicación y acciones",
+      "author": "José Luis Gutiérrez Morales",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-001.md",
+      "code": "H-001",
+      "title": "Elusión de autenticación por inyección SQL en el login de Chiqui Market",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-002.md",
+      "code": "H-002",
+      "title": "Ausencia de control de pertenencia en la consulta por identificador (IDOR/BOLA)",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-003.md",
+      "code": "H-003",
+      "title": "Elevación de privilegio por asignación masiva de rol (VP-02)",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-004.md",
+      "code": "H-004",
+      "title": "Titular ejecuta una operación de operador sin autorización (VP-05)",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-005.md",
+      "code": "H-005",
+      "title": "Mutaciones aceptadas sin verificación de token CSRF",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-006.md",
+      "code": "H-006",
+      "title": "Cambio de estado mediante GET (modificación de correo por navegación)",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-007.md",
+      "code": "H-007",
+      "title": "Exposición de reportes sin autenticación (CM-07)",
+      "author": "Omar Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-008.md",
+      "code": "H-008",
+      "title": "Ejecución de contenido HTML y script en reseñas almacenadas (XSS)",
+      "author": "José Luis Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-009.md",
+      "code": "H-009",
+      "title": "Importe de compra y tarifa de paso fijados desde la petición del cliente",
+      "author": "José Luis Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-010.md",
+      "code": "H-010",
+      "title": "Exportación CSV sin neutralización de prefijos de fórmula",
+      "author": "José Luis Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-011.md",
+      "code": "H-011",
+      "title": "Exposición de mensajes internos de error de base de datos y servidor",
+      "author": "José Luis Quispe Vargas",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-012.md",
+      "code": "H-012",
+      "title": "Repetición de evento de paso con generación de cargos duplicados (VP-04)",
+      "author": "Jhamil Calixto Mamani Quea",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-013.md",
+      "code": "H-013",
+      "title": "Ruta de depuración sin autenticación expone hashes, configuración y esquema",
+      "author": "Alex David Tola Julian",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-014.md",
+      "code": "H-014",
+      "title": "Ausencia de cabeceras HTTP de seguridad en respuestas web y API",
+      "author": "Alex David Tola Julian",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/HALLAZGOS/H-015.md",
+      "code": "H-015",
+      "title": "Cabecera HTTP revela la versión exacta de PHP en ambos modos de LAB-A",
+      "author": "Alex David Tola Julian",
+      "legajo": "03_LEGAJO_CORRIENTE"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/LR-00_INDICE.md",
+      "code": "LR-00",
+      "title": "Índice del legajo de resumen",
+      "author": "Omar Quispe Vargas",
+      "legajo": "04_LEGAJO_RESUMEN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/LR-01_INFORME_AUDITORIA.md",
+      "code": "LR-01",
+      "title": "Informe de auditoría",
+      "author": "Omar Quispe Vargas y equipo auditor",
+      "legajo": "04_LEGAJO_RESUMEN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/LR-02_CARTA_DE_GERENCIA.md",
+      "code": "LR-02",
+      "title": "Carta de gerencia y recomendaciones de control interno",
+      "author": "Omar Quispe Vargas",
+      "legajo": "04_LEGAJO_RESUMEN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/LR-03_MATRIZ_HALLAZGOS_Y_RIESGOS.md",
+      "code": "LR-03",
+      "title": "Matriz de hallazgos y riesgos",
+      "author": "Amílcar Quispe Santos y Omar Quispe Vargas",
+      "legajo": "04_LEGAJO_RESUMEN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/LR-04_VALIDACION_Y_COMENTARIOS.md",
+      "code": "LR-04",
+      "title": "Validación de hechos y comentarios de la empresa",
+      "author": "Omar Quispe Vargas",
+      "legajo": "04_LEGAJO_RESUMEN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/LR-05_MANUAL_DESARROLLO_SEGURO.md",
+      "code": "LR-05",
+      "title": "Manual de Desarrollo Seguro",
+      "author": "José Luis Quispe Vargas y equipo auditor",
+      "legajo": "04_LEGAJO_RESUMEN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/LR-06_PLAN_DE_ACCION.md",
+      "code": "LR-06",
+      "title": "Plan de acción, responsables y plazos",
+      "author": "Omar Quispe Vargas y responsables",
+      "legajo": "04_LEGAJO_RESUMEN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/LR-07_CORRECCIONES_Y_NUEVAS_PRUEBAS.md",
+      "code": "LR-07",
+      "title": "Correcciones, nuevas pruebas y estado de seguimiento",
+      "author": "José Luis Quispe Vargas y Omar Quispe Vargas",
+      "legajo": "04_LEGAJO_RESUMEN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/LR-08_ENTREGA_Y_PRESENTACION.md",
+      "code": "LR-08",
+      "title": "Acta de cierre, entrega y presentación",
+      "author": "Omar Quispe Vargas",
+      "legajo": "04_LEGAJO_RESUMEN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/LR-09_MEMORANDUM_RESUMEN.md",
+      "code": "LR-09",
+      "title": "Memorándum resumen de auditoría y verificación de procedimientos",
+      "author": "Omar Quispe Vargas y revisores",
+      "legajo": "04_LEGAJO_RESUMEN"
     }
   ],
-  "reference_date": "2026-12-07",
+  "reference_date": "2026-12-08",
   "audit_reference_color": "#C00000",
   "paper_size": "LETTER",
   "corner_code_size_pt": 14,
@@ -234,7 +591,7 @@
       "program": "ACC",
       "name": "Omar Quispe Vargas",
       "role": "Identidades y accesos",
-      "reviewer": "Alex David Tola Julián",
+      "reviewer": "Alex David Tola Julian",
       "hours": 30
     },
     {
@@ -260,7 +617,7 @@
     },
     {
       "program": "INF",
-      "name": "Alex David Tola Julián",
+      "name": "Alex David Tola Julian",
       "role": "Infraestructura y configuración",
       "reviewer": "Omar Quispe Vargas",
       "hours": 32

@@ -64,8 +64,8 @@ def proportions(headers):
         if first=='integrante':return [.32,.27,.17,.24]
         if first=='ambiente':return [.18,.24,.24,.34]
         return [.23,.12,.32,.33]
-    if n==6:return [.07,.09,.57,.05,.05,.17]
-    if n==7:return [.32,.07,.07,.07,.07,.07,.33]
+    if n==6:return [.07,.09,.57,.05,.05,.17] if headers[3:5]==['P','I'] else [.16,.13,.19,.21,.19,.12]
+    if n==7:return [.32,.07,.07,.07,.07,.07,.33] if first=='actividad' else [.10,.14,.17,.17,.18,.11,.13]
     return [1/n]*n
 
 def make_table(doc,rows):
@@ -178,26 +178,34 @@ def append_paper(doc,entry,first=True):
         p=doc.add_paragraph();rich(p,' '.join(parts))
         if line.startswith(('Responsable:','Objeto:','Procedimiento:')):p.paragraph_format.keep_with_next=True
 
+PHASE_LEGAJO={'LP':'01_LEGAJO_PERMANENTE','PL':'02_LEGAJO_PLANIFICACION','LC':'03_LEGAJO_CORRIENTE','LR':'04_LEGAJO_RESUMEN'}
+
 def build_docx(phase=None):
     outputs=[]
     for entry in CONFIG['documents']:
-        if phase and not entry['code'].startswith(phase+'-'):continue
+        if phase and entry['legajo']!=PHASE_LEGAJO[phase]:continue
         doc=setup_doc();append_paper(doc,entry);doc.core_properties.title=entry['title']
         target=(ROOT/entry['path']).with_suffix('.docx');doc.save(target);outputs.append(str(target))
-    for leg,name in [('01_LEGAJO_PERMANENTE','LEGAJO_PERMANENTE'),('02_LEGAJO_PLANIFICACION','LEGAJO_PLANIFICACION')]:
-        code='LP' if leg.startswith('01_') else 'PL'
+    for leg,name,code,label in [
+        ('01_LEGAJO_PERMANENTE','LEGAJO_PERMANENTE','LP','LEGAJO PERMANENTE'),
+        ('02_LEGAJO_PLANIFICACION','LEGAJO_PLANIFICACION','PL','LEGAJO DE PLANIFICACIÓN'),
+        ('03_LEGAJO_CORRIENTE','LEGAJO_CORRIENTE','LC','LEGAJO CORRIENTE'),
+        ('04_LEGAJO_RESUMEN','LEGAJO_RESUMEN','LR','LEGAJO DE RESUMEN'),
+    ]:
         if phase and code!=phase:continue
+        entries=[e for e in CONFIG['documents'] if e['legajo']==leg]
+        if not entries:continue
         doc=setup_doc()
         from generar_aperturas import cover
-        cover(doc,code,'LEGAJO PERMANENTE' if code=='LP' else 'LEGAJO DE PLANIFICACIÓN',True)
-        for entry in (e for e in CONFIG['documents'] if e['legajo']==leg):append_paper(doc,entry,False)
+        cover(doc,code,label,True)
+        for entry in entries:append_paper(doc,entry,False)
         doc.core_properties.title=name.replace('_',' ').capitalize()
         target=ROOT/'03_AUDITORIA_SISTEMAS'/leg/(name+'.docx');doc.save(target);outputs.append(str(target))
     return outputs
 
 def main():
     phase=next((arg.split('=',1)[1] for arg in sys.argv if arg.startswith('--phase=')),None)
-    if phase not in (None,'LP','PL','LC'):raise ValueError('Phase must be LP, PL or LC')
+    if phase not in (None,'LP','PL','LC','LR'):raise ValueError('Phase must be LP, PL, LC or LR')
     outputs=build_docx(phase);print(json.dumps({'docx_created':len(outputs)}),flush=True)
     filelist=ROOT/'03_AUDITORIA_SISTEMAS/00_CONTROL'/('EXPORTAR_'+(phase or 'TODOS')+'.json')
     filelist.write_text(json.dumps([Path(p).relative_to(ROOT).as_posix() for p in outputs],ensure_ascii=False,indent=2),encoding='utf-8')

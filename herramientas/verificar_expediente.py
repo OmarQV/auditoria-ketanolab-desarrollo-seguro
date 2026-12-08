@@ -8,7 +8,7 @@ from docx import Document
 
 ROOT=Path(__file__).resolve().parents[1]
 EXCLUDE=('99_ANTECEDENTES','04_AVANCES')
-CODE=re.compile(r'(?:LP|PL|LC)-(?:\d{2}(?:-[A-Z]+)?|CARATULA|[A-Z]{3}-\d{2})')
+CODE=re.compile(r'(?:(?:LP|PL|LC|LR)-(?:\d{2}(?:-[A-Z]+)?|CARATULA|[A-Z]{3}-\d{2})|(?:H|RT)-\d{3})')
 
 def verify():
     errors=[];checked=0;links=0;corner_codes=0

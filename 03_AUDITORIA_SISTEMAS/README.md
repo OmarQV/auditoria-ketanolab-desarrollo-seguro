@@ -1,13 +1,13 @@
 # Auditoría de sistemas y cartapacio
 
-El expediente se presenta en orden permanente, planificación, corriente y resumen. Los dos primeros legajos tienen documentos individuales y Word y PDF integrados. El corriente y el resumen contienen instrucciones y plantillas para el trabajo futuro.
+El expediente se presenta en orden permanente, planificación, corriente y resumen. Los dos primeros legajos tienen documentos individuales y Word y PDF integrados. El corriente reúne las cédulas revisadas en Markdown. El resumen conserva el índice para consolidar el cierre.
 
 | Orden | Legajo | Estado documental |
 |---|---|---|
 | 1 | [Permanente](01_LEGAJO_PERMANENTE/README.md) | Quince documentos, carátula e integrado; fuentes SIAT/SEPREC incorporadas a su registro |
 | 2 | [Planificación](02_LEGAJO_PLANIFICACION/README.md) | Doce documentos emitidos; aceptación del encargo y recepción técnica se registran al producirse |
-| 3 | [Corriente](03_LEGAJO_CORRIENTE/README.md) | Guía de ejecución, seis instrucciones, plantillas y control de treinta procedimientos; sin ejecución acreditada |
-| 4 | [Resumen](04_LEGAJO_RESUMEN/README.md) | Índice de productos de cierre |
+| 3 | [Corriente](03_LEGAJO_CORRIENTE/README.md) | Treinta cédulas y revisión confirmada por la coordinación |
+| 4 | [Resumen](04_LEGAJO_RESUMEN/README.md) | Nueve documentos LR-01 a LR-09 en Markdown con revisión confirmada; apertura en Word y PDF |
 
 ```mermaid
 flowchart LR

@@ -14,7 +14,7 @@ BASE = ROOT / '03_AUDITORIA_SISTEMAS'
 GENERAL = BASE / '00_APERTURA_CARTAPACIO'
 TEAM = [
     'Omar Quispe Vargas', 'José Luis Quispe Vargas', 'Amílcar Quispe Santos',
-    'Jhamil Calixto Mamani Quea', 'Alex David Tola Julián',
+    'Jhamil Calixto Mamani Quea', 'Alex David Tola Julian',
     'José Luis Gutiérrez Morales',
 ]
 SETS = [
