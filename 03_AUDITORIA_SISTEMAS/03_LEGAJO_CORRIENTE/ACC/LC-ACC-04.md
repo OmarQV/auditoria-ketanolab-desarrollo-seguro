@@ -6,7 +6,7 @@
 |---|---|
 | Código | LC-ACC-04 |
 | Autor | Omar Quispe Vargas |
-| Revisor asignado | Alex David Tola Julián |
+| Revisor asignado | Alex David Tola Julian |
 | Fecha y hora reales de ejecución; zona | 07/12/2026, 18:45 (UTC−4, La Paz); registros técnicos en UTC 22:45 |
 | Objeto y sistema | LAB-A Chiqui Market y LAB-B VíaPass |
 | Instalación y modalidad | Nativa, equipo del autor; puertos de la guía (LAB-A 8081/8181, LAB-B 8082/8182), bases restablecidas desde el seed por modo |
@@ -16,7 +16,7 @@
 | Referencia de autorización y alcance | PL-01 y PL-10; pruebas locales con datos sintéticos. La aceptación firmada se conserva en GOB-01 cuando se reciba |
 | Programa y criterio | PL-07, LC-ACC-04; C-04 de PL-06. Requisitos v5.0.0-3.5.1, v5.0.0-3.5.3 y v5.0.0-7.4.1 de OWASP ASVS 5.0.0 (N-04). Control 5.15 de ISO/IEC 27002:2022 (N-03). Práctica PW.5.1 de NIST SP 800-218 (N-05) |
 | Riesgo de planificación | R07 de PL-05 (cambio de datos sin verificar la solicitud del usuario; P3 × I3 = 9 Medio) |
-| Estado de trabajo | Revisado |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -69,7 +69,7 @@
 | B-LOGOUT-V | LAB-B / V | login → `GET /api/vehicles` → logout → `GET /api/vehicles` | 200 → 401 | 200 → 401 | EV-ACC-04-004 | **V** |
 | B-LOGOUT-C | LAB-B / C | Igual (con token en logout) | 200 → 401 | 200 → 401 | EV-ACC-04-005 | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -114,9 +114,9 @@ Todos los soportes son originales, sin transformación posterior. Cookies, token
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| Alex David Tola Julián | 07/12/2026 | Revisó la cédula, sus evidencias (EV-ACC-04-001 a 007) y los casos determinantes de CSRF, GET y logout | Sin observaciones | — | Revisado |
+| Alex David Tola Julian | 07/12/2026 | Revisó la cédula, sus evidencias (EV-ACC-04-001 a 007) y los casos determinantes de CSRF, GET y logout | Sin observaciones | — | Revisado |
 
 ## 9. Registro de esfuerzo
 

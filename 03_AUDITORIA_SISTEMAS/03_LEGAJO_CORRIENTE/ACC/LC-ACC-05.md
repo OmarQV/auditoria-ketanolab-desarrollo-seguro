@@ -6,7 +6,7 @@
 |---|---|
 | Código | LC-ACC-05 |
 | Autor | Omar Quispe Vargas |
-| Revisor asignado | Alex David Tola Julián |
+| Revisor asignado | Alex David Tola Julian |
 | Fecha y hora reales de ejecución; zona | 07/12/2026, 18:53 (UTC−4, La Paz); registros técnicos en UTC 22:53 |
 | Objeto y sistema | LAB-A Chiqui Market y LAB-B VíaPass |
 | Instalación y modalidad | Nativa, equipo del autor; puertos de la guía (LAB-A 8081/8181, LAB-B 8082/8182), bases restablecidas desde el seed por modo |
@@ -16,7 +16,7 @@
 | Referencia de autorización y alcance | PL-01 y PL-10; pruebas locales con datos sintéticos. La aceptación firmada se conserva en GOB-01 cuando se reciba |
 | Programa y criterio | PL-07, LC-ACC-05; C-02 y C-10 de PL-06. Requisitos v5.0.0-8.1.1 y v5.0.0-8.2.1 de OWASP ASVS 5.0.0 (N-04). Control 5.15 de ISO/IEC 27002:2022 (N-03). Práctica PW.5.1 de NIST SP 800-218 (N-05) |
 | Riesgo de planificación | R08 de PL-05 (exposición de reportes o información técnica; P3 × I3 = 9 Medio) |
-| Estado de trabajo | Revisado |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -80,7 +80,7 @@
 | B-EVT-C-holder | LAB-B / C | holder | /api/events | 403 | 403 | EV-ACC-05-005 | **V** |
 | B-EVT-C-admin | LAB-B / C | admin | /api/events | 200 | 200; 3 eventos | EV-ACC-05-005 | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -123,9 +123,9 @@ Todos los soportes son originales, sin transformación posterior. Cookies, token
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| Alex David Tola Julián | 07/12/2026 | Revisó la cédula, sus evidencias (EV-ACC-05-001 a 007) y el caso determinante A-REP-V-anon (CM-07) | Sin observaciones | — | Revisado |
+| Alex David Tola Julian | 07/12/2026 | Revisó la cédula, sus evidencias (EV-ACC-05-001 a 007) y el caso determinante A-REP-V-anon (CM-07) | Sin observaciones | — | Revisado |
 
 ## 9. Registro de esfuerzo
 
