@@ -17,7 +17,7 @@
 | Referencia de autorización y alcance | |
 | Programa y criterio | PL-07, procedimiento; C-__ de PL-06; requisito concreto y fuente/edición |
 | Riesgo de planificación | R__ de PL-05; justificar si se incorpora otro |
-| Estado de trabajo | En ejecución / En revisión / Con observaciones / Revisado |
+| Estado de revisión | Sin revisar / En revisión / Revisado / Revisado con observaciones |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -46,7 +46,7 @@ Crear filas por sistema, modo y condición. A-01-V y A-01-C son ejemplos de iden
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@ Elegir y fundamentar: **conforme en la muestra**, **deficiencia comprobada**, **
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
 | | | | | | |
 

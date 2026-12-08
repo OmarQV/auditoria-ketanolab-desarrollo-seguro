@@ -15,4 +15,10 @@ Las referencias de auditoría dentro del contenido conservan su código y color 
 
 El índice enumera documentos por referencia, sin número de página. Cada papel del integrado conserva su propio código en las dos esquinas. Las versiones técnicas necesarias para auditar software permanecen en el contenido.
 
+## Fuente Markdown del legajo corriente
+
+Cada código `LC-DOM-00` tiene una cédula fuente con título y nueve secciones numeradas. El [índice de cédulas](../03_LEGAJO_CORRIENTE/INDICE_CEDULAS.md) enlaza la versión de trabajo de cada papel. Las tablas, las referencias y las imágenes conservan su orden lógico. Los anexos detallados se organizan bajo «Evidencias y custodia».
+
+Para la edición oficial usar como fuente la cédula Markdown y conservar la versión técnica y la fecha real de las actuaciones. En papel presentar los códigos LC, EV, H y RT como referencias en rojo y el soporte adjunto con su identificador. Ajustar las tablas al ancho disponible, repetir sus encabezados al continuar y mantener cada captura legible con su pie. El registro de revisión presenta el revisor asignado y utiliza fechas solo si hay constancia documental.
+
 [Control documental](CONTROL_DOCUMENTAL.md)

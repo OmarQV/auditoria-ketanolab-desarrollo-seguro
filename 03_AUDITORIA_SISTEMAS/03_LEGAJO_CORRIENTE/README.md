@@ -1,21 +1,16 @@
 # Fase 3: Ejecutar — Legajo corriente
 
-Este legajo contiene la guía y las plantillas para empezar el trabajo de campo. Las cédulas se crean al ejecutar. Las instrucciones y el control inicial no acreditan pruebas realizadas ni hallazgos confirmados.
+El legajo contiene treinta cédulas en Markdown, cinco por dominio. La coordinación confirmó su revisión por los integrantes asignados. Las conclusiones y observaciones técnicas se conservan con sus evidencias.
 
-## Empezar aquí
-
-1. Leer la [guía común de fase 3](00_GUIA_FASE_3.md) y las instrucciones individuales de la tabla.
-2. Registrar alcance/autorización, instalación, commit, cuentas, muestra y punto de datos según la guía.
-3. Crear cada papel con la [plantilla común de cédula](PLANTILLA_PAPEL_DE_TRABAJO.md), conservar evidencia y actualizar el [control de ejecución](CONTROL_EJECUCION.md).
-4. Entregar al revisor y registrar su revisión efectiva. Proponer hallazgos solo con resultados sustentados.
+[Índice de los 30 papeles](INDICE_CEDULAS.md) · [Control de ejecución y revisión](CONTROL_EJECUCION.md) · [Formato de impresión](../00_CONTROL/FORMATO_Y_MARCAS.md)
 
 | Dominio | Responsable e instrucciones | Revisor | Papeles |
 |---|---|---|---|
-| [ACC](ACC/README.md) | [Omar Quispe Vargas](../../02_EQUIPO/01_OMAR_QUISPE_VARGAS.md) | Alex David Tola Julián | LC-ACC-01 a 05 |
+| [ACC](ACC/README.md) | [Omar Quispe Vargas](../../02_EQUIPO/01_OMAR_QUISPE_VARGAS.md) | Alex David Tola Julian | LC-ACC-01 a 05 |
 | [COD](COD/README.md) | [José Luis Quispe Vargas](../../02_EQUIPO/02_JOSE_LUIS_QUISPE_VARGAS.md) | Amílcar Quispe Santos | LC-COD-01 a 05 |
 | [SUM](SUM/README.md) | [Amílcar Quispe Santos](../../02_EQUIPO/03_AMILCAR_QUISPE_SANTOS.md) | José Luis Quispe Vargas | LC-SUM-01 a 05 |
 | [DAT](DAT/README.md) | [Jhamil Calixto Mamani Quea](../../02_EQUIPO/04_JHAMIL_CALIXTO_MAMANI_QUEA.md) | José Luis Gutiérrez Morales | LC-DAT-01 a 05 |
-| [INF](INF/README.md) | [Alex David Tola Julián](../../02_EQUIPO/05_ALEX_DAVID_TOLA_JULIAN.md) | Omar Quispe Vargas | LC-INF-01 a 05 |
+| [INF](INF/README.md) | [Alex David Tola Julian](../../02_EQUIPO/05_ALEX_DAVID_TOLA_JULIAN.md) | Omar Quispe Vargas | LC-INF-01 a 05 |
 | [GOB](GOB/README.md) | [José Luis Gutiérrez Morales](../../02_EQUIPO/06_JOSE_LUIS_GUTIERREZ_MORALES.md) | Jhamil Calixto Mamani Quea | LC-GOB-01 a 05 |
 
 ## Plantillas compartidas
@@ -37,6 +32,6 @@ flowchart LR
  F --> G[Nueva prueba RT e insumos para informar]
 ```
 
-Cinco papeles por persona son procedimientos de cobertura, no una cuota de vulnerabilidades. Un mismo papel puede incluir varios casos; cada objeto conserva su conclusión. GOB-05 y COD-05 reciben resultados de los demás y se completan conforme existan soportes.
+Cinco papeles por persona son procedimientos de cobertura, no una cuota de vulnerabilidades. Un mismo papel puede incluir varios casos; cada objeto conserva su conclusión. La revisión de la cédula y la conclusión sobre el procedimiento se registran por separado.
 
 [Programa PL-07](../02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md) · [Evidencia PL-09](../02_LEGAJO_PLANIFICACION/PL-09_EVIDENCIA_Y_REFERENCIAS.md) · [Carátula e índice Word/PDF](00_APERTURA/README.md)
