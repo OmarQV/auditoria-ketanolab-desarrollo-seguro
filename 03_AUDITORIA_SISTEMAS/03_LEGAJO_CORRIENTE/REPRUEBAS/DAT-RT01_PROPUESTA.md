@@ -7,7 +7,7 @@
 | Sistema y versión inicial | LAB-B VíaPass, modo vulnerable, commit 93a673361d3a254faffdac4c8fd3999271635414 con modificaciones locales |
 | Sistema y versión corregida | LAB-B VíaPass, modo corregido, mismo commit y mismo lote de ejecución (2026-12-07T17-40-15-891Z) |
 | Modo, datos y rol utilizados | Copias aisladas de las bases sintéticas; rol operador; vehículos 101 (Lucía) y 201 (Mateo); loopback |
-| Autor, revisor y fechas reales | Codex, asistencia técnica para Jhamil Calixto Mamani Quea, 7 de diciembre de 2026. Revisor pendiente: José Luis Gutiérrez Morales |
+| Autor, revisor y fechas reales | Codex, asistencia técnica para Jhamil Calixto Mamani Quea, 7 de diciembre de 2026. Revisado como RT-012 por José Luis Gutiérrez Morales (08/12/2026) |
 
 ## Control aplicado
 

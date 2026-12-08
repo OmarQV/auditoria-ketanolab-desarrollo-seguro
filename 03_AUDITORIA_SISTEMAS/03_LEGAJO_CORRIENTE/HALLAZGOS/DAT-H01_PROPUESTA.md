@@ -5,8 +5,8 @@
 | Referencia y título | DAT-H01. Un mismo evento de paso puede generar varios cargos en VíaPass (escenario VP-04) |
 | Sistema, versión y ambiente | LAB-B VíaPass, modo vulnerable; contraste con modo corregido. Commit 93a673361d3a254faffdac4c8fd3999271635414 con modificaciones locales. Copias aisladas de bases sintéticas, loopback |
 | Papeles y evidencias de respaldo | LC-DAT-01 (EV-DAT-01-005, 007; ensayo estructural). LC-DAT-03: EV-DAT-03-006 a 010 y 012 (vulnerable), 015 a 019 y 021 (corregido); detalle numérico EV-DAT-03-024 |
-| Autor, revisor y fechas reales | Elaboración: Codex, asistencia técnica para Jhamil Calixto Mamani Quea, ejecución del 7 de diciembre de 2026. Revisor: José Luis Gutiérrez Morales, pendiente. Sin firma ni aceptación del destinatario |
-| Clasificación del riesgo y fundamento | Propuesta **media**, sujeta a revisión. Probabilidad media: un reenvío por reintento de red o de lector basta, sin habilidad especial. Impacto limitado y demostrado: Bs 8,00 por repetición sobre datos ficticios (Bs 32,00 en el ensayo). No se asigna CVSS ni se atribuye pérdida real |
+| Autor, revisor y fechas reales | Elaboración: Codex, asistencia técnica para Jhamil Calixto Mamani Quea, ejecución del 7 de diciembre de 2026. Revisado y validado como H-012 por José Luis Gutiérrez Morales y Omar Quispe Vargas (08/12/2026). Sin firma ni aceptación del destinatario |
+| Clasificación del riesgo y fundamento | Validada como **Alta** (4 × 3 = 12, R06 de PL-05) en LR-03 tras revisión cruzada. Probabilidad alta en escenario sin control de unicidad por reintento de red o lector; impacto moderado sobre cargos y saldos sintéticos (Bs 32,00 adicionales en el ensayo). No se asigna CVSS ni se atribuye pérdida real |
 
 Este defecto es intencional por diseño del laboratorio. Se documenta como caso de entrenamiento y no como vulnerabilidad descubierta en producción.
 
@@ -43,7 +43,7 @@ Pendiente. No se atribuye aceptación del destinatario.
 
 ## Acción, responsable y plazo
 
-Pendiente de acordar. Este borrador no fija responsable ni fecha.
+Asignada en LR-06 como PA-012 (responsable propuesto de corrección: Alex David Tola Julian; verificador RT-012: Jhamil Calixto Mamani Quea; plazo objetivo propuesto: 11/12/2026, sujeto a acuerdo con el destinatario).
 
 ## Nueva prueba relacionada
 
