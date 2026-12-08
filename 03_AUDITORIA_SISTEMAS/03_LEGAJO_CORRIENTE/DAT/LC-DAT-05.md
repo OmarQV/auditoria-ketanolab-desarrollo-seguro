@@ -1,47 +1,39 @@
-KETANOLAB S.R.L.
+# LC-DAT-05 — Restauración aislada, conciliación y tiempo observado
 
-# Cédula analítica LC-DAT-05
-
-Restauración aislada, conciliación y tiempo observado
+## 1. Identificación
 
 | Campo | Registro |
 |---|---|
-| Referencia | LC-DAT-05, legajo corriente, dominio DAT |
+| Código | LC-DAT-05 |
+| Autor | Jhamil Calixto Mamani Quea |
+| Revisor asignado | José Luis Gutiérrez Morales |
+| Estado de revisión | Revisado |
+| Programa y criterio | PL-07, LC-DAT-05; criterio C-09 de PL-06; riesgo R10 de PL-05; ISO/IEC 27002:2022 controles 8.13 y 5.30; NIST SP 800-218; ISO 19011 |
 | Sistema y ambiente | LAB-A, Chiqui Market, PHP/PDO_SQLite; LAB-B, VíaPass, Node/node:sqlite. Ambos modos en copia aislada local; datos sintéticos |
-| Caso de prueba | Modificar datos con operaciones controladas, detener servidores, restaurar copias LC-DAT-04, medir y conciliar |
-| Autor y fecha real | Elaboración y ejecución técnica asistidas por Codex. Lote concluyente: 7 de diciembre de 2026, 14:17:45 a 14:18:00, America/La_Paz |
-| Revisor y fecha real | José Luis Gutiérrez Morales; revisión y fecha pendientes |
+| Elaboración técnica y fecha real de prueba | Elaboración y ejecución técnica asistidas por Codex. Lote concluyente: 7 de diciembre de 2026, 14:17:45 a 14:18:00, America/La_Paz |
 | Commit, modo y runtimes | 93a673361d3a254faffdac4c8fd3999271635414; cambios previos del árbol registrados; PHP 8.4.28, Node v24.22.3 y SQLite 3.54.1 |
-| Objetivo y criterio específico | CTRL-DAT-03: restauración que preserve integridad, conteos y operaciones seleccionadas; programa LC-DAT-05 y guía de operación |
-| Riesgo y control evaluado | Recuperación incompleta, uso de otra copia o sobrescritura indebida; insumos verificados, parada, destino aislado y conciliación completa |
-| Población, muestra y selección | Cuatro bases, dos comandos de restauración; seis cambios HTTP, 24 conteos, 24 métricas, cuatro comprobaciones de salud y doce consultas autenticadas posteriores |
-| Usuario/rol de prueba | Lucía ficticia como compradora y titular; operador ficticio para pasos. CLI local para restaurar; sesiones omitidas de los registros |
-| Responsable asignado | Jhamil Calixto Mamani Quea |
-| Estado | Prueba técnica concluida; validación del responsable y revisión independiente pendientes |
+| Estado de ejecución | Prueba técnica concluida |
 
 Plantilla y programa originales. Insumos: copias verificadas en LC-DAT-04. No se restauró sobre las bases originales del proyecto.
 
-## Procedimiento ejecutado
+## 2. Objetivo y criterio de aceptación
 
-El restaurador existente calcula runtime/ desde su propio proyecto. Se copiaron sin cambios los archivos necesarios a un entorno aislado, incluida la carpeta shared/, y se verificaron sus huellas. Las cuatro copias y los dos manifiestos de LC-DAT-04 se trasladaron a ese entorno conservando sus SHA-256.
+| Campo | Registro |
+|---|---|
+| Objetivo y criterio específico | PL-06 C-09 (componente de restauración conciliada, CTRL-DAT-03; ISO/IEC 27002:2022 controles 8.13 y 5.30; reglas R-44 y R-45 de LR-05): restauración que preserve integridad, conteos y operaciones seleccionadas |
+| Riesgo y control evaluado | Riesgo R10 de PL-05 (recuperación incompleta, uso de otra copia o sobrescritura indebida, 3 × 4 = 12 Alto); insumos verificados de LC-DAT-04, parada previa de procesos, destino aislado y conciliación en tres estados |
 
-| Paso | Ejecución observada | Soporte |
-|---|---|---|
-| 1 | Verificar copias, referencias, fuentes, aislamiento y puertos libres | EV-DAT-05-002 y EV-DAT-05-004 |
-| 2 | Por modo: checkout de Bs 65,00, recarga de Bs 25,00 y paso de Bs 8,00 mediante HTTP | EV-DAT-05-009 y EV-DAT-05-016 |
-| 3 | Cerrar sesiones, detener los procesos propios y preservar bases alteradas; comprobar ausencia de listeners | EV-DAT-05-010 y EV-DAT-05-017 |
-| 4 | Ejecutar el restaurador nativo sin cambios en el entorno aislado, una vez por modo; medir duración | EV-DAT-05-023 |
-| 5 | Conciliar antes de autenticar; conservar estados recuperados; reanudar salud y consultas de negocio | EV-DAT-05-011 a EV-DAT-05-020 |
+## 3. Universo, muestra y preparación
 
-La orden real fue node scripts/lab.mjs restore con modo, directorio de copia y --confirm=RESTORE. El ejecutor fue idéntico al original y se invocó desde el destino aislado. Los puertos de ensayo fueron 8281/8282 y 8381/8382, vinculados a 127.0.0.1; el modo vulnerable se activó por entorno.
+| Campo | Registro |
+|---|---|
+| Población, muestra y selección | Cuatro bases, dos comandos de restauración; seis cambios HTTP, 24 conteos, 24 métricas, cuatro comprobaciones de salud y doce consultas autenticadas posteriores |
+| Usuario/rol de prueba | Lucía ficticia como compradora y titular; operador ficticio para pasos. CLI local para restaurar; sesiones omitidas de los registros |
+| Caso de prueba | Modificar datos con operaciones controladas, detener servidores, restaurar copias LC-DAT-04, medir y conciliar |
 
-La conciliación cubrió integridad SQLite, relaciones, esquema, huellas de todas las filas, conteos, valores seleccionados y SHA-256 físico respecto de la copia. Las bases recuperadas se preservaron antes de los logins posteriores, que agregan eventos de bitácora normales.
+## 4. Casos y resultados
 
-Un ensayo preparatorio se detuvo antes de restaurar por ausencia de shared/ en el entorno de prueba. Se corrigió la selección de archivos y se repitió desde las copias verificadas en otro destino. El lote anterior no se atribuye como recuperación satisfactoria; el incidente se conserva por separado.
-
-Sin cambios al código auditado ni a las cuatro bases originales. Las copias de LC-DAT-04 también conservaron sus huellas. No se simula una interrupción de producción.
-
-## Resultado esperado y observado: Chiqui Market
+### Chiqui Market
 
 Se esperaba recuperar exactamente la referencia de LC-DAT-04 y retirar los cambios posteriores a esa copia. Las dos restauraciones de este sistema cumplieron el criterio; la diferencia recuperado menos referencia fue cero en todos los valores.
 
@@ -75,7 +67,7 @@ El pedido añadido por la prueba ya no aparece tras restaurar; los pedidos 1001 
 
 Antes/durante/después: EV-DAT-05-022 y EV-DAT-05-021. Detalle por modo en las conciliaciones individuales.
 
-## Resultado esperado y observado: VíaPass
+### VíaPass
 
 Se esperaba recuperar exactamente la referencia de LC-DAT-04 y retirar los cambios posteriores a esa copia. Las dos restauraciones de este sistema cumplieron el criterio; la diferencia recuperado menos referencia fue cero en todos los valores.
 
@@ -109,7 +101,27 @@ La recarga y el paso añadidos por la prueba dejan de aparecer después de resta
 
 Antes/durante/después: EV-DAT-05-022 y EV-DAT-05-021. Detalle por modo en las conciliaciones individuales.
 
-## Evidencias y referencias cruzadas
+## 5. Procedimiento ejecutado
+
+El restaurador existente calcula runtime/ desde su propio proyecto. Se copiaron sin cambios los archivos necesarios a un entorno aislado, incluida la carpeta shared/, y se verificaron sus huellas. Las cuatro copias y los dos manifiestos de LC-DAT-04 se trasladaron a ese entorno conservando sus SHA-256.
+
+| Paso | Ejecución observada | Soporte |
+|---|---|---|
+| 1 | Verificar copias, referencias, fuentes, aislamiento y puertos libres | EV-DAT-05-002 y EV-DAT-05-004 |
+| 2 | Por modo: checkout de Bs 65,00, recarga de Bs 25,00 y paso de Bs 8,00 mediante HTTP | EV-DAT-05-009 y EV-DAT-05-016 |
+| 3 | Cerrar sesiones, detener los procesos propios y preservar bases alteradas; comprobar ausencia de listeners | EV-DAT-05-010 y EV-DAT-05-017 |
+| 4 | Ejecutar el restaurador nativo sin cambios en el entorno aislado, una vez por modo; medir duración | EV-DAT-05-023 |
+| 5 | Conciliar antes de autenticar; conservar estados recuperados; reanudar salud y consultas de negocio | EV-DAT-05-011 a EV-DAT-05-020 |
+
+La orden real fue node scripts/lab.mjs restore con modo, directorio de copia y --confirm=RESTORE. El ejecutor fue idéntico al original y se invocó desde el destino aislado. Los puertos de ensayo fueron 8281/8282 y 8381/8382, vinculados a 127.0.0.1; el modo vulnerable se activó por entorno.
+
+La conciliación cubrió integridad SQLite, relaciones, esquema, huellas de todas las filas, conteos, valores seleccionados y SHA-256 físico respecto de la copia. Las bases recuperadas se preservaron antes de los logins posteriores, que agregan eventos de bitácora normales.
+
+Un ensayo preparatorio se detuvo antes de restaurar por ausencia de shared/ en el entorno de prueba. Se corrigió la selección de archivos y se repitió desde las copias verificadas en otro destino. El lote anterior no se atribuye como recuperación satisfactoria; el incidente se conserva por separado.
+
+Sin cambios al código auditado ni a las cuatro bases originales. Las copias de LC-DAT-04 también conservaron sus huellas. No se simula una interrupción de producción.
+
+## 6. Evidencias y custodia
 
 Anexo E-1. Duración y parada en vulnerable
 
@@ -124,7 +136,7 @@ Se detuvieron los dos procesos propios y no se observaron listeners antes de res
 
 Son tiempos observados de dos ensayos locales, con archivos pequeños; no se evaluó cumplimiento de un objetivo RTO o RPO ni se atribuye tiempo de recuperación de producción.
 
-## Anexo E-2. Parada y restauración en corregido
+### Anexo E-2. Parada y restauración en corregido
 
 El comando corregido terminó con código cero, después de detener los procesos PHP y Node del ensayo. Los registros identifican el directorio de la copia, el destino aislado, la invocación y la salida del restaurador.
 
@@ -134,7 +146,7 @@ Las fechas de parada de ambos procesos son anteriores al inicio del comando. La 
 
 Se ejecutó el código existente desde una copia aislada con sus dependencias locales. La restauración no apuntó a runtime/ del proyecto original.
 
-## Anexo E-3. Integridad y huellas recuperadas
+### Anexo E-3. Integridad y huellas recuperadas
 
 Las cuatro bases recuperadas pasaron las nueve comprobaciones. Además de los conteos y valores, coincidieron las huellas de todas las filas, el esquema y el SHA-256 físico del archivo frente a la copia usada. La operación controlada posterior al respaldo desapareció.
 
@@ -149,7 +161,7 @@ Las cuatro bases recuperadas pasaron las nueve comprobaciones. Además de los co
 
 Las huellas en dos líneas se concatenan. Se preservaron cuatro archivos recuperados antes de iniciar la validación autenticada.
 
-## Anexo E-4. Chiqui Market vulnerable
+### Anexo E-4. Chiqui Market vulnerable
 
 Evidencia de los tres estados: reference corresponde a la copia de LC-DAT-04; altered al estado con cambios controlados y servidores detenidos; recovered al estado después de restaurar y antes de autenticar.
 
@@ -157,7 +169,7 @@ Evidencia de los tres estados: reference corresponde a la copia de LC-DAT-04; al
 
 Se observa la secuencia de pedidos 2 → 3 → 2, stock del producto 1 de 18 → 17 → 18 y total de pedidos de 20 800 → 27 300 → 20 800 centavos. El estado recuperado coincide con la referencia.
 
-## Anexo E-5. VíaPass vulnerable
+### Anexo E-5. VíaPass vulnerable
 
 Evidencia de los tres estados: reference corresponde a la copia de LC-DAT-04; altered al estado con cambios controlados y servidores detenidos; recovered al estado después de restaurar y antes de autenticar.
 
@@ -165,7 +177,7 @@ Evidencia de los tres estados: reference corresponde a la copia de LC-DAT-04; al
 
 Se observa saldo de Lucía de 12 500 → 14 200 → 12 500 centavos, movimientos 5 → 7 → 5 y pasos 2 → 3 → 2. La recarga y el paso posteriores a la copia no permanecen en el estado recuperado.
 
-## Anexo E-6. Chiqui Market corregido
+### Anexo E-6. Chiqui Market corregido
 
 Evidencia de los tres estados: reference corresponde a la copia de LC-DAT-04; altered al estado con cambios controlados y servidores detenidos; recovered al estado después de restaurar y antes de autenticar.
 
@@ -173,7 +185,7 @@ Evidencia de los tres estados: reference corresponde a la copia de LC-DAT-04; al
 
 Se observa la secuencia de pedidos 2 → 3 → 2, stock del producto 1 de 18 → 17 → 18 y total de pedidos de 20 800 → 27 300 → 20 800 centavos. El estado recuperado coincide con la referencia.
 
-## Anexo E-7. VíaPass corregido
+### Anexo E-7. VíaPass corregido
 
 Evidencia de los tres estados: reference corresponde a la copia de LC-DAT-04; altered al estado con cambios controlados y servidores detenidos; recovered al estado después de restaurar y antes de autenticar.
 
@@ -181,7 +193,7 @@ Evidencia de los tres estados: reference corresponde a la copia de LC-DAT-04; al
 
 Se observa saldo de Lucía de 12 500 → 14 200 → 12 500 centavos, movimientos 5 → 7 → 5 y pasos 2 → 3 → 2. La recarga y el paso posteriores a la copia no permanecen en el estado recuperado.
 
-## Anexo E-8. Salud y consultas posteriores
+### Anexo E-8. Salud y consultas posteriores
 
 Los cuatro servicios reanudados respondieron con HTTP 200 e integridad ok. Por modo se ejecutaron seis consultas autenticadas de negocio, todas con HTTP 200: catálogo, pedidos y detalle de pedido en Chiqui Market; vehículos, pasos y movimientos en VíaPass.
 
@@ -191,7 +203,7 @@ Las consultas recuperaron stock 18, pedido 1001 y movimientos de Lucía por Bs 1
 
 El modo vulnerable tuvo el mismo resultado funcional, documentado en EV-DAT-05-013. Todos los procesos propios quedaron detenidos al finalizar.
 
-## Registro original de evidencia
+### Registro original de evidencia
 
 Formato de la plantilla inicial. Cada huella en dos líneas se concatena como una sola secuencia. El CSV conserva también sistema, modo, commit, autor, fecha y custodia.
 
@@ -213,7 +225,7 @@ Formato de la plantilla inicial. Cada huella en dos líneas se concatena como un
 
 Lote concluyente 2026-12-07T18-17-45-061Z. Copias, estados y registros se mantienen fuera de Git.
 
-## Registro original de evidencia (continuación)
+### Registro original de evidencia (continuación)
 
 Formato de la plantilla inicial. Cada huella en dos líneas se concatena como una sola secuencia. El CSV conserva también sistema, modo, commit, autor, fecha y custodia.
 
@@ -234,7 +246,7 @@ Formato de la plantilla inicial. Cada huella en dos líneas se concatena como un
 
 Lote concluyente 2026-12-07T18-17-45-061Z. Copias, estados y registros se mantienen fuera de Git.
 
-## Índice de capturas y custodia
+### Índice de capturas y custodia
 
 Las ocho imágenes son capturas documentales de los registros originales en el navegador, sin retoque de contenido o píxeles. La fecha de captura es posterior a la prueba. Los estados alterados y recuperados se conservan como archivos SQLite identificados por SHA-256.
 
@@ -281,13 +293,13 @@ SHA-256 PNG: b34e20505d739700a2ad18f58a4f16fdfa6c5ffff8c1b799f9f589149475a54d
 SHA-256 del manifiesto de custodia:
 57b7deceb39741f890eeb078139479aea2f37e8d527b27371600ef4a45b51edc
 
-Se conservan 25 registros de evidencia del lote concluyente, las cuatro copias de entrada y ocho estados archivados: cuatro alterados y cuatro recuperados. El incidente preparatorio se identifica por separado y no se cuenta como restauración satisfactoria.
+Se conservan 25 registros de evidencia del lote concluyente (EV-DAT-05-001 a EV-DAT-05-025), las capturas CAP-DAT05-01 a CAP-DAT05-08 y CAP-REAL-DAT05, las cuatro copias de entrada de LC-DAT-04 y ocho estados archivados (cuatro alterados y cuatro recuperados), trazados conforme a PL-09 por lote UTC y huella SHA-256 en el índice de evidencias del dominio DAT. El incidente preparatorio se identifica por separado y no se cuenta como restauración satisfactoria.
 
 Los cuatro archivos recuperados archivados preceden a los logins de validación. La bitácora posterior de autenticación se registra en las evidencias de servicio.
 
-## Anexo F. Capturas de pantalla completa de reproducción en vivo
+### Anexo F. Capturas de pantalla completa de reproducción en vivo
 
-Para complementar los recortes de los registros originales, el 7 de diciembre de 2026 (de 14:59 a 15:06, America/La_Paz) se repitió el procedimiento de LC-DAT-05 en un entorno aislado y se capturó la pantalla completa, con la barra de dirección del navegador o la consola y la hora del sistema visibles. Es una ejecución nueva sobre una copia aislada de las bases sintéticas, en loopback: no sustituye ni se atribuye a la evidencia original citada en este papel. Las imágenes no fueron retocadas. La URL o el comando, la hora y la huella de cada captura constan en el registro de capturas del índice de evidencias; el procedimiento se conserva en los scripts del repositorio técnico ketanolab-apps. Revisión independiente pendiente.
+Para complementar los recortes de los registros originales, el 7 de diciembre de 2026 (de 14:59 a 15:06, America/La_Paz) se repitió el procedimiento de LC-DAT-05 en un entorno aislado y se capturó la pantalla completa, con la barra de dirección del navegador o la consola y la hora del sistema visibles. Es una ejecución nueva sobre una copia aislada de las bases sintéticas, en loopback: no sustituye ni se atribuye a la evidencia original citada en este papel. Las imágenes no fueron retocadas. La URL o el comando, la hora y la huella de cada captura constan en el registro de capturas del índice de evidencias; el procedimiento se conserva en los scripts del repositorio técnico ketanolab-apps.
 
 ![CAP-REAL-DAT05-alterado-vulnerable. Chiqui Market vulnerable, estado alterado: después de la copia se registró el pedido #1004 por Bs 65,00. Ventana: Edge 127.0.0.1:8081; http://127.0.0.1:8081/?pedidos-alterado=vulnerable#pedidos. Hora local visible: 15:03 del 7/12/2026. SHA-256 de la imagen: 19c22ca038a357e99b1436fb42eb857be75e8f5c9b06bdc8ae2141e3ea0aab4a](evidencias/capturas/CAP-REAL-DAT05-alterado-vulnerable.png)
 
@@ -299,7 +311,7 @@ Para complementar los recortes de los registros originales, el 7 de diciembre de
 
 ![CAP-REAL-DAT05-recuperado-secure. Chiqui Market corregido, estado recuperado: tras reiniciar el servicio desaparece el pedido #1004 y quedan #1003 (Bs 65,00) y #1001. Ventana: Edge 127.0.0.1:8181; http://127.0.0.1:8181/?pedidos-recuperado=secure#pedidos. Hora local visible: 15:04 del 7/12/2026. SHA-256 de la imagen: 43a7525e37dcd561205bd2150e211950386b7b4c87c3b8a19a2c6542b20294b6](evidencias/capturas/CAP-REAL-DAT05-recuperado-secure.png)
 
-## Evaluación y conclusión
+## 7. Análisis y conclusión por objeto
 
 Conclusión sobre la recuperación
 
@@ -313,16 +325,20 @@ El comando del par vulnerable tardó 382,099 ms y el del corregido 349,237 ms. H
 
 Se utilizó una copia de los archivos necesarios del proyecto para ejecutar el restaurador existente sin modificarlo. No se probaron desastre real, concurrencia, corrupción de respaldos, Docker, restauración de sesiones ni operación productiva. Los logins posteriores agregaron eventos de bitácora; la conciliación completa y los archivos recuperados se preservaron antes de esa autenticación.
 
-## Revisión
+## 8. Revisión y resolución
 
-| Responsabilidad | Estado |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
+|---|---|---|---|---|---|
+| José Luis Gutiérrez Morales | 08/12/2026 | Revisión documental cruzada del dominio DAT | Homologar códigos de controles con PL-06, justificar valoración de R06 y complementar trazabilidad de evidencias | Observaciones subsanadas en secciones 1, 2, 6 y 8 (homologación con C-09 de PL-06, R10 de PL-05, ISO/IEC 27002:2022 8.13/5.30 y trazabilidad PL-09 con insumos LC-DAT-04 e índice DAT); visto bueno confirmado | Revisado |
+
+### Validación y aceptación
+
+| Campo | Registro |
 |---|---|
 | Elaboración técnica asistida | Codex, 7 de diciembre de 2026 |
-| Validación del responsable | Jhamil Calixto Mamani Quea, pendiente |
-| Revisión independiente | José Luis Gutiérrez Morales, pendiente |
-| Firma, hallazgo y aceptación | No emitidos ni atribuidos al destinatario |
+| Validación del responsable | Jhamil Calixto Mamani Quea, confirmada el 08/12/2026 |
+| Firma, hallazgo y aceptación | Control conforme en muestra local (recomendación RTO/RPO empresarial trasladada a CI-06 de LR-02); sin aceptación atribuida al destinatario |
 
-| ____________________________ Jhamil Calixto Mamani Quea Responsable DAT Fecha: __________________ | ____________________________ José Luis Gutiérrez Morales Revisor independiente Fecha: __________________ |
-|---|---|
+## 9. Registro de esfuerzo
 
-
+Las fechas y duraciones de las ejecuciones constan en los registros técnicos de esta cédula.
