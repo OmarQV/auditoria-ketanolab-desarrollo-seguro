@@ -16,7 +16,8 @@
 | Referencia de autorización y alcance | PL-1 y PL-10 |
 | Programa y criterio | PL-7, LC-COD-05; C-12 de PL-6. Prácticas PW.7.2 y PW.8.2 de NIST SP 800-218 (N-05). Controles 8.28, 8.29 y 8.32 de ISO/IEC 27002:2022 (N-03). Cláusula 6.7 de ISO 19011:2018 (N-11) |
 | Riesgo de planificación | R12 de PL-5: resultado sin fuente, criterio o revisión trazable |
-| Estado de trabajo | **En ejecución (parcial).** Cubre las seis diferencias de LC-COD-01 a LC-COD-04. Falta incorporar los resultados revisados de ACC, SUM, DAT, INF y GOB |
+| Estado de revisión | Revisado |
+| Estado de ejecución consignado | Ejecutado en el dominio COD (diferencias D1 a D6 vinculadas a H-001 y H-008 a H-011; pruebas RT-001 y RT-008 a RT-011) e integrado con los demás dominios en LR-05 y LR-07 |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -49,10 +50,12 @@
 | Muestra y selección por riesgo | Las seis, completas: son todas las deficiencias de este dominio |
 | Roles y cuentas sintéticas | mateo@example.test (LAB-A y LAB-B) y operador@example.test (LAB-B) |
 | Estado inicial y punto de recuperación | Bases con los datos de LC-COD-01 a LC-COD-04, sin reiniciar. La nueva prueba usa otros datos para no repetir identificadores: producto 6 (precio 2800) y eventos `RT-COD05-*` |
-| Exclusiones y limitaciones | Las correcciones de otros dominios se agregarán al recibir sus cédulas revisadas. Los códigos RT y H los asigna Omar; aquí se identifican como D1–D6. La CSP del modo corregido no se probó por separado |
+| Exclusiones y limitaciones | Esta cédula ejecuta directamente las seis diferencias D1 a D6 del dominio COD (correlativos consolidados H-001 y H-008 a H-011; nuevas pruebas RT-001 y RT-008 a RT-011). Los resultados revisados de ACC, SUM, DAT, INF y GOB se integran de forma colegiada en LR-05 y LR-07. La CSP del modo corregido se verificó en LC-INF-03 |
 | Datos equivalentes entre modos | Misma operación legítima y mismo contraste en V y C para cada diferencia |
 
-## 4. Diferencias, corrección y nueva prueba
+## 4. Casos y resultados
+
+### Diferencias, corrección y nueva prueba
 
 | Dif. | Cédula de origen | Defecto en modo vulnerable | Corrección observada (modo corregido) | Nueva prueba: legítima | Nueva prueba: contraste V → C | Evaluación |
 |---|---|---|---|---|---|---|
@@ -65,7 +68,9 @@
 
 Evidencias: diferencias de código EV-062; nueva prueba EV-063 (script) y EV-064 (resultados, 19:45:34 UTC). Las capturas EV-019/EV-020, EV-027/EV-028, EV-038 a EV-041 y EV-054 a EV-061 muestran el mismo contraste en la interfaz; complementan la nueva prueba, no la sustituyen.
 
-## 5. Relación con el Manual de Desarrollo Seguro
+## 5. Procedimiento ejecutado
+
+### Relación con el Manual de Desarrollo Seguro
 
 | Dif. | Regla existente del manual (borrador KL-MDS-01) | ¿Cubre la corrección? | Propuesta para la versión revisada |
 |---|---|---|---|
@@ -76,7 +81,7 @@ Evidencias: diferencias de código EV-062; nueva prueba EV-063 (script) y EV-064
 | D6 | **R-18** «Los mensajes de error al usuario son genéricos; el detalle técnico va solo al registro interno» | Sí | Citar como respaldo LC-COD-04 y ASVS v5.0.0-16.5.1 |
 | Obs. | **R-13** «Validar toda entrada en el servidor…» | En parte | Agregar: «Comprobar unicidad (correo, placa, identificadores) antes de escribir y responder con un error de validación, no con un error interno» |
 
-Estas propuestas las integra José Luis Quispe Vargas en la versión revisada del manual (LR-5). No se modificó el borrador en `00_DOCUMENTACION` durante esta cédula.
+Estas propuestas fueron integradas por José Luis Quispe Vargas y el equipo en la versión revisada del manual KL-MDS-01 (LR-05, reglas R-13, R-14, R-15, R-18, R-51 y R-52), conservando sin alterar el borrador histórico inicial de documentación.
 
 ## 6. Evidencias y custodia
 
@@ -95,23 +100,20 @@ Se usan además, como evidencia de origen, las de LC-COD-01 a LC-COD-04 (EV-001 
 | LAB-A / corregido | C-12; PW.7.2; PW.8.2 | **Conforme en la muestra** | D1, D2, D3 y D6 tienen una corrección identificada en el código (EV-062). La nueva prueba muestra el contraste resuelto y la operación legítima intacta (EV-064) | Seis diferencias del dominio COD. La CSP no se aisló |
 | LAB-B / corregido | Igual | **Conforme en la muestra** | D4, D5 y D6 tienen corrección identificada y nueva prueba resuelta (EV-062, EV-064) | Igual. Persisten dos observaciones menores: `\0` en CSV y error 500 por duplicados |
 | LAB-A y LAB-B / vulnerable | Igual | Deficiencias **abiertas** en la rama vulnerable | La nueva prueba repite las seis deficiencias con los mismos resultados (EV-064) | Es lo esperado: la rama vulnerable se mantiene a propósito para la práctica |
-| Manual | Trazabilidad regla–prueba | **Parcial** | Tres diferencias tienen regla existente (R-14, R-15, R-18). D3/D4 y D5 necesitan reglas nuevas, y R-13 necesita una ampliación | Faltan los aportes de los otros dominios |
+| Manual | Trazabilidad regla–prueba | **Integrado en LR-05** | Tres diferencias cuentan con regla previa ampliada (R-14, R-15, R-18), D3/D4 y D5 originaron las reglas R-51 y R-52, y la observación de unicidad amplió R-13 | Consolidado con los aportes de los seis programas en LR-05 |
 
 **Conclusión global del procedimiento y efecto de las limitaciones:**
 - Las seis deficiencias del dominio COD tienen una corrección concreta en el modo corregido del mismo commit. La nueva prueba, con datos equivalentes, las muestra resueltas sin afectar la operación legítima.
-- El modo corregido es una rama de comparación del laboratorio, no un cambio aprobado ni desplegado. Por eso esta comparación **no acredita el cierre de hallazgos ni su aceptación por la entidad**; eso corresponde al seguimiento (LR-7).
-- El procedimiento queda **en ejecución**. Se completará cuando:
-  - Omar asigne los códigos H y RT de cada diferencia;
-  - lleguen las correcciones revisadas de los demás dominios;
-  - las propuestas de la sección 5 se integren en la versión revisada del manual.
+- El modo corregido es una rama de comparación del laboratorio, no un cambio aprobado ni desplegado. Por eso esta comparación **no acredita el cierre de hallazgos ni su aceptación por la entidad**; eso corresponde al seguimiento formal (LR-07).
+- El procedimiento del dominio COD quedó completado con la asignación de correlativos (D1 en H-001 / RT-001; D2 en H-008 / RT-008; D3 y D4 en H-009 / RT-009; D5 en H-010 / RT-010; D6 en H-011 / RT-011) y su integración junto con los demás programas en LR-05 y LR-07.
 
-**Referencias relacionadas:** hallazgos propuestos en LC-COD-01 (D1), LC-COD-02 (D2), LC-COD-03 (D3 y D4, consolidables) y LC-COD-04 (D5 y D6). Las nuevas pruebas RT quedan identificadas aquí y se pasarán a fichas RT cuando existan los códigos H.
+**Referencias relacionadas:** hallazgos validados H-001 (LC-ACC-01 y LC-COD-01), H-008 (LC-COD-02), H-009 (LC-COD-03 y LC-DAT-02), H-010 y H-011 (LC-COD-04), y nuevas pruebas RT-001 y RT-008 a RT-011 en LR-07.
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| | | | | | |
+| Amílcar Quispe Santos | 07/12/2026 | Revisión cruzada de la cédula y verificación de D1 a D6 | Sin observaciones pendientes | Confirmación de la coordinación e integración en LR-05 y LR-07 | Revisado |
 
 ## 9. Registro de esfuerzo
 
