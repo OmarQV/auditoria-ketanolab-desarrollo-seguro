@@ -11,12 +11,12 @@ Este legajo contiene la guía y las plantillas para empezar el trabajo de campo.
 
 | Dominio | Responsable e instrucciones | Revisor | Papeles |
 |---|---|---|---|
-| [ACC](ACC/README.md) | [Omar Quispe Vargas](../../02_EQUIPO/01_OMAR_QUISPE_VARGAS.md) | Alex David Tola Julián | LC-ACC-01 a 05 |
-| [COD](COD/README.md) | [José Luis Quispe Vargas](../../02_EQUIPO/02_JOSE_LUIS_QUISPE_VARGAS.md) | Amílcar Quispe Santos | LC-COD-01 a 05 |
-| [SUM](SUM/README.md) | [Amílcar Quispe Santos](../../02_EQUIPO/03_AMILCAR_QUISPE_SANTOS.md) | José Luis Quispe Vargas | LC-SUM-01 a 05 |
-| [DAT](DAT/README.md) | [Jhamil Calixto Mamani Quea](../../02_EQUIPO/04_JHAMIL_CALIXTO_MAMANI_QUEA.md) | José Luis Gutiérrez Morales | LC-DAT-01 a 05 |
-| [INF](INF/README.md) | [Alex David Tola Julián](../../02_EQUIPO/05_ALEX_DAVID_TOLA_JULIAN.md) | Omar Quispe Vargas | LC-INF-01 a 05 |
-| [GOB](GOB/README.md) | [José Luis Gutiérrez Morales](../../02_EQUIPO/06_JOSE_LUIS_GUTIERREZ_MORALES.md) | Jhamil Calixto Mamani Quea | LC-GOB-01 a 05 |
+| [ACC](ACC/README.md) | [Omar Quispe Vargas](../../02_EQUIPO/01_OMAR_QUISPE_VARGAS.md) | Alex David Tola Julián | LC-1/1 a 05 |
+| [COD](COD/README.md) | [José Luis Quispe Vargas](../../02_EQUIPO/02_JOSE_LUIS_QUISPE_VARGAS.md) | Amílcar Quispe Santos | LC-COD-01 a LC-COD-05 |
+| [SUM](SUM/README.md) | [Amílcar Quispe Santos](../../02_EQUIPO/03_AMILCAR_QUISPE_SANTOS.md) | José Luis Quispe Vargas | LC-3/1 a 05 |
+| [DAT](DAT/README.md) | [Jhamil Calixto Mamani Quea](../../02_EQUIPO/04_JHAMIL_CALIXTO_MAMANI_QUEA.md) | José Luis Gutiérrez Morales | LC-4/1 a 05 |
+| [INF](INF/README.md) | [Alex David Tola Julián](../../02_EQUIPO/05_ALEX_DAVID_TOLA_JULIAN.md) | Omar Quispe Vargas | LC-5/1 a 05 |
+| [GOB](GOB/README.md) | [José Luis Gutiérrez Morales](../../02_EQUIPO/06_JOSE_LUIS_GUTIERREZ_MORALES.md) | Jhamil Calixto Mamani Quea | LC-6/1 a 05 |
 
 ## Plantillas compartidas
 
@@ -37,6 +37,6 @@ flowchart LR
  F --> G[Nueva prueba RT e insumos para informar]
 ```
 
-Cinco papeles por persona son procedimientos de cobertura, no una cuota de vulnerabilidades. Un mismo papel puede incluir varios casos; cada objeto conserva su conclusión. GOB-05 y COD-05 reciben resultados de los demás y se completan conforme existan soportes.
+Cinco papeles por persona son procedimientos de cobertura, no una cuota de vulnerabilidades. Un mismo papel puede incluir varios casos; cada objeto conserva su conclusión. LC-6/5 y LC-COD-05 reciben resultados de los demás y se completan conforme existan soportes.
 
-[Programa PL-07](../02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md) · [Evidencia PL-09](../02_LEGAJO_PLANIFICACION/PL-09_EVIDENCIA_Y_REFERENCIAS.md) · [Carátula e índice Word/PDF](00_APERTURA/README.md)
+[Programa PL-7](../02_LEGAJO_PLANIFICACION/PL-7_PROGRAMAS.md) · [Evidencia PL-9](../02_LEGAJO_PLANIFICACION/PL-9_EVIDENCIA_Y_REFERENCIAS.md) · [Carátula e índice Word/PDF](00_APERTURA/README.md)

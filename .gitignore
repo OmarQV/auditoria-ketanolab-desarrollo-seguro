@@ -63,3 +63,6 @@ tmp/
 
 #normativas por copy
 NORMATIVA/*.pdf
+# Dominio COD: solo Markdown, sin Word ni PDF
+03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/**/*.docx
+03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/**/*.pdf

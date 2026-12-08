@@ -15,8 +15,8 @@
 | Versión examinada | Hash completo del commit y modificaciones locales; runtimes/herramientas pertinentes |
 | Modos | Vulnerable / corregido; identificar por caso |
 | Referencia de autorización y alcance | |
-| Programa y criterio | PL-07, procedimiento; C-__ de PL-06; requisito concreto y fuente/edición |
-| Riesgo de planificación | R__ de PL-05; justificar si se incorpora otro |
+| Programa y criterio | PL-7, procedimiento; C-__ de PL-6; requisito concreto y fuente/edición |
+| Riesgo de planificación | R__ de PL-5; justificar si se incorpora otro |
 | Estado de trabajo | En ejecución / En revisión / Con observaciones / Revisado |
 
 ## 2. Objetivo y criterio de aceptación

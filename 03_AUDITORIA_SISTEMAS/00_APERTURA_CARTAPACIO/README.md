@@ -23,13 +23,13 @@ El paquete incluye diez hojas: carátula e índice general, seguidos de carátul
 
 - Carátula: [Word](CT-CARATULA.docx) y [PDF](CT-CARATULA.pdf).
 - Índice: [Word](CT-00_INDICE.docx) y [PDF](CT-00_INDICE.pdf).
-- [Fuente del índice](CT-00_INDICE_GENERAL.md).
+- [Fuente del índice](CT_INDICE_GENERAL.md).
 
 ## Uso y trazabilidad
 
-Insertar la carátula e índice general al comienzo del cartapacio y cada apertura delante del contenido de su legajo. El paquete completo sustituye la impresión de los archivos separados; no se imprimen ambos juegos. Los índices existentes LP-00 y PL-00 se conservan y se utilizan como fuente. Al insertar estas aperturas, no duplicar los índices que ya estén dentro de los integrados anteriores.
+Insertar la carátula e índice general al comienzo del cartapacio y cada apertura delante del contenido de su legajo. El paquete completo sustituye la impresión de los archivos separados; no se imprimen ambos juegos. Los índices existentes LP-0 y PL-0 se conservan y se utilizan como fuente. Al insertar estas aperturas, no duplicar los índices que ya estén dentro de los integrados anteriores.
 
-Las referencias LP-01 a LP-11 y anexos LP-02-NIT/SIAT/SEPREC, PL-01 a PL-11 y LR-01 a LR-08 conservan su numeración. LC-00 y LR-00 identifican los nuevos índices. LR-09 reserva el memorándum resumen como producto de cierre; su inclusión en el índice no acredita su elaboración.
+Las referencias LP-1 a LP-11 y anexos LP-2/1 a LP-2/3, PL-1 a PL-11 y LR-1 a LR-8 conservan su numeración. LC-00 y LR-0 identifican los nuevos índices. LR-9 reserva el memorándum resumen como producto de cierre; su inclusión en el índice no acredita su elaboración.
 
 Los títulos de los índices de corriente y resumen enumeran el contenido del expediente por elaborar con evidencia. El archivo de control y la correspondencia continúan en [00_CONTROL](../00_CONTROL/INDICE_GENERAL.md).
 

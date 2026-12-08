@@ -12,12 +12,12 @@ Corte documental: 07/12/2026. La planificación utiliza el baseline 93a6733 del 
 | [PHP y PDO](https://www.php.net/manual/en/book.pdo.php) | Consultas y acceso a SQLite de Chiqui Market |
 | [Node.js SQLite](https://nodejs.org/docs/latest-v24.x/api/sqlite.html) y [SQLite](https://www.sqlite.org/docs.html) | Persistencia local de VíaPass y criterios de integridad y copia |
 | [Contraloría G/CI-013](https://www.contraloria.gob.bo/wp-content/uploads/2022/06/20121217_346.pdf) | Referencia documental del ámbito público; no obligación atribuida a la empresa privada |
-| Certificados SIAT y SEPREC recibidos | Identificación institucional y registro de fuentes en LP-02 |
+| Certificados SIAT y SEPREC recibidos | Identificación institucional y registro de fuentes en LP-2 |
 | Portafolio MediPlus del docente | Organización del permanente, programas, cronograma y trazabilidad; sin transferir regulaciones farmacéuticas |
 
 ## Aplicación
 
-LP-07 identifica las referencias; PL-05 prioriza riesgos; PL-06 concreta los controles esperados y PL-07 define treinta procedimientos. La referencia a ISO no constituye una certificación. Las obligaciones legales y contractuales se determinan según su aplicabilidad a la actividad examinada.
+LP-7 identifica las referencias; PL-5 prioriza riesgos; PL-6 concreta los controles esperados y PL-7 define treinta procedimientos. La referencia a ISO no constituye una certificación. Las obligaciones legales y contractuales se determinan según su aplicabilidad a la actividad examinada.
 
 Las tecnologías Laravel, Next.js, PostgreSQL y Supabase correspondían al diseño anterior. Sus fichas se conservan en el archivo histórico de especificación y no describen el baseline recibido. No se atribuyen CVE a un componente sin contrastar versión, aviso oficial y condiciones de exposición.
 

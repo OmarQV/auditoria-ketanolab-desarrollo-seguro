@@ -14,7 +14,7 @@ reference_date: 2026-12-07
 | Situación documental comunicada | El propietario manifestó al equipo que no dispone de políticas y procedimientos formales de seguridad |
 | Equipo auditor | Seis integrantes; [asignaciones](../02_EQUIPO/README.md) |
 | Aplicaciones del ejercicio | Chiqui Market y VíaPass, laboratorios académicos de referencia |
-| Información legal | Certificación RNC y certificado SEPREC recibidos; copia NIT reservada en LP-02-NIT |
+| Información legal | Certificación RNC y certificado SEPREC recibidos; copia NIT reservada en LP-2/1 |
 
 ## Actividad y relación con el trabajo
 

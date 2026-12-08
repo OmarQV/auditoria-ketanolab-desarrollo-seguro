@@ -69,14 +69,14 @@ El permanente conserva el contexto. La planificación define qué comprobar. El 
 
 | Integrante | Función | Pareja | Papeles |
 | --- | --- | --- | --- |
-| Omar Quispe Vargas | Auditor líder y auditor de accesos | P2 | ACC-01 a 05 |
-| José Luis Quispe Vargas | Auditor de código y aplicación | P1 | COD-01 a 05 |
-| Amílcar Quispe Santos | Auditor de dependencias y analista de riesgos | P1 | SUM-01 a 05 |
-| Jhamil Calixto Mamani Quea | Auditor de datos y continuidad | P2 | DAT-01 a 05 |
-| Alex David Tola Julián | Auditor de infraestructura y arquitectura | P3 | INF-01 a 05 |
-| José Luis Gutiérrez Morales | Auditor de gobierno y documentación | P3 | GOB-01 a 05 |
+| Omar Quispe Vargas | Auditor líder y auditor de accesos | P2 | LC-1/1 a LC-1/5 |
+| José Luis Quispe Vargas | Auditor de código y aplicación | P1 | LC-2/1 a LC-2/5 |
+| Amílcar Quispe Santos | Auditor de dependencias y analista de riesgos | P1 | LC-3/1 a LC-3/5 |
+| Jhamil Calixto Mamani Quea | Auditor de datos y continuidad | P2 | LC-4/1 a LC-4/5 |
+| Alex David Tola Julián | Auditor de infraestructura y arquitectura | P3 | LC-5/1 a LC-5/5 |
+| José Luis Gutiérrez Morales | Auditor de gobierno y documentación | P3 | LC-6/1 a LC-6/5 |
 
-El código y sus modos vulnerable y corregido se conservan en el repositorio técnico separado. Cada auditor registra versión, procedimiento, evidencia y conclusión. Las revisiones cruzadas están en PL-02. Cinco papeles por persona son una meta de cobertura; los hallazgos dependen de resultados comprobados.
+El código y sus modos vulnerable y corregido se conservan en el repositorio técnico separado. Cada auditor registra versión, procedimiento, evidencia y conclusión. Las revisiones cruzadas están en PL-2. Cinco papeles por persona son una meta de cobertura; los hallazgos dependen de resultados comprobados.
 
 ## Qué está preparado
 
@@ -88,7 +88,7 @@ El código y sus modos vulnerable y corregido se conservan en el repositorio té
 - [x] Instrucciones de fase 3 para cada integrante, guía de arranque y plantillas uniformes.
 - [x] Control de treinta procedimientos con estado inicial Por iniciar.
 - [x] Registro de los certificados SIAT y SEPREC recibidos, con custodia local de originales.
-- [ ] Incorporación de la copia NIT en LP-02-NIT.
+- [ ] Incorporación de la copia NIT en LP-2/1.
 - [ ] Validación del organigrama y acuerdos del relevamiento.
 - [x] Dos laboratorios locales disponibles en el repositorio técnico.
 - [ ] Registrar la recepción y condiciones de la instalación que se usará en cada prueba.
@@ -97,7 +97,7 @@ El código y sus modos vulnerable y corregido se conservan en el repositorio té
 
 ## Cómo trabajar desde ahora
 
-1. Leer el documento maestro y la guía individual; revisar PL-07 y el criterio de aceptación PL-10.
+1. Leer el documento maestro y la guía individual; revisar PL-7 y el criterio de aceptación PL-10.
 2. Antes de editar, actualizar la rama de trabajo y coordinar documentos compartidos con su responsable.
 3. Obtener el baseline del repositorio técnico separado y registrar versión, modo e instalación de cada prueba según PL-10.
 4. Crear cédulas en el área LC correspondiente solo al ejecutar; conservar reportes originales y referencias.

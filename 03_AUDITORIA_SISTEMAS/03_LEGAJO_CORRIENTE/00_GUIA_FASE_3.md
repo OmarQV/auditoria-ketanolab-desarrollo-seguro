@@ -3,7 +3,7 @@
 | Decisión operativa | Regla del equipo |
 |---|---|
 | Objeto | Chiqui Market (LAB-A), VíaPass (LAB-B) y documentación institucional autorizada (ENT) |
-| Programa | Treinta procedimientos de PL-07, cinco por integrante |
+| Programa | Treinta procedimientos de PL-7, cinco por integrante |
 | Versión de referencia | Commit 93a6733 del repositorio ketanolab-apps; anotar el hash completo y cualquier cambio posterior |
 | Expediente | Este repositorio contiene las cédulas y evidencias publicables; el código está en ketanolab-apps |
 | Resultado por procedimiento | Cédula con casos, evidencia, conclusión y revisión; puede documentar cumplimiento o limitación |
@@ -12,9 +12,9 @@
 
 ## 1. Lo que debe quedar listo antes de probar
 
-Omar coordina el inicio. Cada integrante registra estas condiciones en la identificación de su primera cédula; GOB-01 conserva el soporte común del encargo y sus límites.
+Omar coordina el inicio. Cada integrante registra estas condiciones en la identificación de su primera cédula; LC-6/1 conserva el soporte común del encargo y sus límites.
 
-- Alcance y autorización de pruebas acordados con el responsable del laboratorio, con soporte y fecha efectivos. PL-01 y PL-11 son los instrumentos preparados; su elaboración no equivale a firma o aceptación.
+- Alcance y autorización de pruebas acordados con el responsable del laboratorio, con soporte y fecha efectivos. PL-1 y PL-11 son los instrumentos preparados; su elaboración no equivale a firma o aceptación.
 - Acceso a ambos repositorios, instalación identificada y cuentas sintéticas para los roles que se examinarán.
 - Lectura del programa individual, criterio concreto y muestra elegida. No basta con citar todo ISO o una categoría OWASP.
 - Prueba legítima de arranque: ingresar, consultar un recurso propio y completar una operación ficticia. Alex comprueba instalación; Jhamil prepara el punto de datos recuperable.
@@ -48,7 +48,7 @@ Las cuentas ficticias están en la guía técnica. Mantener el laboratorio en ac
 
 ## 3. Crear y ejecutar una cédula
 
-1. Copiar la [plantilla común](PLANTILLA_PAPEL_DE_TRABAJO.md) dentro del dominio y nombrarla, por ejemplo, `ACC/LC-ACC-01.md`. Conservar el código de PL-07.
+1. Copiar la [plantilla común](PLANTILLA_PAPEL_DE_TRABAJO.md) dentro del dominio y nombrarla, por ejemplo, `ACC/LC-1/1.md`. Conservar el código de PL-7.
 2. Completar objetivo, riesgo, criterio específico y fuente, autor, sistema, modo, commit, entorno, fecha real, rol, muestra y selección.
 3. Definir el resultado esperado **antes** de probar. Preparar un caso legítimo y el caso de contraste que corresponda.
 4. Registrar cada paso realmente ejecutado y su resultado. Crear filas separadas para LAB-A/LAB-B y para cada modo aplicable. Usar subcasos como `A-01-V`, `A-01-C`, `B-01-V` y `B-01-C`; no mezclar observaciones de instalaciones distintas.
@@ -62,9 +62,9 @@ Los escenarios CM/VP del catálogo orientan pruebas, pero no acreditan resultado
 
 | Elemento | Convención |
 |---|---|
-| Cédula | `LC-ACC-01` y equivalentes del programa |
-| Evidencia | `EV-ACC-01-001`, correlativo único dentro del papel; indicar sistema y modo en su registro |
-| Archivo público | `ACC/evidencias/EV-ACC-01-001_LAB-A_vulnerable.json` o extensión pertinente |
+| Cédula | `LC-1/1` y equivalentes del programa |
+| Evidencia | `LC-1/1/1`, correlativo único dentro del papel; indicar sistema y modo en su registro |
+| Archivo público | `ACC/evidencias/LC-1/1/1_LAB-A_vulnerable.json` o extensión pertinente |
 | Índice de evidencia | Copia de la [plantilla de índice](PLANTILLA_INDICE_EVIDENCIAS.md) en `ACC/evidencias/INDICE.md` y equivalentes |
 | Original restringido | Carpeta local `EVIDENCIA_RESTRINGIDA/`, ignorada por Git, o custodia acordada y accesible al revisor |
 | Hallazgo validado | `H-001`; Omar asigna el correlativo compartido para evitar duplicados |
@@ -93,7 +93,7 @@ El revisor comprueba criterio, muestra, pasos, evidencia y conclusión; reproduc
 - **No aplicable justificado:** la condición no existe en el objeto o no corresponde al alcance, con soporte. La ausencia de una herramienta no demuestra esta categoría.
 - **No evaluado por limitación:** no se pudo ejecutar o obtener evidencia suficiente; registrar motivo y efecto sobre la cobertura.
 
-Separar causa sustentada de hipótesis, efecto observado de riesgo potencial y resultado de laboratorio de situación empresarial. Valorar P e I de 1 a 5 con el método de PL-05. Consolidar hallazgos con la misma causa sin perder sus cédulas de origen.
+Separar causa sustentada de hipótesis, efecto observado de riesgo potencial y resultado de laboratorio de situación empresarial. Valorar P e I de 1 a 5 con el método de PL-5. Consolidar hallazgos con la misma causa sin perder sus cédulas de origen.
 
 Para comparar una corrección usar la [plantilla de nueva prueba](REPRUEBAS/PLANTILLA_REPRUEBA.md). Ejecutar el caso que mostró la diferencia y una operación legítima con datos equivalentes. La existencia del modo corregido o un commit no acredita cierre. Esta comparación apoya la fase 3; la aceptación del plan de acción y el seguimiento formal se registran cuando ocurran.
 
@@ -106,18 +106,18 @@ Para comparar una corrección usar la [plantilla de nueva prueba](REPRUEBAS/PLAN
 | S3 y S4 | Revisión cruzada, ampliaciones necesarias y hallazgos sustentados |
 | S4 y S5 | Comparaciones de correcciones, referencias del manual y entrega para informar |
 
-GOB-05 y COD-05 dependen de resultados de otros dominios: comenzar con su estructura y completar la conclusión al recibir soportes. No simular comunicaciones, aprobaciones o revisiones aún no realizadas. Registrar horas efectivas en el control; las horas de PL-08 son presupuesto, no tiempo trabajado.
+LC-6/5 y LC-COD-05 dependen de resultados de otros dominios: comenzar con su estructura y completar la conclusión al recibir soportes. No simular comunicaciones, aprobaciones o revisiones aún no realizadas. Registrar horas efectivas en el control; las horas de PL-8 son presupuesto, no tiempo trabajado.
 
-En el repositorio documental: actualizar la rama base, crear una rama como `fase3/acc-omar`, añadir solo archivos revisados y enviar un cambio para revisión. Un ejemplo de mensaje es `docs(ACC): documentar LC-ACC-01 con evidencia`. No subir originales privados, bases, sesiones ni reportes sin revisar.
+En el repositorio documental: actualizar la rama base, crear una rama como `fase3/acc-omar`, añadir solo archivos revisados y enviar un cambio para revisión. Un ejemplo de mensaje es `docs(ACC): documentar LC-1/1 con evidencia`. No subir originales privados, bases, sesiones ni reportes sin revisar.
 
 ## 7. Cuándo está listo el trabajo individual
 
 - Cinco procedimientos con estado real, cédulas creadas al trabajar y conclusiones delimitadas; una limitación no cuenta como prueba realizada.
-- Casos de ambos sistemas donde PL-07 lo indica, incluyendo operación legítima y contraste aplicable.
+- Casos de ambos sistemas donde PL-7 lo indica, incluyendo operación legítima y contraste aplicable.
 - Índice de evidencia con ubicación, huellas y custodia; enlaces o referencias que el revisor puede seguir.
 - Hallazgos sustentados sin cuota fija, referencias a nuevas pruebas cuando se hayan ejecutado y aporte al manual cuando corresponda.
 - Revisión efectivamente registrada, observaciones resueltas o abiertas con su efecto y control de ejecución actualizado.
 
 Cada persona debe poder explicar objetivo, criterio, muestra, pasos, evidencia, conclusión y límites de su trabajo. Las instrucciones Markdown son operativas. Al preparar la impresión, conservar solo el contenido de la cédula en Word/PDF carta, con su código rojo en ambas esquinas y las [reglas de formato](../00_CONTROL/FORMATO_Y_MARCAS.md); sin copiar instrucciones o rutas.
 
-[Equipo e instrucciones individuales](../../02_EQUIPO/README.md) · [PL-07](../02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md) · [PL-09](../02_LEGAJO_PLANIFICACION/PL-09_EVIDENCIA_Y_REFERENCIAS.md)
+[Equipo e instrucciones individuales](../../02_EQUIPO/README.md) · [PL-7](../02_LEGAJO_PLANIFICACION/PL-7_PROGRAMAS.md) · [PL-9](../02_LEGAJO_PLANIFICACION/PL-9_EVIDENCIA_Y_REFERENCIAS.md)

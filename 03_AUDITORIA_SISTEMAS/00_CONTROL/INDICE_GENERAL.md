@@ -2,10 +2,10 @@
 
 | Orden | Legajo | Referencias | Documentos preparados |
 |---|---|---|---|
-| 1 | [Permanente](../01_LEGAJO_PERMANENTE/README.md) | LP-00 a LP-11 y LP-02-NIT/SIAT/SEPREC | Quince documentos y carátula; Word y PDF individuales e integrado |
-| 2 | [Planificación](../02_LEGAJO_PLANIFICACION/README.md) | PL-00 a PL-11 | Doce documentos con Word y PDF; integrados para impresión |
+| 1 | [Permanente](../01_LEGAJO_PERMANENTE/README.md) | LP-0 a LP-11 y LP-2/1 a LP-2/3 | Quince documentos y carátula; Word y PDF individuales e integrado |
+| 2 | [Planificación](../02_LEGAJO_PLANIFICACION/README.md) | PL-0 a PL-11 | Doce documentos con Word y PDF; integrados para impresión |
 | 3 | [Corriente](../03_LEGAJO_CORRIENTE/README.md) | LC-ACC/COD/SUM/DAT/INF/GOB | Áreas e instrucciones; treinta procedimientos previstos |
-| 4 | [Resumen](../04_LEGAJO_RESUMEN/README.md) | LR-00 a LR-09 | Índice y productos de cierre por elaborar con evidencia |
+| 4 | [Resumen](../04_LEGAJO_RESUMEN/README.md) | LR-0 a LR-9 | Índice y productos de cierre por elaborar con evidencia |
 
 [Carátulas e índices para impresión](../00_APERTURA_CARTAPACIO/README.md): paquete completo y aperturas individuales de los cuatro legajos, en Word y PDF.
 

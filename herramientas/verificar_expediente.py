@@ -8,7 +8,7 @@ from docx import Document
 
 ROOT=Path(__file__).resolve().parents[1]
 EXCLUDE=('99_ANTECEDENTES','04_AVANCES')
-CODE=re.compile(r'(?:LP|PL)-(?:\d{2}(?:-[A-Z]+)?|CARATULA)')
+CODE=re.compile(r'(?:LP|PL|LC)-(?:\d+(?:/\d+)?(?:-[A-Z]+)?|COD-\d{2}|CARATULA)')
 
 def verify():
     errors=[];checked=0;links=0;corner_codes=0
@@ -29,11 +29,12 @@ def verify():
         with pdfplumber.open(path) as pdf:
             if len(pdf.pages)!=entry['pages']:errors.append(f'Page count: {entry["path"]}')
             for i,page in enumerate(pdf.pages,1):
-                if abs(page.width-612)>.1 or abs(page.height-792)>.1:errors.append(f'Not Letter: {entry["path"]} {i}')
+                w,h=page.width,page.height
+                if not ((abs(w-612)<.1 and abs(h-792)<.1) or (abs(w-792)<.1 and abs(h-612)<.1)):errors.append(f'Not Letter: {entry["path"]} {i}')
                 text=page.extract_text() or ''
-                if len(text.strip())<100:errors.append(f'Near blank page: {entry["path"]} {i}')
+                if len(text.strip())<100 and not page.images and 'T/R' not in text:errors.append(f'Near blank page: {entry["path"]} {i}')
                 if re.search(r'\.md\b|\bPágina\s+\d|\bFolio\s+\d|Emisión del entregable\s*:?\s*\d|Versión\s+1\.0|pendiente por confirmar',text,re.I):errors.append(f'Print residue: {entry["path"]} {i}')
-                for chars in ([c for c in page.chars if c['top']<42],[c for c in page.chars if c['bottom']>750]):
+                for chars in ([c for c in page.chars if c['top']<42],[c for c in page.chars if c['bottom']>page.height-42]):
                     label=''.join(c['text'] for c in chars).strip()
                     if not CODE.fullmatch(label):errors.append(f'Corner contains extra text: {entry["path"]} {i} {label!r}')
                     else:corner_codes+=1
@@ -47,7 +48,8 @@ def verify():
         if hashlib.sha256(path.read_bytes()).hexdigest()!=entry['sha256']:errors.append(f'Word integrity: {entry["path"]}')
         doc=Document(path)
         for section in doc.sections:
-            if round(section.page_width.twips)!=12240 or round(section.page_height.twips)!=15840:errors.append(f'Word paper size: {entry["path"]}')
+            w,h=round(section.page_width.twips),round(section.page_height.twips)
+            if not ((w==12240 and h==15840) or (w==15840 and h==12240)):errors.append(f'Word paper size: {entry["path"]}')
             for part in [section.header,section.footer]:
                 label=''.join(p.text for p in part.paragraphs).strip()
                 if not CODE.fullmatch(label):errors.append(f'Word corner extra content: {entry["path"]}')

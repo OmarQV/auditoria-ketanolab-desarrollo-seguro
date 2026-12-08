@@ -11,4 +11,4 @@ Las líneas anteriores Laravel/PostgreSQL y Next/Supabase se conservan en [antec
 
 La operación se realiza sobre datos sintéticos. Los modos vulnerable y corregido tienen bases distintas. La demostración pública es estática y no ejecuta los escenarios del backend.
 
-[Inventario](../03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-05_INVENTARIO.md) · [Arquitectura](../03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-06_ARQUITECTURA.md) · [Programas](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md)
+[Inventario](../03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-5_INVENTARIO.md) · [Arquitectura](../03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-6_ARQUITECTURA.md) · [Programas](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-7_PROGRAMAS.md)

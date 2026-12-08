@@ -35,7 +35,7 @@ El permanente contiene identificación, registro institucional, organización fu
 
 Chiqui Market comprende catálogo, login, compra ficticia, pedidos, reseñas, perfiles y reportes. VíaPass comprende cuentas vehiculares, recargas ficticias, tarifas, pasos, movimientos y exportación. El código está en un repositorio separado. La demostración es estática; el laboratorio vulnerable se ejecuta localmente.
 
-Los documentos SEPREC y SIAT se conservan íntegros bajo custodia local y se publican sus síntesis institucionales. El correlativo LP-02-NIT reserva la copia NIT. El organigrama es una representación funcional de referencia, diferenciada del equipo auditor.
+Los documentos SEPREC y SIAT se conservan íntegros bajo custodia local y se publican sus síntesis institucionales. El correlativo LP-2/1 reserva la copia NIT. El organigrama es una representación funcional de referencia, diferenciada del equipo auditor.
 
 ## Equipo y productos
 
@@ -48,11 +48,11 @@ Los documentos SEPREC y SIAT se conservan íntegros bajo custodia local y se pub
 | Alex David Tola Julián      | INF — Infraestructura y configuración | 32    |
 | José Luis Gutiérrez Morales | GOB — Gobierno y documentación        | 28    |
 
-Cada responsable prepara cinco procedimientos, con evidencia y conclusión. Los revisores están en PL-02 y en las guías individuales. La cantidad de hallazgos depende de los resultados y las causas se consolidan.
+Cada responsable prepara cinco procedimientos, con evidencia y conclusión. Los revisores están en PL-2 y en las guías individuales. La cantidad de hallazgos depende de los resultados y las causas se consolidan.
 
 ## Inicio de la ejecución
 
-La fase 3 cuenta con [guía de arranque](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_GUIA_FASE_3.md), instrucciones por integrante, plantilla común de cédula e índice de evidencia. El [control de ejecución](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md) enumera los treinta procedimientos con estado inicial Por iniciar. Cada autor registra su trabajo real y lo entrega al revisor de PL-02; la disponibilidad de estas instrucciones no acredita ejecución.
+La fase 3 cuenta con [guía de arranque](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_GUIA_FASE_3.md), instrucciones por integrante, plantilla común de cédula e índice de evidencia. El [control de ejecución](../03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md) enumera los treinta procedimientos con estado inicial Por iniciar. Cada autor registra su trabajo real y lo entrega al revisor de PL-2; la disponibilidad de estas instrucciones no acredita ejecución.
 
 ## Productos de cierre planificados
 

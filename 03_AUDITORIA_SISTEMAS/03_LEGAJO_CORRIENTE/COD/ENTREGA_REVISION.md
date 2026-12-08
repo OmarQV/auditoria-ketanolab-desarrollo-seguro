@@ -18,11 +18,15 @@ Este documento acompaña la entrega de las cédulas del programa de código y ap
 
 | Papel | Título | Estado | Cobertura | Conclusión | Evidencias |
 |---|---|---|---|---|---|
-| LC-COD-01 | Entradas y persistencia | En revisión | 12 casos: 6 entradas × 2 modos en LAB-A y LAB-B | LAB-A vulnerable: deficiencia comprobada (consulta concatenada). LAB-A corregido y LAB-B en ambos modos: conforme en la muestra | EV-001 a EV-020 |
+| LC-COD-00 | Carátula e índice general | En revisión | Portada `"KETANOLAB S.R.L."`, índice `LC-COD` (códigos en rojo) y tabla de validación `RESPONSABLES` | Apertura del dominio COD con óvalo rojo M1 | — |
+| LC-COD-01 | Entradas y persistencia | En revisión | 12 casos + re-ejecución + capturas (6 entradas × 2 modos en LAB-A y LAB-B) | LAB-A vulnerable: deficiencia comprobada (consulta concatenada). LAB-A corregido y LAB-B en ambos modos: conforme en la muestra | EV-001 a EV-020 |
 | LC-COD-02 | Representación de reseñas | En revisión | LAB-A: 3 reseñas × 2 modos y lectura del DOM | LAB-A vulnerable: deficiencia comprobada (XSS almacenado). LAB-A corregido: conforme en la muestra | EV-021 a EV-030 |
 | LC-COD-03 | Precios y tarifas | En revisión | LAB-A producto 4 y LAB-B vehículo 201; operación legítima y alterada × 2 modos | LAB-A vulnerable y LAB-B vulnerable: deficiencia comprobada (importe fijado por el cliente). Modo corregido: conforme en la muestra | EV-031 a EV-041 |
-| LC-COD-04 | CSV y errores | En revisión | CSV solo LAB-B; 3 errores × 2 sistemas × 2 modos | LAB-B vulnerable: deficiencia (CSV sin neutralizar). LAB-A vulnerable y LAB-B vulnerable: deficiencia (mensaje interno). Modo corregido: conforme en la muestra | EV-042 a EV-061 |
+| LC-COD-04 | CSV y errores | En revisión | CSV solo LAB-B; 3 errores × 2 sistemas × 2 modos | LAB-B vulnerable: deficiencia (CSV sin neutralizar). LAB-A vulnerable y LAB-B vulnerable: deficiencia (mensaje interno). Modo C: conforme en exposición | EV-042 a EV-061 |
 | LC-COD-05 | Correcciones y manual | En ejecución parcial | Diferencias D1–D6 de LC-COD-01 a LC-COD-04; nueva prueba en V y C | Modo corregido: D1–D6 corregidas en la cobertura. Manual: 3 reglas con respaldo, 2 nuevas y 1 ampliación propuestas | EV-062 a EV-064 |
+| LC-COD-06 | Planillas de deficiencias (`06/1` a `06/6`) | En revisión | 5 hallazgos + 1 observación en formato 4 columnas (Ref. n°, Descripción C-C-C-E-R, Supervisión, Ref. al Informe) | Esquema completo Condición – Criterio (1 interna + 2 externas) – Causa – Efecto – Recomendación | EV-003 a EV-064 |
+| LC-COD-07 | Conclusiones del dominio | En revisión | Síntesis de hallazgos, vinculación normativa y caja Preparado/Revisado | Consolida el alcance COD y delimita limitaciones | EV-001 a EV-064 |
+| LC-COD-08 | Anexos y encuesta técnica | En revisión | Encuesta I–VII (preguntas corridas 1–18), información complementaria, capturas PNG y mapa cruzado | Evidencia visual y lista de verificación técnica de COD | EV-001 a EV-064 |
 
 ## 3. Hallazgos propuestos
 
@@ -58,7 +62,7 @@ Los códigos son provisionales. El correlativo compartido lo asigna el coordinad
 | Revisar el dominio SUM (LC-3/1 a LC-3/5) | José Luis Quispe Vargas | Pendiente, a la espera de la entrega |
 | Integrar los aportes de todos los dominios al manual | José Luis Quispe Vargas | Parcial: solo aportes de COD |
 | Registrar las horas efectivas de los cinco papeles | José Luis Quispe Vargas | Pendiente; presupuesto de 36 horas |
-| Unificar los nombres de Word y PDF con las cédulas LC-COD-01 a LC-COD-05 | José Luis Quispe Vargas | Hecho |
+| Unificar los nombres de Word y PDF con las cédulas LC-COD-00 a LC-COD-05 | José Luis Quispe Vargas | Hecho |
 
 ## 6. Lista de verificación del revisor
 

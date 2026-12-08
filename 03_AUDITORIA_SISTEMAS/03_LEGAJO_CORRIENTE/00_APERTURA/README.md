@@ -8,4 +8,4 @@
 
 Hojas tamaño carta, sin paginación, fecha de emisión ni versión documental. Las referencias permanecen en rojo, en negrita y catorce puntos en las esquinas. El índice enumera documentos por código.
 
-[Fuente del índice](../LC-00_INDICE.md) · [Paquete general y uso](../../00_APERTURA_CARTAPACIO/README.md) · [Legajo](../README.md)
+[Fuente del índice](../LC_INDICE.md) · [Paquete general y uso](../../00_APERTURA_CARTAPACIO/README.md) · [Legajo](../README.md)

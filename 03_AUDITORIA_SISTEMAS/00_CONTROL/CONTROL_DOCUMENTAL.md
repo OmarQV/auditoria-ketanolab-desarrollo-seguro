@@ -20,7 +20,7 @@ ENT es empresa; LAB-A es Chiqui Market; LAB-B es VíaPass; REF es criterio exter
 
 ## Anexos y publicación
 
-La carpeta de anexos restringidos está excluida de Git. Los originales SIAT y SEPREC recibidos se custodian localmente; las síntesis públicas conservan datos institucionales y fechas. LP-02-NIT reserva la copia NIT que incorporará Omar. Credenciales reales y datos privados no se incluyen en PDF públicos ni en especificaciones. Se conserva la referencia de custodia para el cartapacio físico.
+La carpeta de anexos restringidos está excluida de Git. Los originales SIAT y SEPREC recibidos se custodian localmente; las síntesis públicas conservan datos institucionales y fechas. LP-2/1 reserva la copia NIT que incorporará Omar. Credenciales reales y datos privados no se incluyen en PDF públicos ni en especificaciones. Se conserva la referencia de custodia para el cartapacio físico.
 
 ## Cambio de estructura
 

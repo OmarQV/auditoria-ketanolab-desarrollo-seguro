@@ -23,12 +23,12 @@ Se seleccionarán controles de ISO/IEC 27002:2022, requisitos OWASP ASVS y prác
 
 | Integrante | Función | Pareja | Papeles |
 | --- | --- | --- | --- |
-| Omar Quispe Vargas | Auditor líder y auditor de accesos | P2 | ACC-01 a 05 |
-| José Luis Quispe Vargas | Auditor de código y aplicación | P1 | COD-01 a 05 |
-| Amílcar Quispe Santos | Auditor de dependencias y analista de riesgos | P1 | SUM-01 a 05 |
-| Jhamil Calixto Mamani Quea | Auditor de datos y continuidad | P2 | DAT-01 a 05 |
-| Alex David Tola Julián | Auditor de infraestructura y arquitectura | P3 | INF-01 a 05 |
-| José Luis Gutiérrez Morales | Auditor de gobierno y documentación | P3 | GOB-01 a 05 |
+| Omar Quispe Vargas | Auditor líder y auditor de accesos | P2 | LC-1/1 a LC-1/5 |
+| José Luis Quispe Vargas | Auditor de código y aplicación | P1 | LC-2/1 a LC-2/5 |
+| Amílcar Quispe Santos | Auditor de dependencias y analista de riesgos | P1 | LC-3/1 a LC-3/5 |
+| Jhamil Calixto Mamani Quea | Auditor de datos y continuidad | P2 | LC-4/1 a LC-4/5 |
+| Alex David Tola Julián | Auditor de infraestructura y arquitectura | P3 | LC-5/1 a LC-5/5 |
+| José Luis Gutiérrez Morales | Auditor de gobierno y documentación | P3 | LC-6/1 a LC-6/5 |
 
 ## Fases y productos
 

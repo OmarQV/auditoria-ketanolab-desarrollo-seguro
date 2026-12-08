@@ -28,6 +28,6 @@ Usar los Word o PDF integrados de cada legajo. Los documentos son tamaño carta 
 
 ## Para trabajar
 
-Leer PL-07, recibir el laboratorio según PL-10 y crear cada cédula en su área LC. Conservar evidencia original y revisión. Los enlaces y metadatos de cada documento permiten relacionar el cartapacio físico con el expediente digital.
+Leer PL-7, recibir el laboratorio según PL-10 y crear cada cédula en su área LC. Conservar evidencia original y revisión. Los enlaces y metadatos de cada documento permiten relacionar el cartapacio físico con el expediente digital.
 
 [Empezar fase 3](03_LEGAJO_CORRIENTE/00_GUIA_FASE_3.md) · [Plantilla común](03_LEGAJO_CORRIENTE/PLANTILLA_PAPEL_DE_TRABAJO.md) · [Control de ejecución](03_LEGAJO_CORRIENTE/CONTROL_EJECUCION.md)

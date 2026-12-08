@@ -1,92 +1,85 @@
 {
   "documents": [
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-00_INDICE.md",
-      "code": "LP-00",
-      "title": "Índice del legajo permanente",
-      "author": "Omar Quispe Vargas",
-      "legajo": "01_LEGAJO_PERMANENTE"
-    },
-    {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-01_FICHA_INSTITUCIONAL.md",
-      "code": "LP-01",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-1_FICHA_INSTITUCIONAL.md",
+      "code": "LP-1",
       "title": "Información institucional",
       "author": "José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02_DOCUMENTACION_LEGAL.md",
-      "code": "LP-02",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-2_DOCUMENTACION_LEGAL.md",
+      "code": "LP-2",
       "title": "Documentación institucional",
       "author": "Omar Quispe Vargas y José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-NIT_ANEXO.md",
-      "code": "LP-02-NIT",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-2_1_NIT_ANEXO.md",
+      "code": "LP-2/1",
       "title": "NIT",
       "author": "Omar Quispe Vargas",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-SIAT_REGISTRO.md",
-      "code": "LP-02-SIAT",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-2_2_SIAT_REGISTRO.md",
+      "code": "LP-2/2",
       "title": "Registro tributario",
       "author": "Omar Quispe Vargas",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-02-SEPREC_REGISTRO.md",
-      "code": "LP-02-SEPREC",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-2_3_SEPREC_REGISTRO.md",
+      "code": "LP-2/3",
       "title": "Registro de comercio",
       "author": "Omar Quispe Vargas",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-03_ORGANIZACION_Y_FUNCIONES.md",
-      "code": "LP-03",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-3_ORGANIZACION_Y_FUNCIONES.md",
+      "code": "LP-3",
       "title": "Organización y funciones",
       "author": "José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-04_SERVICIOS_Y_DESARROLLO.md",
-      "code": "LP-04",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-4_SERVICIOS_Y_DESARROLLO.md",
+      "code": "LP-4",
       "title": "Servicios y modelo de negocio",
       "author": "José Luis Quispe Vargas y José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-05_INVENTARIO.md",
-      "code": "LP-05",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-5_INVENTARIO.md",
+      "code": "LP-5",
       "title": "Inventario del alcance",
       "author": "Alex David Tola Julián y Jhamil Calixto Mamani Quea",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-06_ARQUITECTURA.md",
-      "code": "LP-06",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-6_ARQUITECTURA.md",
+      "code": "LP-6",
       "title": "Arquitectura de las aplicaciones",
       "author": "Alex David Tola Julián",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-07_CRITERIOS_Y_APLICABILIDAD.md",
-      "code": "LP-07",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-7_CRITERIOS_Y_APLICABILIDAD.md",
+      "code": "LP-7",
       "title": "Criterios de auditoría",
       "author": "José Luis Gutiérrez Morales y Amílcar Quispe Santos",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-08_TITULARIDAD_Y_PROVEEDORES.md",
-      "code": "LP-08",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-8_TITULARIDAD_Y_PROVEEDORES.md",
+      "code": "LP-8",
       "title": "Titularidad y servicios tecnológicos",
       "author": "José Luis Gutiérrez Morales",
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-09_ANTECEDENTES_SEGURIDAD.md",
-      "code": "LP-09",
+      "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-9_ANTECEDENTES_SEGURIDAD.md",
+      "code": "LP-9",
       "title": "Antecedentes del encargo",
       "author": "Omar Quispe Vargas y Alex David Tola Julián",
       "legajo": "01_LEGAJO_PERMANENTE"
@@ -106,71 +99,64 @@
       "legajo": "01_LEGAJO_PERMANENTE"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-00_INDICE.md",
-      "code": "PL-00",
-      "title": "Índice del legajo de planificación",
-      "author": "Omar Quispe Vargas",
-      "legajo": "02_LEGAJO_PLANIFICACION"
-    },
-    {
-      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-01_ENCARGO_Y_ALCANCE.md",
-      "code": "PL-01",
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-1_ENCARGO_Y_ALCANCE.md",
+      "code": "PL-1",
       "title": "Objetivo y alcance del encargo",
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-02_PARTICIPACION_Y_CONFIDENCIALIDAD.md",
-      "code": "PL-02",
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-2_PARTICIPACION_Y_CONFIDENCIALIDAD.md",
+      "code": "PL-2",
       "title": "Responsabilidades del equipo",
       "author": "Todos los integrantes; integra Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-03_MEMORANDUM_PLANIFICACION.md",
-      "code": "PL-03",
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-3_MEMORANDUM_PLANIFICACION.md",
+      "code": "PL-3",
       "title": "Memorándum de planificación",
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-04_RELEVAMIENTO.md",
-      "code": "PL-04",
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-4_RELEVAMIENTO.md",
+      "code": "PL-4",
       "title": "Relevamiento de información",
       "author": "José Luis Gutiérrez Morales",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-05_RIESGOS.md",
-      "code": "PL-05",
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-5_RIESGOS.md",
+      "code": "PL-5",
       "title": "Matriz de riesgos de planificación",
       "author": "Amílcar Quispe Santos",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-06_CONTROL_INTERNO.md",
-      "code": "PL-06",
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-6_CONTROL_INTERNO.md",
+      "code": "PL-6",
       "title": "Matriz de criterios y controles",
       "author": "Responsables de los seis programas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md",
-      "code": "PL-07",
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-7_PROGRAMAS.md",
+      "code": "PL-7",
       "title": "Programas de auditoría",
       "author": "Cada auditor; consolida Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-08_EQUIPO_Y_CRONOGRAMA.md",
-      "code": "PL-08",
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-8_EQUIPO_Y_CRONOGRAMA.md",
+      "code": "PL-8",
       "title": "Equipo, cronograma y recursos",
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
     },
     {
-      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-09_EVIDENCIA_Y_REFERENCIAS.md",
-      "code": "PL-09",
+      "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-9_EVIDENCIA_Y_REFERENCIAS.md",
+      "code": "PL-9",
       "title": "Evidencia y referencias de auditoría",
       "author": "Amílcar Quispe Santos",
       "legajo": "02_LEGAJO_PLANIFICACION"
@@ -188,6 +174,66 @@
       "title": "Supervisión y aprobación del plan",
       "author": "Omar Quispe Vargas",
       "legajo": "02_LEGAJO_PLANIFICACION"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/LC-COD_REPRODUCCION_ESTRUCTURAL.md",
+      "code": "LC-COD-00",
+      "title": "Reproducción estructural y marcas de auditoría",
+      "author": "José Luis Quispe Vargas",
+      "reviewer": "Amílcar Quispe Santos",
+      "legajo": "03_LEGAJO_CORRIENTE",
+      "landscape": true,
+      "rubro": "PROGRAMA DE CÓDIGO Y APLICACIÓN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/LC-COD-01.md",
+      "code": "LC-COD-01",
+      "title": "Entradas y persistencia",
+      "author": "José Luis Quispe Vargas",
+      "reviewer": "Amílcar Quispe Santos",
+      "legajo": "03_LEGAJO_CORRIENTE",
+      "landscape": true,
+      "rubro": "PROGRAMA DE CÓDIGO Y APLICACIÓN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/LC-COD-02.md",
+      "code": "LC-COD-02",
+      "title": "Representación de reseñas",
+      "author": "José Luis Quispe Vargas",
+      "reviewer": "Amílcar Quispe Santos",
+      "legajo": "03_LEGAJO_CORRIENTE",
+      "landscape": true,
+      "rubro": "PROGRAMA DE CÓDIGO Y APLICACIÓN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/LC-COD-03.md",
+      "code": "LC-COD-03",
+      "title": "Precios y tarifas",
+      "author": "José Luis Quispe Vargas",
+      "reviewer": "Amílcar Quispe Santos",
+      "legajo": "03_LEGAJO_CORRIENTE",
+      "landscape": true,
+      "rubro": "PROGRAMA DE CÓDIGO Y APLICACIÓN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/LC-COD-04.md",
+      "code": "LC-COD-04",
+      "title": "CSV y errores",
+      "author": "José Luis Quispe Vargas",
+      "reviewer": "Amílcar Quispe Santos",
+      "legajo": "03_LEGAJO_CORRIENTE",
+      "landscape": true,
+      "rubro": "PROGRAMA DE CÓDIGO Y APLICACIÓN"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/LC-COD-05.md",
+      "code": "LC-COD-05",
+      "title": "Correcciones y manual",
+      "author": "José Luis Quispe Vargas",
+      "reviewer": "Amílcar Quispe Santos",
+      "legajo": "03_LEGAJO_CORRIENTE",
+      "landscape": true,
+      "rubro": "PROGRAMA DE CÓDIGO Y APLICACIÓN"
     }
   ],
   "reference_date": "2026-12-07",

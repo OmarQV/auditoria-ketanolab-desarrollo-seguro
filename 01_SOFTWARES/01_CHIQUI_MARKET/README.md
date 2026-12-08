@@ -13,4 +13,4 @@
 
 Las fichas del permanente describen inventario, arquitectura, guía y roles. La planificación define criterios y pruebas. Las credenciales de laboratorio se consultan en su README y no corresponden a personas o servicios de producción.
 
-[Inventario](../../03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-05_INVENTARIO.md) · [Guía](../../03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-10_GUIA_APLICACIONES.md) · [Programas](../../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md)
+[Inventario](../../03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-5_INVENTARIO.md) · [Guía](../../03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LP-10_GUIA_APLICACIONES.md) · [Programas](../../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-7_PROGRAMAS.md)

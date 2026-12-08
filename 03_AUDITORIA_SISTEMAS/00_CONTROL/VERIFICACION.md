@@ -2,7 +2,7 @@
 
 ## Fase 1: Conocer
 
-El permanente contiene quince documentos y una carátula. Su integrado ocupa dieciséis hojas tamaño carta. Se cotejaron los datos institucionales con los certificados SIAT y SEPREC recibidos y se revisaron visualmente todas las hojas. El organigrama conserva su carácter funcional de referencia. LP-02-NIT reserva la copia NIT.
+El permanente contiene quince documentos y una carátula. Su integrado ocupa dieciséis hojas tamaño carta. Se cotejaron los datos institucionales con los certificados SIAT y SEPREC recibidos y se revisaron visualmente todas las hojas. El organigrama conserva su carácter funcional de referencia. LP-2/1 reserva la copia NIT.
 
 ## Fase 2: Planificar
 
@@ -18,6 +18,6 @@ Los certificados originales se conservan sin alteración y fuera de Git. Las sí
 
 ## Preparación de la fase 3
 
-Se ampliaron las seis instrucciones individuales con pasos por procedimiento, soporte mínimo, dependencias, entrega y defensa. Se prepararon guía común, cédula uniforme, índice de evidencia, hallazgo, nueva prueba y control de ejecución. Los treinta códigos y los responsables/revisores coinciden con PL-07 y PL-02; el control inicia Por iniciar y no se crearon cédulas con ejecución ficticia.
+Se ampliaron las seis instrucciones individuales con pasos por procedimiento, soporte mínimo, dependencias, entrega y defensa. Se prepararon guía común, cédula uniforme, índice de evidencia, hallazgo, nueva prueba y control de ejecución. Los treinta códigos y los responsables/revisores coinciden con PL-7 y PL-2; el control inicia Por iniciar y no se crearon cédulas con ejecución ficticia.
 
 La verificación de enlaces e integridad terminó sin errores. Los Word y PDF anteriores no cambiaron. La exclusión Git de originales restringidos de fase 3 se comprobó por ruta; publicar una copia saneada sigue requiriendo revisión de su contenido.

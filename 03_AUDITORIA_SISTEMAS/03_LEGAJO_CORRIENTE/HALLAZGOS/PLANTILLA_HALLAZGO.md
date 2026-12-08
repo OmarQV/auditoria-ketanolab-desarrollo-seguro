@@ -28,7 +28,7 @@ Causa sustentada y su evidencia. Si no fue determinada, expresarlo sin inventarl
 |---|---|---|---|---|
 | | | | | |
 
-Aplicar PL-05: 1–4 bajo, 5–9 medio, 10–16 alto y 17–25 crítico. Esta es la valoración del objeto examinado, no una estimación de pérdidas de la empresa.
+Aplicar PL-5: 1–4 bajo, 5–9 medio, 10–16 alto y 17–25 crítico. Esta es la valoración del objeto examinado, no una estimación de pérdidas de la empresa.
 
 ## Recomendación y criterio de cierre
 

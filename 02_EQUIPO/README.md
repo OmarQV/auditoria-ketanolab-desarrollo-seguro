@@ -27,6 +27,6 @@ Omar integra el informe. Amílcar consolida riesgos y calidad. José Luis Quispe
 
 Crear una rama por aporte, actualizar antes de trabajar y enviar cambios con referencia al programa. No modificar conclusiones de otro auditor sin revisión. Registrar fecha, tarea, tiempo y producto; no atribuir trabajo terminado por el solo hecho de haber creado una carpeta.
 
-[Programas](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md) · [Cronograma](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-08_EQUIPO_Y_CRONOGRAMA.md)
+[Programas](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-7_PROGRAMAS.md) · [Cronograma](../03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-8_EQUIPO_Y_CRONOGRAMA.md)
 
 Todos los integrantes aplicarán las [referencias y marcas en rojo](../03_AUDITORIA_SISTEMAS/00_CONTROL/FORMATO_Y_MARCAS.md) en las cédulas y documentos impresos. La identificación técnica de la aplicación y la fecha efectiva de cada prueba se registran cuando se ejecuta.

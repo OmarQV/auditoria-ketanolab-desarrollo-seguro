@@ -29,6 +29,6 @@ Identificar instalación, versiones y configuración; comprobar acceso local y e
 
 ## Límites técnicos
 
-El inventario observado se registra en LP-05. La instalación es local y no incluye PostgreSQL, Supabase, Laravel, Next ni infraestructura de nube administrada. Si se construyen contenedores, se incorpora la imagen y el digest efectivamente utilizado como otra instalación verificable.
+El inventario observado se registra en LP-5. La instalación es local y no incluye PostgreSQL, Supabase, Laravel, Next ni infraestructura de nube administrada. Si se construyen contenedores, se incorpora la imagen y el digest efectivamente utilizado como otra instalación verificable.
 
 La validación del desarrollador comprueba la entrega técnica; no sustituye las pruebas ni la revisión del equipo auditor.

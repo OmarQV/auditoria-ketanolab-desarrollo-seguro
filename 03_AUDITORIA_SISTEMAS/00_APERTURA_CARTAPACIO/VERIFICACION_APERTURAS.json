@@ -1,166 +1,166 @@
 {
   "paper_size": "LETTER",
   "corner_color": "C00000",
-  "corner_size_pt": 14,
+  "corner_size_pt": 18,
   "files": [
     {
       "path": "03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/CT-CARATULA.docx",
-      "sha256": "de77aeeacfc2e6bf8276d1d06eff1a2def15c724eaf86b814290d8c9d77cb3dd",
+      "sha256": "e9dd063b43bcf981d76a31ac6ee1f22bca314051c9ecc25fd94d1013c0cb3522",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/CT-CARATULA.pdf",
-      "sha256": "c948fcbf7d679fd032a033be0e861c9b3aa5bd71b96aca882cfc0ee3f4a954c6",
+      "sha256": "8e7792c9d1a98e758e19eba944cb35e657bc0ca948e72a1128849a96372ed3de",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/CT-00_INDICE.docx",
-      "sha256": "7f5c860b3459f107243ca085e86fba1a73d05abd7ee3b5ea3e5ad4bb57f786fc",
+      "sha256": "27e3dfe88145876cb25e25f2b2cc847d0d84709c1d17c6bb15aae40588e4682c",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/CT-00_INDICE.pdf",
-      "sha256": "4322d9d746fbacef1e9d68f866797ea7954dbe19600ebecab6168adbf174be1e",
+      "sha256": "9be61daa654dc15a05cfab6b5981ef12273ecfcbb1f184825dbe8aebb8b72a12",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/CT_APERTURA.docx",
-      "sha256": "32d3ae6e676f47ad7344aa1895a3b3e82cd629dabbf220bc45f7dcdfe4f26d8b",
+      "sha256": "69f016741e788bb32afefd5dca34c05d3b25f2860dd9419b86489c00ef926649",
       "pages": 2
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/CT_APERTURA.pdf",
-      "sha256": "0cb6f1d48ee6b1a37cc6f99d753bba75abb5f1eb51fe4c18202c6e9bb819ca6f",
+      "sha256": "f12af074d1bec85368b02862edebd5ea4d893b5430738f3f6d185f6820b112a0",
       "pages": 2
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/00_APERTURA/LP-CARATULA.docx",
-      "sha256": "2e7b218b66f603089db6f504da521f589fb9274072fe94816dd436c773a34724",
+      "sha256": "1ece053cfbee48c4790860ab83cd70369883e07868cf4e30f3340cf9edf808c1",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/00_APERTURA/LP-CARATULA.pdf",
-      "sha256": "e194e63a50a65f4329c1a0e93292abfc891b05a6d4d042ea57451423a41ea81b",
+      "sha256": "6550bce8953cca431a6efbde0e96134f126afe6c8c40fa6f48c7e3fa37992b29",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/00_APERTURA/LP-00_INDICE.docx",
-      "sha256": "c5218727309544b4192c56fb6b2fcbec42be0df7c2586146d8b6dd0e945712fa",
+      "sha256": "eabb7df751a329a34b16e190daaa85a11571baa898db70eb6e45e43aa27fd5b7",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/00_APERTURA/LP-00_INDICE.pdf",
-      "sha256": "4e6c1f3535795ef31749b369438d697106dde1dcd3c1272f2c7dad35f8236f41",
+      "sha256": "d0588270ef6c7e9c1b0c407174932df517f92afe2548467cbc8148f21eb2adc1",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/00_APERTURA/LP_APERTURA.docx",
-      "sha256": "e59fe76e9f4ca5da2edc61e4284bf06bf5669a8a38f730e0591153b4abf89c97",
+      "sha256": "97b0fb36279b91f0d4ae735305d84020f81300d840bbe57b05338fb52cce11bf",
       "pages": 2
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/00_APERTURA/LP_APERTURA.pdf",
-      "sha256": "d155b702296562f4cc5dd9e74c136f8e3a8e2af69b866db91923f902f59f2a60",
+      "sha256": "e1ab01c8aa7c764ff16c49b7cdf9fabba7ec31cebf9bb027d82e87532b377be0",
       "pages": 2
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/00_APERTURA/PL-CARATULA.docx",
-      "sha256": "a72f77b4125fb6bdf1e2d0b6ea0ac1d77404877b829675674a3a829297fb4918",
+      "sha256": "8ea3f437cc83b92640ed06b82ea9126fe61861dbc00b0590f675fde501350814",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/00_APERTURA/PL-CARATULA.pdf",
-      "sha256": "b8739e1e2e4908aa355f53b8c226dd96bba064d80d6ee15ddfcf78c125108622",
+      "sha256": "2f43843370c77fdffebc87c891f7fc19d6add0cfdc9ffedc1dad46179d6e49d7",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/00_APERTURA/PL-00_INDICE.docx",
-      "sha256": "10dad926c8c4e135154f69f5bb4b8a8f8b1a3a4fc4521303741331468428440b",
+      "sha256": "d0ac4e3b90ece984210c4a1571cdbcfcc557eb442ecf629d5b7e8cdcae942b27",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/00_APERTURA/PL-00_INDICE.pdf",
-      "sha256": "d0017fb3eba56a4cccbf7cf81650a2eee50fa21d5150928a647b8274ed2863c6",
+      "sha256": "fa240c367035de3705330e488196080e97ffb48a760dc63973f9eb9d4273112b",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/00_APERTURA/PL_APERTURA.docx",
-      "sha256": "61e8a69b79dd0d68189222e6c356de44573eb04e96618c07accd1f4cffde08df",
+      "sha256": "038f2ec5e90733cc8286e774e51c3a6c58c2629eeaf11cb440141a0cea32635d",
       "pages": 2
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/00_APERTURA/PL_APERTURA.pdf",
-      "sha256": "5f5c605dcbc75fd7d48b747502032854eab76c8de19fec4f131233e85fdbb6e4",
+      "sha256": "f532fa40fc78b9e8a93ae8dd7ca11d5de71bd0c350b2df6451e37b1cc6d24858",
       "pages": 2
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_APERTURA/LC-CARATULA.docx",
-      "sha256": "d4bb573a87abd7ed138fd90e6972fc8d38559098f9db3d9f0f1aaf1b137fe80b",
+      "sha256": "1a8dfdebc38d22fdc7c54b653f332bb1519d42a179d26ee52c7c848eab3635b5",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_APERTURA/LC-CARATULA.pdf",
-      "sha256": "7cd43d004b7b43cdfd4b2fa0848446d498ca0cd16f5ef1e1a3177e4d8b46e30a",
+      "sha256": "c662e0225637622a1b079151984d4a27f16dd83ac26ef825f3d3f263569ea8c2",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_APERTURA/LC-00_INDICE.docx",
-      "sha256": "5e94fe48ce849e84d4a6c99f232f2b8bfd270632c285623fc5ad1616b38bb438",
+      "sha256": "88dab11dd6535e84330d5b4f78ec02b0805a9a8cb8547c97e1c6c37037c6e1e8",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_APERTURA/LC-00_INDICE.pdf",
-      "sha256": "c27049943a783f742134bfe77096ea0dc09ee516808475f7f8932641c5672c16",
+      "sha256": "0e00e84350e429826ecf2fb8893804021c60b0f22c4eee0ef1d7d85634ea4525",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_APERTURA/LC_APERTURA.docx",
-      "sha256": "9ee5eda5630d03ea4ffd2cd27c1dafef1f9a05572cc07b1494a02f310d9e5fbf",
+      "sha256": "2110d1ffee83eb757cca64b751ce5ccff5006438862d997b60eda5142799f0c3",
       "pages": 2
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/00_APERTURA/LC_APERTURA.pdf",
-      "sha256": "4d7a92722749dc18904d56fc54173e381099f70d391c18758aaa2520dc33d788",
+      "sha256": "b046575da595e8a6f95ed5747bed8c7b14acbf9757d7096971b0fd6dc46e1e6c",
       "pages": 2
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/00_APERTURA/LR-CARATULA.docx",
-      "sha256": "ad55c6588b98ab143a9671f33a7181fce70044da1e56503738bdf467ffaeb75f",
+      "sha256": "53fc7552a70bb91ad0c4ae5b1ec0ad43697dad22da8dff9c0de6afc95a3c768a",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/00_APERTURA/LR-CARATULA.pdf",
-      "sha256": "58d45cd1a5937a7c0b6e9d70febd7fd161570cacedd28b5168bca9c60dcbf431",
+      "sha256": "4287e7452ea13085fe77b6b4c498d043519881a5382b26cee3bdbfd17cf95364",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/00_APERTURA/LR-00_INDICE.docx",
-      "sha256": "08702dadcd35e55b962c118eb5dc5e8224ce8a17b1474b2d6be91057cba3eb13",
+      "sha256": "617d02d9c1a44136aca8ff3199ba576052fdd11e19e590fb3ec5c4f4bc2e642a",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/00_APERTURA/LR-00_INDICE.pdf",
-      "sha256": "76a5ca86a548a12819d73bd2e26d33fe843a3dd99d6313035c18ad8a5d520352",
+      "sha256": "834c951bd1f0051cf3228a1e4ab4c103b5be2c38f035da25f70d27713be4d692",
       "pages": 1
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/00_APERTURA/LR_APERTURA.docx",
-      "sha256": "588aaba286fe9d7da3a2c8d25703ba2951ac8969b7190fc1092fabe7ba33d8ab",
+      "sha256": "464989058ca903b1500381309dc338414c24ef430464289c4ab8023f3cdaa828",
       "pages": 2
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/04_LEGAJO_RESUMEN/00_APERTURA/LR_APERTURA.pdf",
-      "sha256": "7bbc80852338860877e28dff36fc7fb65d34cae9c3e3f83b257e3988ff3768e4",
+      "sha256": "b4e199c9d9a5fa5f74eac7e19c8634d50f4d2393c742dfe286e54e28825ea43b",
       "pages": 2
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/CARATULAS_E_INDICES.docx",
-      "sha256": "9c38db8bdd3fb059c1c28bf4eb31f46e7e6fe3e03a16bb64f5aae606d2046641",
+      "sha256": "2598b05079e14bebf987f1ca2d0c4a1129f190177d361f8cb2b613ba88ca7234",
       "pages": 10
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/00_APERTURA_CARTAPACIO/CARATULAS_E_INDICES.pdf",
-      "sha256": "6fc5d2f1bdba9d5b4588899f751df934321f2d711bba9306156e30ee7f50ae23",
+      "sha256": "8ac3f612aeaea37a31bfc17cf311d1749f3c7022e11c0265eed643d5e23d41ad",
       "pages": 10
     }
   ],
