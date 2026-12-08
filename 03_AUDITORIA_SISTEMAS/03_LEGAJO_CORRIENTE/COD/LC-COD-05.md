@@ -10,13 +10,13 @@
 | Fecha y hora reales de ejecución; zona | 07/12/2026, 15:45 (UTC−4, La Paz); registros técnicos en UTC 19:45 |
 | Objeto y sistema | LAB-A Chiqui Market y LAB-B VíaPass |
 | Instalación y modalidad | Nativa, equipo del autor; LAB-A 127.0.0.1:8081 / 8181; LAB-B 127.0.0.1:8082 / 8182 |
-| Versión examinada | ketanolab-apps, commit 93a673361d3a254faffdac4c8fd3999271635414, sin cambios locales (baseline EV-COD-01-001). La versión «corregida» es el mismo commit ejecutado con `LAB_MODE=secure`, no un commit posterior |
+| Versión examinada | ketanolab-apps, commit 93a673361d3a254faffdac4c8fd3999271635414, sin cambios locales (baseline EV-001). La versión «corregida» es el mismo commit ejecutado con `LAB_MODE=secure`, no un commit posterior |
 | Herramientas | Node.js v24.12.0 (fetch y node:sqlite en solo lectura); PHP CLI 8.4.12 |
 | Modos | Vulnerable (V) y corregido (C) |
-| Referencia de autorización y alcance | PL-01 y PL-10 |
-| Programa y criterio | PL-07, LC-COD-05; C-12 de PL-06. Prácticas PW.7.2 y PW.8.2 de NIST SP 800-218 (N-05). Controles 8.28, 8.29 y 8.32 de ISO/IEC 27002:2022 (N-03). Cláusula 6.7 de ISO 19011:2018 (N-11) |
-| Riesgo de planificación | R12 de PL-05: resultado sin fuente, criterio o revisión trazable |
-| Estado de trabajo | **En ejecución (parcial).** Cubre las seis diferencias de COD-01 a COD-04. Falta incorporar los resultados revisados de ACC, SUM, DAT, INF y GOB |
+| Referencia de autorización y alcance | PL-1 y PL-10 |
+| Programa y criterio | PL-7, LC-COD-05; C-12 de PL-6. Prácticas PW.7.2 y PW.8.2 de NIST SP 800-218 (N-05). Controles 8.28, 8.29 y 8.32 de ISO/IEC 27002:2022 (N-03). Cláusula 6.7 de ISO 19011:2018 (N-11) |
+| Riesgo de planificación | R12 de PL-5: resultado sin fuente, criterio o revisión trazable |
+| Estado de trabajo | **En ejecución (parcial).** Cubre las seis diferencias de LC-COD-01 a LC-COD-04. Falta incorporar los resultados revisados de ACC, SUM, DAT, INF y GOB |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -34,7 +34,7 @@
 
 | Referencia | Requisito aplicado | Localizador |
 |---|---|---|
-| PL-06 C-12 | El trabajo conserva versión, autor, revisión y trazabilidad: cambio, papel, evidencia, conclusión y acción | Legajo de planificación |
+| PL-6 C-12 | El trabajo conserva versión, autor, revisión y trazabilidad: cambio, papel, evidencia, conclusión y acción | Legajo de planificación |
 | N-05 NIST SP 800-218, **PW.7.2** | «Perform the code review and/or code analysis based on the organization's secure coding standards, and record and triage all discovered issues and recommended remediations» | Grupo PW.7 |
 | N-05 NIST SP 800-218, **PW.8.2** | Definir el alcance de las pruebas, diseñarlas, ejecutarlas y documentar los resultados y las correcciones recomendadas | Grupo PW.8 |
 | N-03 ISO/IEC 27002:2022, **8.28, 8.29 y 8.32** | Codificación segura; pruebas de seguridad durante y después del desarrollo; gestión de cambios | Capítulo 8 |
@@ -48,7 +48,7 @@
 | Universo del procedimiento | Deficiencias comprobadas en las cédulas de todos los dominios. En esta etapa: las seis diferencias D1–D6 de LC-COD-01 a LC-COD-04 |
 | Muestra y selección por riesgo | Las seis, completas: son todas las deficiencias de este dominio |
 | Roles y cuentas sintéticas | mateo@example.test (LAB-A y LAB-B) y operador@example.test (LAB-B) |
-| Estado inicial y punto de recuperación | Bases con los datos de COD-01 a COD-04, sin reiniciar. La nueva prueba usa otros datos para no repetir identificadores: producto 6 (precio 2800) y eventos `RT-COD05-*` |
+| Estado inicial y punto de recuperación | Bases con los datos de LC-COD-01 a LC-COD-04, sin reiniciar. La nueva prueba usa otros datos para no repetir identificadores: producto 6 (precio 2800) y eventos `RT-COD05-*` |
 | Exclusiones y limitaciones | Las correcciones de otros dominios se agregarán al recibir sus cédulas revisadas. Los códigos RT y H los asigna Omar; aquí se identifican como D1–D6. La CSP del modo corregido no se probó por separado |
 | Datos equivalentes entre modos | Misma operación legítima y mismo contraste en V y C para cada diferencia |
 
@@ -57,13 +57,13 @@
 | Dif. | Cédula de origen | Defecto en modo vulnerable | Corrección observada (modo corregido) | Nueva prueba: legítima | Nueva prueba: contraste V → C | Evaluación |
 |---|---|---|---|---|---|---|
 | D1 | LC-COD-01 | Búsqueda concatenada en SQL (`app.php:80`) | `query('… LIKE ? …', ['%'.$term.'%'])`: consulta parametrizada | `Miel` → 1 fila en ambos modos | `zz%' OR 1=1 --`: **12 → 0 filas** | **V** corregido en la cobertura |
-| D2 | LC-COD-02 | Reseña insertada con `innerHTML` (`app.php:112`, `app.js:22`) | El servidor envía `render_html: false` y el cliente usa `textContent` | Publicar texto → 201 en ambos | `render_html`: **true → false**. La lectura del DOM de C está en EV-COD-02-004 | **V** corregido en la cobertura |
+| D2 | LC-COD-02 | Reseña insertada con `innerHTML` (`app.php:112`, `app.js:22`) | El servidor envía `render_html: false` y el cliente usa `textContent` | Publicar texto → 201 en ambos | `render_html`: **true → false**. La lectura del DOM de C está en EV-024 | **V** corregido en la cobertura |
 | D3 | LC-COD-03 | Precio tomado de la petición (`app.php:100`) | Usa siempre `$p['price_cents']` de `products` | Compra del producto 6 → total 2800 en ambos | `price_cents: 1`: **total 1 → 2800** | **V** corregido en la cobertura |
 | D4 | LC-COD-03 | Tarifa tomada de la petición (`server.mjs:92`) | Usa siempre `tariff.price_cents` de la categoría | Paso → cargo 800 en ambos | `price_cents: 1`: **cargo 1 → 800** | **V** corregido en la cobertura |
 | D5 | LC-COD-04 | CSV sin neutralizar (`server.mjs:16`) | Antepone `'` a valores que empiezan por `= + @ -`, tabulación o retorno de carro | Exportación → 200 en ambos | Celda **`"=1+1 RT"` → `"'=1+1 RT"`** | **V** corregido en la cobertura. Falta el carácter nulo `\0` (ver LC-COD-04) |
 | D6 | LC-COD-04 | Mensaje interno de error (`router.php:26`, `server.mjs:118`) | Mensaje genérico «No se pudo completar la operación.» | Pedido y vehículo inexistentes → 404 funcional en ambos | Correo y placa duplicados: **mensaje SQLite → genérico** | **V** corregido respecto de la exposición. Sigue el error 500 por duplicado no validado (observación de LC-COD-04) |
 
-Evidencias: diferencias de código EV-COD-05-001; nueva prueba EV-COD-05-002 (script) y EV-COD-05-003 (resultados, 19:45:34 UTC).
+Evidencias: diferencias de código EV-062; nueva prueba EV-063 (script) y EV-064 (resultados, 19:45:34 UTC). Las capturas EV-019/EV-020, EV-027/EV-028, EV-038 a EV-041 y EV-054 a EV-061 muestran el mismo contraste en la interfaz; complementan la nueva prueba, no la sustituyen.
 
 ## 5. Relación con el Manual de Desarrollo Seguro
 
@@ -76,30 +76,30 @@ Evidencias: diferencias de código EV-COD-05-001; nueva prueba EV-COD-05-002 (sc
 | D6 | **R-18** «Los mensajes de error al usuario son genéricos; el detalle técnico va solo al registro interno» | Sí | Citar como respaldo LC-COD-04 y ASVS v5.0.0-16.5.1 |
 | Obs. | **R-13** «Validar toda entrada en el servidor…» | En parte | Agregar: «Comprobar unicidad (correo, placa, identificadores) antes de escribir y responder con un error de validación, no con un error interno» |
 
-Estas propuestas las integra José Luis Quispe Vargas en la versión revisada del manual (LR-05). No se modificó el borrador en `00_DOCUMENTACION` durante esta cédula.
+Estas propuestas las integra José Luis Quispe Vargas en la versión revisada del manual (LR-5). No se modificó el borrador en `00_DOCUMENTACION` durante esta cédula.
 
 ## 6. Evidencias y custodia
 
 | Código EV | Caso / sistema / modo | Archivo y localizador | Origen, autor y fecha real | SHA-256 del archivo | Clasificación y custodio |
 |---|---|---|---|---|---|
-| EV-COD-05-001 | D1–D6 | Líneas de código con la rama vulnerable y la corregida | sed, 07/12/2026 19:45:00 UTC | b2b8489035bf2d26f328a3fad0dd80763574c405cbb9edd4d4242ee43e07b0ca | Pública |
-| EV-COD-05-002 | D1–D6 | Script de nueva prueba | J. L. Quispe, 07/12/2026 | 529d557fc9c0607bfbb831f57a557ec0cbab41228bd66c1a386296eb40715fe1 | Pública |
-| EV-COD-05-003 | D1–D6 / V y C | Resultados de la nueva prueba (14 comprobaciones) | Script, 19:45:34 UTC | 086e91ed45282215becbc0d724218dd566898612abacaf1561c7d9b044455dfc | Pública (datos sintéticos) |
+| EV-062 | D1–D6 | Líneas de código con la rama vulnerable y la corregida | sed, 07/12/2026 19:45:00 UTC | b2b8489035bf2d26f328a3fad0dd80763574c405cbb9edd4d4242ee43e07b0ca | Pública |
+| EV-063 | D1–D6 | Script de nueva prueba | J. L. Quispe, 07/12/2026 | 529d557fc9c0607bfbb831f57a557ec0cbab41228bd66c1a386296eb40715fe1 | Pública |
+| EV-064 | D1–D6 / V y C | Resultados de la nueva prueba (14 comprobaciones) | Script, 19:45:34 UTC | 086e91ed45282215becbc0d724218dd566898612abacaf1561c7d9b044455dfc | Pública (datos sintéticos) |
 
-Se usan además, como evidencia de origen, las de LC-COD-01 a 04 (EV-COD-01 a EV-COD-04).
+Se usan además, como evidencia de origen, las de LC-COD-01 a LC-COD-04 (EV-001 a EV-061).
 
 ## 7. Análisis y conclusión por objeto
 
 | Sistema y modo | Criterio contrastado | Conclusión | Fundamento y evidencia | Cobertura y límite |
 |---|---|---|---|---|
-| LAB-A / corregido | C-12; PW.7.2; PW.8.2 | **Conforme en la muestra** | D1, D2, D3 y D6 tienen una corrección identificada en el código (EV-COD-05-001). La nueva prueba muestra el contraste resuelto y la operación legítima intacta (EV-COD-05-003) | Seis diferencias del dominio COD. La CSP no se aisló |
-| LAB-B / corregido | Igual | **Conforme en la muestra** | D4, D5 y D6 tienen corrección identificada y nueva prueba resuelta (EV-COD-05-001, 003) | Igual. Persisten dos observaciones menores: `\0` en CSV y error 500 por duplicados |
-| LAB-A y LAB-B / vulnerable | Igual | Deficiencias **abiertas** en la rama vulnerable | La nueva prueba repite las seis deficiencias con los mismos resultados (EV-COD-05-003) | Es lo esperado: la rama vulnerable se mantiene a propósito para la práctica |
+| LAB-A / corregido | C-12; PW.7.2; PW.8.2 | **Conforme en la muestra** | D1, D2, D3 y D6 tienen una corrección identificada en el código (EV-062). La nueva prueba muestra el contraste resuelto y la operación legítima intacta (EV-064) | Seis diferencias del dominio COD. La CSP no se aisló |
+| LAB-B / corregido | Igual | **Conforme en la muestra** | D4, D5 y D6 tienen corrección identificada y nueva prueba resuelta (EV-062, EV-064) | Igual. Persisten dos observaciones menores: `\0` en CSV y error 500 por duplicados |
+| LAB-A y LAB-B / vulnerable | Igual | Deficiencias **abiertas** en la rama vulnerable | La nueva prueba repite las seis deficiencias con los mismos resultados (EV-064) | Es lo esperado: la rama vulnerable se mantiene a propósito para la práctica |
 | Manual | Trazabilidad regla–prueba | **Parcial** | Tres diferencias tienen regla existente (R-14, R-15, R-18). D3/D4 y D5 necesitan reglas nuevas, y R-13 necesita una ampliación | Faltan los aportes de los otros dominios |
 
 **Conclusión global del procedimiento y efecto de las limitaciones:**
 - Las seis deficiencias del dominio COD tienen una corrección concreta en el modo corregido del mismo commit. La nueva prueba, con datos equivalentes, las muestra resueltas sin afectar la operación legítima.
-- El modo corregido es una rama de comparación del laboratorio, no un cambio aprobado ni desplegado. Por eso esta comparación **no acredita el cierre de hallazgos ni su aceptación por la entidad**; eso corresponde al seguimiento (LR-07).
+- El modo corregido es una rama de comparación del laboratorio, no un cambio aprobado ni desplegado. Por eso esta comparación **no acredita el cierre de hallazgos ni su aceptación por la entidad**; eso corresponde al seguimiento (LR-7).
 - El procedimiento queda **en ejecución**. Se completará cuando:
   - Omar asigne los códigos H y RT de cada diferencia;
   - lleguen las correcciones revisadas de los demás dominios;
@@ -117,6 +117,6 @@ Se usan además, como evidencia de origen, las de LC-COD-01 a 04 (EV-COD-01 a EV
 
 | Integrante | Fecha real | Actividad | Horas efectivas | Producto o referencia |
 |---|---|---|---|---|
-| José Luis Quispe Vargas | 07/12/2026 | Comparación de código, nueva prueba de D1–D6, relación con el manual y redacción | | LC-COD-05, EV-COD-05-001 a 003 |
+| José Luis Quispe Vargas | 07/12/2026 | Comparación de código, nueva prueba de D1–D6, relación con el manual y redacción | | LC-COD-05, EV-062 a EV-064 |
 
 Marcas: **V** verificado, **D** diferencia documentada, **I** indagación con contraste y **R** revisión efectuada.
