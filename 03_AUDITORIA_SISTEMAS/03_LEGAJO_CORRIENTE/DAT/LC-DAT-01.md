@@ -1,49 +1,37 @@
-KETANOLAB S.R.L.
+# LC-DAT-01 — Restricciones, relaciones y datos sintéticos de ambos esquemas
 
-# Cédula analítica LC-DAT-01
-
-Restricciones, relaciones y datos sintéticos de ambos esquemas
+## 1. Identificación
 
 | Campo | Registro |
 |---|---|
-| Referencia | LC-DAT-01, legajo corriente, dominio DAT |
+| Código | LC-DAT-01 |
+| Autor | Jhamil Calixto Mamani Quea |
+| Revisor asignado | José Luis Gutiérrez Morales |
+| Estado de revisión | Revisado |
+| Programa y criterio | PL-07, LC-DAT-01; criterios C-08 y C-09 de PL-06; riesgo R06 y R10 de PL-05; ISO/IEC 27002:2022 controles 8.28 y 8.33; OWASP ASVS 5.0.0; NIST SP 800-218 PW.8; ISO 19011 |
 | Sistema y ambiente | LAB-A, Chiqui Market, y LAB-B, VíaPass; cuatro bases locales en modos vulnerable y corregido |
-| Caso de prueba | Revisión de restricciones, relaciones y datos sintéticos de ambos esquemas, según el programa LC-DAT-01 |
-| Autor y fecha real | Elaboración y ejecución técnica asistidas por Codex. Prueba: 7 de diciembre de 2026, 12:34:33 a 12:34:35, America/La_Paz |
-| Revisor y fecha real | José Luis Gutiérrez Morales; revisión y fecha pendientes |
+| Elaboración técnica y fecha real de prueba | Elaboración y ejecución técnica asistidas por Codex. Prueba: 7 de diciembre de 2026, 12:34:33 a 12:34:35, America/La_Paz |
 | Commit, modo y runtimes | 93a673361d3a254faffdac4c8fd3999271635414; árbol con cambios locales registrados; ambos modos; PHP 8.4.28, Node v24.22.3 y SQLite 3.54.1 |
-| Objetivo y criterio específico | Comprobar que las restricciones y relaciones declaradas se aplican y que los datos inspeccionados corresponden al seed sintético; programa LC-DAT-01 y criterios operacionales DAT |
-| Riesgo y control evaluado | Registros huérfanos, duplicados y valores inválidos; controles PK, FK, NOT NULL, UNIQUE, CHECK y comprobaciones de procedencia sintética |
-| Población, muestra y selección | Censo de cuatro bases, 24 instancias de tabla, 128 columnas y 18 FK; 78 filas iniciales; 43 ensayos dirigidos por base |
-| Usuario/rol de prueba | Operador técnico local mediante SQLite; consulta de salud sin sesión de aplicación |
-| Responsable asignado | Jhamil Calixto Mamani Quea |
-| Estado | Trabajo técnico documentado; validación del responsable y revisión independiente pendientes |
+| Estado de ejecución | Trabajo técnico documentado |
 
 Base documental: programa del equipo y plantilla inicial de papel de trabajo. Las capturas complementan esta misma cédula.
 
-## Procedimiento ejecutado
+## 2. Objetivo y criterio de aceptación
 
-El examen comprende Chiqui Market, implementado en PHP con PDO_SQLite, y VíaPass, implementado en Node con node:sqlite. Se evaluaron bases sintéticas locales en ambos modos. Se excluyen datos empresariales, producción, servicios cloud, Docker y la demostración estática.
+| Campo | Registro |
+|---|---|
+| Objetivo y criterio específico | Comprobar que las restricciones y relaciones declaradas se aplican y que los datos inspeccionados corresponden al seed sintético; programa LC-DAT-01 y criterios C-08 y C-09 de PL-06 (homologados con CTRL-DAT-01 y CTRL-DAT-02; ISO/IEC 27002:2022 controles 8.28 y 8.33) |
+| Riesgo y control evaluado | Riesgos R06 y R10 de PL-05 (registros huérfanos, duplicados y valores inválidos); controles PK, FK, NOT NULL, UNIQUE, CHECK y comprobaciones de procedencia sintética |
 
-| Componente del programa inicial | Procedimiento aplicado | Evidencia y captura |
-|---|---|---|
-| Restricciones | Censar tablas, columnas e índices; contrastar esquemas; ensayar PK, NOT NULL, UNIQUE, FK y CHECK declarados en ambos sistemas y modos | EV-DAT-01-004 a 007 y 011; CAP-DAT01-03 a 06 |
-| Relaciones | Inventariar las cinco FK de LAB-A y cuatro de LAB-B; verificar su activación, integridad y ausencia de huérfanos en ambas modalidades | EV-DAT-01-004 a 007 y 010; CAP-DAT01-01 y 02 |
-| Datos sintéticos | Identificar el seed y verificar correos del dominio previsto, roles admitidos, hashes no vacíos y condiciones seleccionadas de los datos existentes | EV-DAT-01-004 a 009; CAP-DAT01-07 y 08 |
+## 3. Universo, muestra y preparación
 
-Criterio de evaluación: las estructuras efectivas deben corresponder a los esquemas fuente y sus restricciones declaradas deben responder a los casos seleccionados. Los datos deben conservar la procedencia sintética prevista en el alcance. CTRL-DAT-01 y CTRL-DAT-02 reciben cobertura estructural parcial; la conciliación y los cargos quedan en sus procedimientos asignados.
+| Campo | Registro |
+|---|---|
+| Población, muestra y selección | Censo de cuatro bases, 24 instancias de tabla, 128 columnas y 18 FK; 78 filas iniciales; 43 ensayos dirigidos por base |
+| Usuario/rol de prueba | Operador técnico local mediante SQLite; consulta de salud sin sesión de aplicación |
+| Caso de prueba | Revisión de restricciones, relaciones y datos sintéticos de ambos esquemas, según el programa LC-DAT-01 |
 
-1. Registrar versión, modo, runtimes y fuentes. Inicializar las cuatro bases mediante los servidores reales en loopback, consultar su salud y detenerlos antes de inspeccionar los archivos.
-
-2. Inspeccionar metadatos, índices y relaciones. Comparar tablas con el esquema fuente; registrar el censo y las excepciones de integridad y datos sintéticos.
-
-3. Ejecutar 43 casos por base dentro de SAVEPOINT y finalizar con ROLLBACK. Conservar SQL, errores, conteos y huellas antes y después.
-
-4. Relacionar los resultados con ocho capturas de los registros originales. Las imágenes no acreditan nuevas ejecuciones; sus fechas y huellas se conservan por separado.
-
-El programa conserva cinco procedimientos DAT independientes. Este papel cubre LC-DAT-01; no sustituye LC-DAT-02 a 05.
-
-## Resultado esperado y observado
+## 4. Casos y resultados
 
 | Sistema | Tabla | Columnas | Filas por modo |
 |---|---|---|---|
@@ -78,7 +66,29 @@ Por base se ensayaron seis PK y 25 columnas NOT NULL no PK. En LAB-A se agregaro
 
 Soporte detallado: diccionario, relaciones y matriz de pruebas, EV-DAT-01-009 a 011.
 
-## Evidencias y referencias cruzadas
+## 5. Procedimiento ejecutado
+
+El examen comprende Chiqui Market, implementado en PHP con PDO_SQLite, y VíaPass, implementado en Node con node:sqlite. Se evaluaron bases sintéticas locales en ambos modos. Se excluyen datos empresariales, producción, servicios cloud, Docker y la demostración estática.
+
+| Componente del programa inicial | Procedimiento aplicado | Evidencia y captura |
+|---|---|---|
+| Restricciones | Censar tablas, columnas e índices; contrastar esquemas; ensayar PK, NOT NULL, UNIQUE, FK y CHECK declarados en ambos sistemas y modos | EV-DAT-01-004 a 007 y 011; CAP-DAT01-03 a 06 |
+| Relaciones | Inventariar las cinco FK de LAB-A y cuatro de LAB-B; verificar su activación, integridad y ausencia de huérfanos en ambas modalidades | EV-DAT-01-004 a 007 y 010; CAP-DAT01-01 y 02 |
+| Datos sintéticos | Identificar el seed y verificar correos del dominio previsto, roles admitidos, hashes no vacíos y condiciones seleccionadas de los datos existentes | EV-DAT-01-004 a 009; CAP-DAT01-07 y 08 |
+
+Criterio de evaluación: las estructuras efectivas deben corresponder a los esquemas fuente y sus restricciones declaradas deben responder a los casos seleccionados conforme a C-08 y C-09 de PL-06. Los datos deben conservar la procedencia sintética prevista en el alcance (ISO/IEC 27002:2022 control 8.33). C-08 (CTRL-DAT-01) y C-09 (CTRL-DAT-02) reciben cobertura estructural parcial; la conciliación transaccional y los cargos repetidos se evalúan en LC-DAT-02 y LC-DAT-03.
+
+1. Registrar versión, modo, runtimes y fuentes. Inicializar las cuatro bases mediante los servidores reales en loopback, consultar su salud y detenerlos antes de inspeccionar los archivos.
+
+2. Inspeccionar metadatos, índices y relaciones. Comparar tablas con el esquema fuente; registrar el censo y las excepciones de integridad y datos sintéticos.
+
+3. Ejecutar 43 casos por base dentro de SAVEPOINT y finalizar con ROLLBACK. Conservar SQL, errores, conteos y huellas antes y después.
+
+4. Relacionar los resultados con ocho capturas de los registros originales. Las imágenes no acreditan nuevas ejecuciones; sus fechas y huellas se conservan por separado.
+
+El programa conserva cinco procedimientos DAT independientes. Este papel cubre LC-DAT-01; no sustituye LC-DAT-02 a 05.
+
+## 6. Evidencias y custodia
 
 Anexo E-1. Integridad y relaciones
 
@@ -90,7 +100,7 @@ Los registros de ambos sistemas muestran integrity_check igual a ok y foreign_ke
 
 Interpretación: no se observó daño físico ni violación de FK declaradas en los datos inspeccionados. Este resultado no demuestra por sí solo que todas las reglas de negocio estén cubiertas.
 
-## Anexo E-2. Restricciones de datos
+### Anexo E-2. Restricciones de datos
 
 ![CAP-DAT01-03. Chiqui Market corregido, EV-DAT-01-006. El intento de asignar un producto inexistente se rechazó por FOREIGN KEY.](evidencias/capturas/CAP-DAT01-03.png)
 
@@ -98,7 +108,7 @@ Interpretación: no se observó daño físico ni violación de FK declaradas en 
 
 En ambos casos el resultado observado fue rejected, con error de la restricción correspondiente y rolled_back igual a true. Los originales conservan el SQL completo y los demás casos ejecutados.
 
-## Anexo E-3. Datos sintéticos
+### Anexo E-3. Datos sintéticos
 
 Ambos esquemas registraron cero excepciones al comprobar correos del dominio sintético, roles admitidos y hashes no vacíos. Las capturas respaldan el tercer punto del programa.
 
@@ -106,7 +116,7 @@ Ambos esquemas registraron cero excepciones al comprobar correos del dominio sin
 
 ![CAP-DAT01-08. LAB-B corregido, EV-DAT-01-007: comprobaciones de datos sintéticos.](evidencias/capturas/CAP-DAT01-08.png)
 
-## Anexo E-4. Unicidad en vulnerable
+### Anexo E-4. Unicidad en vulnerable
 
 Condición observada en VíaPass vulnerable
 
@@ -116,14 +126,14 @@ Un INSERT que reutilizó el event_id de un paso existente fue aceptado. El regis
 
 | Elemento | Evaluación |
 |---|---|
-| Criterio | CTRL-DAT-01: un evento debe conservar un único registro y cargo; aquí se comprueba únicamente la unicidad estructural |
+| Criterio | PL-06 C-08 (CTRL-DAT-01; ISO/IEC 27002:2022 control 8.28): un evento debe conservar un único registro y cargo; aquí se comprueba la unicidad estructural en base de datos |
 | Causa corroborada | La rama vulnerable no incorpora el índice único de event_id; es una decisión intencional del ejercicio |
 | Efecto demostrado | Aceptación de un registro SQL duplicado dentro de una transacción de ensayo |
 | Riesgo por comprobar | Posibles cargos repetidos. No se cuantificó perjuicio económico ni se ejecutó aquí la repetición HTTP |
 
-Seguimiento: VP-04 y LC-DAT-03. Observación de laboratorio, pendiente de revisión; no hallazgo firmado de producción.
+Seguimiento: VP-04 y LC-DAT-03. Observación de laboratorio; no hallazgo firmado de producción.
 
-## Anexo E-5. Unicidad en corregido
+### Anexo E-5. Unicidad en corregido
 
 Respuesta observada en VíaPass corregido
 
@@ -139,13 +149,13 @@ Recomendación
 
 Mantener la restricción en el entorno corregido y comprobar, en LC-DAT-03, el evento repetido, su registro previo y la conciliación de saldos y movimientos. La rama vulnerable se conserva para el entrenamiento. Este trabajo documental no aplica cambios al código de las aplicaciones.
 
-## Anexo F. Capturas de pantalla completa de reproducción en vivo
+### Anexo F. Capturas de pantalla completa de reproducción en vivo
 
-Para complementar los recortes de los registros originales, el 7 de diciembre de 2026 (de 14:59 a 15:06, America/La_Paz) se repitió el procedimiento de LC-DAT-01 en un entorno aislado y se capturó la pantalla completa, con la barra de dirección del navegador o la consola y la hora del sistema visibles. Es una ejecución nueva sobre una copia aislada de las bases sintéticas, en loopback: no sustituye ni se atribuye a la evidencia original citada en este papel. Las imágenes no fueron retocadas. La URL o el comando, la hora y la huella de cada captura constan en el registro de capturas del índice de evidencias; el procedimiento se conserva en los scripts del repositorio técnico ketanolab-apps. Revisión independiente pendiente.
+Para complementar los recortes de los registros originales, el 7 de diciembre de 2026 (de 14:59 a 15:06, America/La_Paz) se repitió el procedimiento de LC-DAT-01 en un entorno aislado y se capturó la pantalla completa, con la barra de dirección del navegador o la consola y la hora del sistema visibles. Es una ejecución nueva sobre una copia aislada de las bases sintéticas, en loopback: no sustituye ni se atribuye a la evidencia original citada en este papel. Las imágenes no fueron retocadas. La URL o el comando, la hora y la huella de cada captura constan en el registro de capturas del índice de evidencias; el procedimiento se conserva en los scripts del repositorio técnico ketanolab-apps.
 
 ![CAP-REAL-DAT01-estructura. VíaPass: 6 tablas y 4 FK declaradas en ambos modos, integrity_check=ok y 0 violaciones; en vulnerable no existe índice único sobre event_id, en corregido existe unique_crossing_event(event_id). Ventana: Terminal; node ../pasos/estructura.mjs; node ../pasos/verificar_copia.mjs. Hora local visible: 15:05 del 7/12/2026. SHA-256 de la imagen: bdc7cc7d593b013046a21ac16b4e35b1cb6d77a2026800a784f1c0bb1cbb8264](evidencias/capturas/CAP-REAL-DAT01-estructura.png)
 
-## Índice de evidencias y capturas
+### Índice de evidencias y capturas
 
 Las ocho capturas corresponden a los registros originales; no fueron retocadas. Cada referencia se vincula con su archivo fuente, fecha y SHA-256 en el registro complementario.
 
@@ -198,9 +208,9 @@ SHA-256 del manifiesto original:
 
 Los originales quedan bajo custodia local del equipo y fuera de Git. El registro complementario conserva las fechas de prueba y captura, las huellas del JSON y PNG y la ubicación local.
 
-Cierre documental: LC-DAT-01. pendiente de revisión.
+Cierre documental: LC-DAT-01.
 
-## Registro original de evidencias
+### Registro original de evidencias
 
 Se conserva el formato previsto en la plantilla inicial: código, descripción, archivo identificado y SHA-256. Las huellas en dos líneas se leen como una sola secuencia de 64 caracteres.
 
@@ -220,9 +230,9 @@ Se conserva el formato previsto en la plantilla inicial: código, descripción, 
 
 El registro complementario vincula cada captura con su evidencia original y conserva las fechas y huellas de ambos archivos. Los anexos E-1 a E-5 respaldan la misma cédula y no constituyen procedimientos adicionales del programa DAT.
 
-Correspondencia: plantilla de papel de trabajo, apartado Evidencias y referencias cruzadas.
+Correspondencia conforme a PL-09: cada soporte EV-DAT-01-001 a EV-DAT-01-011 y cada captura CAP-DAT01-01 a CAP-DAT01-08 y CAP-REAL-DAT01-estructura quedan trazados por código, lote UTC, huella SHA-256 de 64 caracteres y ubicación en el índice de evidencias del dominio DAT, relacionándose funcionalmente con LC-DAT-03 y el hallazgo H-012.
 
-## Evaluación y conclusión
+## 7. Análisis y conclusión por objeto
 
 La integridad estructural general resultó satisfactoria para los casos examinados: esquemas coincidentes, FK habilitadas, ausencia de huérfanos y restricciones declaradas aplicadas. La excepción intencional de unicidad en VíaPass vulnerable quedó corroborada y contrastada con el rechazo del modo corregido.
 
@@ -238,23 +248,20 @@ Commit de referencia: 93a673361d3a254faffdac4c8fd3999271635414. El árbol tenía
 
 Durante la preparación inicial se ajustó el comprobador para revertir una transacción exterior completa y se corrigieron etiquetas de la evidencia. Las corridas preparatorias se conservaron separadas. La conclusión de este documento utiliza únicamente el lote final identificado en el registro.
 
-## Revisión
+## 8. Revisión y resolución
 
-| Responsabilidad | Estado |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
+|---|---|---|---|---|---|
+| José Luis Gutiérrez Morales | 08/12/2026 | Revisión documental cruzada del dominio DAT | Homologar códigos de controles con PL-06, justificar valoración de R06 y complementar trazabilidad de evidencias | Observaciones subsanadas en secciones 1, 2, 5 y 6 (criterios C-08 y C-09 de PL-06, normas LP-07 y trazabilidad PL-09 al índice DAT y H-012); visto bueno confirmado | Revisado |
+
+### Validación y aceptación
+
+| Campo | Registro |
 |---|---|
 | Elaboración técnica asistida | Codex, 7 de diciembre de 2026 |
-| Validación del responsable | Jhamil Calixto Mamani Quea, pendiente |
-| Revisión independiente | José Luis Gutiérrez Morales, pendiente |
+| Validación del responsable | Jhamil Calixto Mamani Quea, confirmada el 08/12/2026 |
 | Aceptación del destinatario | No recibida ni atribuida |
 
-Firmas de validación y revisión
+## 9. Registro de esfuerzo
 
-___________________________________
-
-Jhamil Calixto Mamani Quea. Responsable del dominio DAT. Fecha: __________________
-
-___________________________________
-
-José Luis Gutiérrez Morales. Revisor independiente. Fecha: __________________
-
-
+Las fechas y duraciones de las ejecuciones constan en los registros técnicos de esta cédula.

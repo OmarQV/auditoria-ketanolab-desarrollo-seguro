@@ -1,46 +1,37 @@
-KETANOLAB S.R.L.
+# LC-DAT-02 — Inventario, saldos, total de pedido y movimiento transaccional
 
-# Cédula analítica LC-DAT-02
-
-Inventario, saldos, total de pedido y movimiento transaccional
+## 1. Identificación
 
 | Campo | Registro |
 |---|---|
-| Referencia | LC-DAT-02, legajo corriente, dominio DAT |
+| Código | LC-DAT-02 |
+| Autor | Jhamil Calixto Mamani Quea |
+| Revisor asignado | José Luis Gutiérrez Morales |
+| Estado de revisión | Revisado |
+| Programa y criterio | PL-07, LC-DAT-02; criterios C-05 y C-09 de PL-06; riesgos R04 y R10 de PL-05; ISO/IEC 27002:2022 control 8.28; OWASP ASVS 5.0.0 v5.0.0-2.2.2 y 8.2.3; NIST SP 800-218 PW.5.1; ISO 19011 |
 | Sistema y ambiente | LAB-A, Chiqui Market, y LAB-B, VíaPass; modos vulnerable y corregido; cuatro copias locales aisladas |
-| Caso de prueba | Cinco casos por sistema y modo: compras, CM-04, cantidades inválidas, recargas, pasos y rechazos transaccionales |
-| Autor y fecha real | Elaboración y ejecución técnica asistidas por Codex. Prueba: 7 de diciembre de 2026, 13:17:22 a 13:17:25, America/La_Paz |
-| Revisor y fecha real | José Luis Gutiérrez Morales; revisión y fecha pendientes |
+| Elaboración técnica y fecha real de prueba | Elaboración y ejecución técnica asistidas por Codex. Prueba: 7 de diciembre de 2026, 13:17:22 a 13:17:25, America/La_Paz |
 | Commit, modo y runtimes | 93a673361d3a254faffdac4c8fd3999271635414; árbol con cambios previos registrados; ambos modos; PHP 8.4.28, Node v24.22.3 y SQLite 3.54.1 |
-| Objetivo y criterio específico | Verificar consistencia de inventario, pedidos, saldo y movimientos, y ausencia de efectos parciales en los rechazos seleccionados. CTRL-DAT-02 y CTRL-COD-02 para CM-04 |
-| Riesgo y control evaluado | Totales no autorizados, inventario o saldo negativo, diferencias de conciliación y persistencia parcial. Validaciones, precio autorizado y transacciones de negocio |
-| Población, muestra y selección | Veinte casos dirigidos, cinco por aplicación y modo; ocho operaciones aceptadas y doce rechazadas. Cuarenta pasos distintos para preparar saldo insuficiente |
-| Usuario/rol de prueba | Lucía, compradora en LAB-A y titular en LAB-B; operador para pasos. Solo identidades y operaciones ficticias |
-| Responsable asignado | Jhamil Calixto Mamani Quea |
-| Estado | Trabajo técnico ejecutado; validación del responsable y revisión independiente pendientes |
+| Estado de ejecución | Trabajo técnico ejecutado |
 
 Base: programa LC-DAT-02 y plantilla inicial. Los importes son ficticios y se expresan en bolivianos o centavos BOB, según se indique.
 
-## Procedimiento ejecutado
+## 2. Objetivo y criterio de aceptación
 
-Se copiaron las cuatro bases detenidas de la práctica en un área aislada de auditoría. Las copias conservaron inicialmente la misma huella que sus originales. Se inició el código existente con rutas de datos y modos fijados por entorno, solo en loopback. No se modificaron aplicaciones, herramientas auditadas ni bases originales.
+| Campo | Registro |
+|---|---|
+| Objetivo y criterio específico | Verificar consistencia de inventario, pedidos, saldo y movimientos, y ausencia de efectos parciales en los rechazos seleccionados conforme a C-09 y C-05 de PL-06 (homologados con CTRL-DAT-02 y CTRL-COD-02; OWASP ASVS 5.0.0 v5.0.0-2.2.2 y 8.2.3; ISO/IEC 27002:2022 control 8.28) |
+| Riesgo y control evaluado | Riesgos R04 y R10 de PL-05 (totales no autorizados, inventario o saldo negativo, diferencias de conciliación y persistencia parcial); validaciones, precio autorizado en servidor y atomicidad transaccional |
 
-| Componente inicial | Procedimiento aplicado | Evidencia y captura |
-|---|---|---|
-| Inventario | Comprar dos líneas y contrastar cantidades, existencias y persistencia. Provocar falta de existencias en la segunda línea y comprobar el estado final | A01 y A03 a A05; CAP-DAT02-01 y 02 |
-| Total de pedido | Conciliar cabecera y detalle. Enviar un precio de un centavo y contrastar el total contra el catálogo en ambos modos | A01 y A02, CM-04; CAP-DAT02-03 y 04 |
-| Saldos | Recargar, registrar un paso y conciliar saldo con la suma de movimientos. Preparar saldo inferior a la tarifa mediante pasos legítimos distintos | B01, B02 y B05; CAP-DAT02-05, 06, 08 y 09 |
-| Movimiento transaccional | Comprobar registro completo de compra, recarga y paso; rechazar cantidades e importes inválidos sin cambios parciales en los datos seleccionados | A03 a A05 y B03 a B05; CAP-DAT02-02, 07 y 08 |
+## 3. Universo, muestra y preparación
 
-Antes y después de cada solicitud se conservaron consultas SQL de lectura, filas relevantes y huellas lógicas del estado seleccionado. Cada caso vincula solicitud HTTP, respuesta, actor, datos persistidos y evaluación. Se consultó la integridad y se conciliaron todos los pedidos o saldos existentes en cada copia.
+| Campo | Registro |
+|---|---|
+| Población, muestra y selección | Veinte casos dirigidos, cinco por aplicación y modo; ocho operaciones aceptadas y doce rechazadas. Cuarenta pasos distintos para preparar saldo insuficiente |
+| Usuario/rol de prueba | Lucía, compradora en LAB-A y titular en LAB-B; operador para pasos. Solo identidades y operaciones ficticias |
+| Caso de prueba | Cinco casos por sistema y modo: compras, CM-04, cantidades inválidas, recargas, pasos y rechazos transaccionales |
 
-El estado lógico compara las consultas registradas, no la identidad binaria de una base que sí recibió operaciones válidas. En los originales se verificó la huella del archivo completo. Cookies, contraseñas y tokens de sesión no se incorporan a los registros de caso.
-
-Se prepararon veinte pasos distintos por modo de VíaPass para alcanzar saldo insuficiente. No se repitió un event_id: la repetición de eventos y los cargos únicos permanecen en LC-DAT-03.
-
-Criterios: CTRL-DAT-02; CTRL-COD-02 para precio autorizado. Referencia cruzada de CM-04 con el dominio COD, LC-COD-03.
-
-## Resultado esperado y observado
+## 4. Casos y resultados
 
 | Caso | Resultado de control esperado | Vulnerable | Corregido |
 |---|---|---|---|
@@ -61,7 +52,26 @@ En las cuatro copias la integridad final fue ok, no hubo excepciones FK ni exist
 
 Matriz completa: EV-DAT-02-036. Resumen: EV-DAT-02-035.
 
-## Evidencias y referencias cruzadas
+## 5. Procedimiento ejecutado
+
+Se copiaron las cuatro bases detenidas de la práctica en un área aislada de auditoría. Las copias conservaron inicialmente la misma huella que sus originales. Se inició el código existente con rutas de datos y modos fijados por entorno, solo en loopback. No se modificaron aplicaciones, herramientas auditadas ni bases originales.
+
+| Componente inicial | Procedimiento aplicado | Evidencia y captura |
+|---|---|---|
+| Inventario | Comprar dos líneas y contrastar cantidades, existencias y persistencia. Provocar falta de existencias en la segunda línea y comprobar el estado final | A01 y A03 a A05; CAP-DAT02-01 y 02 |
+| Total de pedido | Conciliar cabecera y detalle. Enviar un precio de un centavo y contrastar el total contra el catálogo en ambos modos | A01 y A02, CM-04; CAP-DAT02-03 y 04 |
+| Saldos | Recargar, registrar un paso y conciliar saldo con la suma de movimientos. Preparar saldo inferior a la tarifa mediante pasos legítimos distintos | B01, B02 y B05; CAP-DAT02-05, 06, 08 y 09 |
+| Movimiento transaccional | Comprobar registro completo de compra, recarga y paso; rechazar cantidades e importes inválidos sin cambios parciales en los datos seleccionados | A03 a A05 y B03 a B05; CAP-DAT02-02, 07 y 08 |
+
+Antes y después de cada solicitud se conservaron consultas SQL de lectura, filas relevantes y huellas lógicas del estado seleccionado. Cada caso vincula solicitud HTTP, respuesta, actor, datos persistidos y evaluación. Se consultó la integridad y se conciliaron todos los pedidos o saldos existentes en cada copia.
+
+El estado lógico compara las consultas registradas, no la identidad binaria de una base que sí recibió operaciones válidas. En los originales se verificó la huella del archivo completo. Cookies, contraseñas y tokens de sesión no se incorporan a los registros de caso.
+
+Se prepararon veinte pasos distintos por modo de VíaPass para alcanzar saldo insuficiente. No se repitió un event_id: la repetición de eventos y los cargos únicos permanecen en LC-DAT-03.
+
+Criterios homologados: PL-06 C-09 (CTRL-DAT-02) para integridad y conciliación; PL-06 C-05 (CTRL-COD-02) para precio autorizado en servidor. Referencia cruzada de CM-04 con LC-COD-03 y hallazgo consolidado H-009 en LR-03.
+
+## 6. Evidencias y custodia
 
 Anexo E-1. Compra e integridad del inventario
 
@@ -73,7 +83,7 @@ Las imágenes muestran registros originales de ejecución. Se distinguen fecha d
 
 El primer producto tenía existencias para una unidad; el segundo solicitó trece frente a doce disponibles. El flujo revisado procesa las líneas en orden. La comparación persistida es consistente con reversión de la operación completa; no se capturó una traza del estado intermedio dentro de la transacción.
 
-## Anexo E-2. CM-04 en vulnerable
+### Anexo E-2. CM-04 en vulnerable
 
 Condición comprobada
 
@@ -83,14 +93,14 @@ Al enviar un precio de un centavo para el producto 1, el pedido y su detalle se 
 
 | Elemento | Evaluación |
 |---|---|
-| Criterio | CTRL-COD-02: precio obtenido del dato autorizado del servidor; correspondencia con total y detalle del pedido |
+| Criterio | PL-06 C-05 (CTRL-COD-02; OWASP ASVS 5.0.0 v5.0.0-2.2.2 y 8.2.3): precio obtenido del dato autorizado del servidor; correspondencia con total y detalle del pedido |
 | Causa corroborada | La rama vulnerable toma price_cents del cliente. La condición es intencional en el diseño del laboratorio |
 | Efecto observado | Pedido y línea infravalorados en 6 499 centavos, con salida de una unidad de inventario; importes ficticios |
 | Riesgo potencial | Registro de ventas por debajo del precio autorizado en un entorno equivalente. No se demuestra pérdida o pago real |
 
-Observación DAT02-O1 para revisión, vinculada con CM-04 y LC-COD-03. No se emite hallazgo firmado ni se duplica su causa entre dominios.
+Observación DAT02-O1 corroborada en persistencia y consolidada bajo el hallazgo validado H-009 (origen principal LC-COD-03, riesgo R04 con valoración 4 × 3 = 12 Alto en LR-03), evitando duplicar causas entre dominios.
 
-## Anexo E-3. Contraste en corregido
+### Anexo E-3. Contraste en corregido
 
 Se repitió el caso sobre la copia equivalente del modo corregido: mismo producto, cantidad y precio recibido de un centavo. La aplicación conservó el precio autorizado y registró el pedido y su detalle por Bs 65,00.
 
@@ -106,7 +116,7 @@ Se repitió el caso sobre la copia equivalente del modo corregido: mismo product
 
 El control preexistente del modo corregido funcionó en el caso seleccionado. El auditor no aplicó una corrección de código. Se recomienda conservar el cálculo a partir del catálogo y las verificaciones de cantidades y transacción, documentando conjuntamente con COD la condición y su contraste.
 
-## Anexo E-4. Saldo y movimiento válido
+### Anexo E-4. Saldo y movimiento válido
 
 La recarga incrementó el saldo y generó un movimiento. El paso posterior aplicó la tarifa autorizada y persistió un paso con su débito. Los resultados equivalentes se verificaron en ambos modos.
 
@@ -116,7 +126,7 @@ La recarga incrementó el saldo y generó un movimiento. El paso posterior aplic
 
 Consultas de saldo, ledger y correspondencia de pasos en los registros B01 y B02 y en los estados inicial y final de VíaPass.
 
-## Anexo E-5. Operaciones rechazadas
+### Anexo E-5. Operaciones rechazadas
 
 Se conservaron las respuestas y el estado anterior y posterior. La recarga negativa devolvió 400. El paso con saldo inferior a la tarifa devolvió 409. Ninguno generó movimientos o cambios en los datos seleccionados.
 
@@ -126,7 +136,7 @@ Se conservaron las respuestas y el estado anterior y posterior. La recarga negat
 
 Límite del caso B05: el rechazo ocurre antes del débito efectivo. No se forzó una falla interna entre el descuento y la inserción del movimiento. La conclusión de ausencia de efectos parciales se limita a los casos ejecutados.
 
-## Anexo E-6. Conciliación de saldos
+### Anexo E-6. Conciliación de saldos
 
 La consulta agrupa movimientos por titular y calcula la diferencia entre el saldo registrado y la suma del ledger. En la copia final corregida todas las cuentas muestran diferencia cero. El modo vulnerable obtuvo la misma conciliación para los eventos distintos usados aquí.
 
@@ -142,7 +152,7 @@ La consulta agrupa movimientos por titular y calcula la diferencia entre el sald
 
 El saldo inicial incorpora un ajuste de apertura sintético de -1 700 centavos: 15 000 - 800 - 1 700 = 12 500. El ajuste está identificado en el seed y no se trata automáticamente como anomalía. Los cuarenta pasos preparatorios, veinte por modo, usaron identificadores distintos.
 
-## Registro de evidencia original
+### Registro de evidencia original
 
 Formato de la plantilla inicial: código, descripción, archivo identificado y SHA-256. Las huellas en dos líneas se concatenan. El registro CSV conserva además sistema, modo, fecha, autor, custodia y revisión.
 
@@ -170,7 +180,7 @@ Formato de la plantilla inicial: código, descripción, archivo identificado y S
 
 Lote 2026-12-07T17-17-22-173Z. Los originales permanecen fuera de Git y no se sustituyen al emitir el documento.
 
-## Registro de evidencia original (continuación)
+### Registro de evidencia original (continuación)
 
 Formato de la plantilla inicial: código, descripción, archivo identificado y SHA-256. Las huellas en dos líneas se concatenan. El registro CSV conserva además sistema, modo, fecha, autor, custodia y revisión.
 
@@ -197,7 +207,7 @@ Formato de la plantilla inicial: código, descripción, archivo identificado y S
 
 Lote 2026-12-07T17-17-22-173Z. Los originales permanecen fuera de Git y no se sustituyen al emitir el documento.
 
-## Índice de capturas y custodia
+### Índice de capturas y custodia
 
 Las nueve imágenes muestran los registros originales en el navegador, con selección del campo de interés y sin alteración del contenido. Se conservan por separado fecha de prueba, fecha de captura y huellas de fuente e imagen.
 
@@ -249,17 +259,17 @@ SHA-256 PNG: 2f49a21e3bad895d8b55a8247865d294ff0ff285198f46c821c0dc0d15d995b9
 SHA-256 del manifiesto original:
 019874d50f27a678e215459df1f7d76dc2d33dccec4cd974d55c9884a87d0bfc
 
-La evidencia técnica se conserva bajo custodia local del equipo. El expediente incorpora el registro de capturas, la matriz y los originales. Las imágenes no acreditan nuevas ejecuciones; el papel se mantiene pendiente de revisión.
+La evidencia técnica (EV-DAT-02-001 a EV-DAT-02-037 y capturas CAP-DAT02-01 a CAP-DAT02-09 y CAP-REAL-DAT02) se conserva bajo custodia local y queda trazada conforme a PL-09 por lote UTC, archivo fuente y huella SHA-256 en el índice de evidencias del dominio DAT. Las imágenes complementan y no sustituyen los registros originales.
 
-## Anexo F. Capturas de pantalla completa de reproducción en vivo
+### Anexo F. Capturas de pantalla completa de reproducción en vivo
 
-Para complementar los recortes de los registros originales, el 7 de diciembre de 2026 (de 14:59 a 15:06, America/La_Paz) se repitió el procedimiento de LC-DAT-02 en un entorno aislado y se capturó la pantalla completa, con la barra de dirección del navegador o la consola y la hora del sistema visibles. Es una ejecución nueva sobre una copia aislada de las bases sintéticas, en loopback: no sustituye ni se atribuye a la evidencia original citada en este papel. Las imágenes no fueron retocadas. La URL o el comando, la hora y la huella de cada captura constan en el registro de capturas del índice de evidencias; el procedimiento se conserva en los scripts del repositorio técnico ketanolab-apps. Revisión independiente pendiente.
+Para complementar los recortes de los registros originales, el 7 de diciembre de 2026 (de 14:59 a 15:06, America/La_Paz) se repitió el procedimiento de LC-DAT-02 en un entorno aislado y se capturó la pantalla completa, con la barra de dirección del navegador o la consola y la hora del sistema visibles. Es una ejecución nueva sobre una copia aislada de las bases sintéticas, en loopback: no sustituye ni se atribuye a la evidencia original citada en este papel. Las imágenes no fueron retocadas. La URL o el comando, la hora y la huella de cada captura constan en el registro de capturas del índice de evidencias; el procedimiento se conserva en los scripts del repositorio técnico ketanolab-apps.
 
 ![CAP-REAL-DAT02-CM04-vulnerable. Chiqui Market vulnerable, CM-04: tras enviar price_cents=1 para el producto 1, "Mis pedidos" muestra el pedido #1003 por Bs 0,01. Ventana: Edge 127.0.0.1:8081; http://127.0.0.1:8081/?pedidos=vulnerable#pedidos. Hora local visible: 14:59 del 7/12/2026. SHA-256 de la imagen: 35c7449b021423a249134ec6f1e5717c45b982a29dafed37628f02fa35758eaf](evidencias/capturas/CAP-REAL-DAT02-CM04-vulnerable.png)
 
 ![CAP-REAL-DAT02-CM04-secure. Chiqui Market corregido, CM-04: con el mismo envío (price_cents=1) el pedido #1003 se registra por Bs 65,00, el precio del servidor. Ventana: Edge 127.0.0.1:8181; http://127.0.0.1:8181/?pedidos=secure#pedidos. Hora local visible: 15:00 del 7/12/2026. SHA-256 de la imagen: cd4a290d3f995b4e5799b50500fa63ddba4344e1b1fc73699d50b799b0b80a21](evidencias/capturas/CAP-REAL-DAT02-CM04-secure.png)
 
-## Evaluación y conclusión
+## 7. Análisis y conclusión por objeto
 
 En los casos seleccionados, las compras válidas persistieron completas, las cantidades inválidas se rechazaron y el pedido con falta de existencias en su segunda línea no dejó cambios parciales. Las recargas y pasos válidos generaron el saldo y movimiento esperados. Los rechazos de recarga y saldo insuficiente conservaron el estado lógico seleccionado.
 
@@ -271,23 +281,20 @@ La muestra es dirigida y secuencial: no acredita concurrencia, recuperación ant
 
 Se verificó conservación de diecisiete archivos de código o documentación de referencia y de las cuatro bases originales. Las operaciones quedaron únicamente en copias de auditoría. El commit es 93a673361d3a254faffdac4c8fd3999271635414; los cambios previos del árbol se identifican en el baseline. Esta actividad no modificó el código auditado.
 
-## Revisión
+## 8. Revisión y resolución
 
-| Responsabilidad | Estado |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
+|---|---|---|---|---|---|
+| José Luis Gutiérrez Morales | 08/12/2026 | Revisión documental cruzada del dominio DAT | Homologar códigos de controles con PL-06, justificar valoración de R06 y complementar trazabilidad de evidencias | Observaciones subsanadas en secciones 1, 2, 5 y 6 (criterios C-05 y C-09 de PL-06, normas LP-07, cruce con H-009/LC-COD-03 y trazabilidad PL-09 al índice DAT); visto bueno confirmado | Revisado |
+
+### Validación y aceptación
+
+| Campo | Registro |
 |---|---|
 | Elaboración técnica asistida | Codex, 7 de diciembre de 2026 |
-| Validación del responsable | Jhamil Calixto Mamani Quea, pendiente |
-| Revisión independiente | José Luis Gutiérrez Morales, pendiente |
-| Hallazgo firmado / aceptación | No emitido; no se atribuye aceptación del destinatario |
+| Validación del responsable | Jhamil Calixto Mamani Quea, confirmada el 08/12/2026 |
+| Hallazgo relacionado / aceptación | Causa CM-04 consolidada en H-009 (LR-03); no se atribuye aceptación del destinatario |
 
-Firmas de validación y revisión
+## 9. Registro de esfuerzo
 
-___________________________________
-
-Jhamil Calixto Mamani Quea. Responsable DAT. Fecha: __________________
-
-___________________________________
-
-José Luis Gutiérrez Morales. Revisor independiente. Fecha: __________________
-
-
+Las fechas y duraciones de las ejecuciones constan en los registros técnicos de esta cédula.
