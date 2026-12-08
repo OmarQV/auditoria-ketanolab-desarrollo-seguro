@@ -4,12 +4,14 @@
 
 | Referencia | Función en el examen |
 |---|---|
-| ISO 19011:2026 | Principios y orientación para organizar, realizar y comunicar auditorías de sistemas de gestión |
-| ISO/IEC 27001:2022 | Marco de gestión de riesgos y seguridad de la información |
-| ISO/IEC 27002:2022 | Selección y descripción de controles de seguridad |
-| OWASP ASVS 5.0.0 | Requisitos verificables de seguridad de aplicaciones web |
+| ISO 19011:2018 (alineada con ed. 2026) | Principios y orientación para organizar, realizar, documentar, informar y dar seguimiento a auditorías |
+| ISO/IEC 27001:2022 | Marco de gestión de riesgos y seguridad de la información (Anexo A 8.25 a 8.33) |
+| ISO/IEC 27002:2022 | Selección y descripción de controles técnicos y organizativos de seguridad |
+| OWASP ASVS 5.0.0 y Top 10:2025 | Requisitos verificables y categorías de riesgo en seguridad de aplicaciones web y APIs |
+| NIST SP 800-218 (SSDF v1.1) | Prácticas de desarrollo seguro, revisión de código, pruebas y respuesta a vulnerabilidades |
+| Marcos de riesgo y gobierno de apoyo | ISO/IEC 27005:2022 e ISO 31000:2018 (valoración de riesgos); COBIT 2019 y COSO 2013 (gobierno y control interno) |
 | Reglas funcionales del laboratorio | Precio y tarifa del servidor, pertenencia, integridad y unicidad del evento de paso |
-| Documentación registral | Identificación de entidad, objeto y relación formal del encargo |
+| Documentación registral y contexto legal | Identificación de entidad (SIAT/SEPREC) y contexto boliviano aplicable (CPE, Ley 164, D.S. 1793, Ley 1322 y D.S. 24582) |
 
 ## Controles relacionados con el alcance
 
@@ -26,6 +28,6 @@ El examen selecciona controles pertinentes para los objetos definidos. La relaci
 
 ## Fuentes de consulta
 
-ISO: ISO/IEC 27001:2022; ISO/IEC 27002:2022; ISO 19011:2026. Catálogo oficial de la Organización Internacional de Normalización. OWASP Foundation: Application Security Verification Standard, edición 5.0.0.
+ISO: ISO/IEC 27001:2022; ISO/IEC 27002:2022; ISO/IEC 27003:2017; ISO/IEC 27005:2022; ISO 31000:2018; ISO 19011:2018 (con referencia a la edición 2026 del catálogo oficial). OWASP Foundation: Application Security Verification Standard 5.0.0, Top 10:2025 y MASVS. NIST: Special Publication 800-218 (SSDF v1.1). ISACA y COSO: COBIT 2019 y Control Interno — Marco Integrado 2013.
 
 Las copias institucionales conservan su fecha y alcance documental. Las obligaciones legales y contractuales se relacionan con la actividad concreta que se examine; no se trasladan al caso las regulaciones farmacéuticas del modelo MediPlus.

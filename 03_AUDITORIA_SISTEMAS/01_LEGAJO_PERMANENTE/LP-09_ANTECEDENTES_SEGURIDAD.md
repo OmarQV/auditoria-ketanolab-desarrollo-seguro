@@ -20,4 +20,4 @@ El material anterior del catálogo de liberaciones constituye otro modelo de eje
 
 Conocer reúne la información institucional y técnica. Planificar delimita riesgos, controles, procedimientos y responsabilidades. Ejecutar produce evidencia y conclusiones. Informar consolida hallazgos y acciones. El seguimiento verifica las correcciones acordadas.
 
-La presente preparación comprende los dos primeros legajos. Los resultados de la auditoría y la respuesta de la entidad se incorporan cuando se produzcan y se revisen.
+El cartapacio integra los cuatro legajos del encargo (permanente, planificación, corriente y resumen) con resultados revisados por el equipo auditor. La respuesta y aceptación formal de la entidad destinataria se incorporan cuando se reciban efectivamente.

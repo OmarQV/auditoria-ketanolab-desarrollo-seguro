@@ -4,7 +4,7 @@ Corte documental: 07/12/2026. La planificación utiliza el baseline 93a6733 del 
 
 | Fuente primaria | Uso en este encargo |
 |---|---|
-| [ISO 19011:2026](https://www.iso.org/standard/19011) y [comunicación del comité ISO](https://committee.iso.org/sites/tc176/home/news/content-left-area/news-and-updates/iso-19011-2026-released.html) | Orientación metodológica para organizar, realizar y comunicar auditorías |
+| [ISO 19011:2018 y edición 2026](https://www.iso.org/standard/19011) y [comunicación del comité ISO](https://committee.iso.org/sites/tc176/home/news/content-left-area/news-and-updates/iso-19011-2026-released.html) | Orientación metodológica para organizar, realizar, informar y dar seguimiento a auditorías |
 | [ISO/IEC 27001:2022](https://www.iso.org/standard/27001) y [27002:2022](https://www.iso.org/standard/75652.html) | Gestión de riesgos y selección de controles pertinentes |
 | [OWASP ASVS 5.0.0](https://asvs.owasp.org/) y [publicaciones oficiales](https://github.com/OWASP/ASVS/releases) | Requisitos verificables de seguridad de aplicaciones |
 | [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final) | Prácticas de desarrollo y mantenimiento seguro |
