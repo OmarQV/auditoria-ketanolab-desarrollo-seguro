@@ -19,7 +19,7 @@
 
 ## Relación con las referencias
 
-Las materias de autenticación, autorización, entradas, salidas y lógica de negocio se contrastan con requisitos seleccionados de OWASP ASVS 5.0.0. La gestión de acceso, configuración, respaldo, cambios, pruebas y documentación se relaciona con los controles pertinentes de ISO/IEC 27002:2022. El marco metodológico se identifica en LP-07.
+Las materias de autenticación, autorización, entradas, salidas y lógica de negocio se contrastan con requisitos seleccionados de OWASP ASVS 5.0.0 y prácticas de NIST SP 800-218 (SSDF v1.1). La gestión de acceso, configuración, respaldo, cambios, pruebas y documentación se relaciona con los controles pertinentes de ISO/IEC 27001:2022 e ISO/IEC 27002:2022, siguiendo las directrices metodológicas de ISO 19011. El marco completo se identifica en LP-07.
 
 ## Registro de evaluación
 

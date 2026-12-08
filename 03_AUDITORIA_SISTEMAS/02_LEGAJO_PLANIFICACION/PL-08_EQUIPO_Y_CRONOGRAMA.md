@@ -8,7 +8,7 @@
 | José Luis Quispe Vargas | COD | 36 |
 | Amílcar Quispe Santos | SUM | 32 |
 | Jhamil Calixto Mamani Quea | DAT | 32 |
-| Alex David Tola Julián | INF | 32 |
+| Alex David Tola Julian | INF | 32 |
 | José Luis Gutiérrez Morales | GOB | 28 |
 
 Total: 190 horas previstas de equipo. La construcción del laboratorio no forma parte de este presupuesto de auditoría. El registro de tiempo efectivo se realiza durante el trabajo.

@@ -3,7 +3,7 @@
 Los treinta procedimientos se aplican sobre los objetos y muestras definidos en PL-03 y los criterios de PL-06. Cada resultado se documenta en su papel, con versión, evidencia, conclusión y revisión.
 
 ## Programa ACC: Identidades y accesos
-Responsable: Omar Quispe Vargas. Revisor: Alex David Tola Julián.
+Responsable: Omar Quispe Vargas. Revisor: Alex David Tola Julian.
 
 | Papel | Procedimiento y criterio | Evidencia |
 |---|---|---|
@@ -47,7 +47,7 @@ Responsable: Jhamil Calixto Mamani Quea. Revisor: José Luis Gutiérrez Morales.
 | LC-DAT-05 | **Restauración y aceptación.** A y B; C-09. Restaurar en destino de práctica con procesos detenidos; comprobar datos y operaciones; medir tiempo y diferencias. | Prueba cronometrada, comparación y conclusión. |
 
 ## Programa INF: Infraestructura y configuración
-Responsable: Alex David Tola Julián. Revisor: Omar Quispe Vargas.
+Responsable: Alex David Tola Julian. Revisor: Omar Quispe Vargas.
 
 | Papel | Procedimiento y criterio | Evidencia |
 |---|---|---|
