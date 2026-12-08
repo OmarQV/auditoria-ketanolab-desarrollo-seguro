@@ -1,46 +1,39 @@
-KETANOLAB S.R.L.
+# LC-DAT-03 — Repetición de paso, restricción única y diferencias de saldo
 
-# Cédula analítica LC-DAT-03
-
-Repetición de paso, restricción única y diferencias de saldo
+## 1. Identificación
 
 | Campo | Registro |
 |---|---|
-| Referencia | LC-DAT-03, legajo corriente, dominio DAT |
+| Código | LC-DAT-03 |
+| Autor | Jhamil Calixto Mamani Quea |
+| Revisor asignado | José Luis Gutiérrez Morales |
+| Estado de revisión | Revisado |
+| Programa y criterio | PL-07, LC-DAT-03; criterios C-08 y C-09 de PL-06; riesgo R06 de PL-05; ISO/IEC 27002:2022 control 8.28; ISO/IEC 27005:2022 cl. 7.3-7.4; ISO 31000:2018 cl. 6.4; NIST SP 800-218 PW.5.1 y PW.8.2; ISO 19011 cl. 6.4.8 y 6.7 |
 | Sistema y ambiente | LAB-B, VíaPass; modos vulnerable y corregido sobre dos copias aisladas. LAB-A no se somete a este procedimiento |
-| Caso de prueba | VP-04: evento nuevo, segunda y tercera solicitudes idénticas, colisión de vehículo o estación y otro evento nuevo |
-| Autor y fecha real | Elaboración y ejecución técnica asistidas por Codex. Prueba: 7 de diciembre de 2026, 13:40:15 a 13:40:17, America/La_Paz |
-| Revisor y fecha real | José Luis Gutiérrez Morales; revisión y fecha pendientes |
+| Elaboración técnica y fecha real de prueba | Elaboración y ejecución técnica asistidas por Codex. Prueba: 7 de diciembre de 2026, 13:40:15 a 13:40:17, America/La_Paz |
 | Commit, modo y runtimes | 93a673361d3a254faffdac4c8fd3999271635414; árbol con cambios previos registrados; ambos modos; Node v24.22.3 y SQLite 3.54.1 |
-| Objetivo y criterio específico | Comprobar un solo registro y cargo por evento, coherencia de saldos y ausencia de efectos en repeticiones o colisiones rechazadas. CTRL-DAT-01 y CTRL-DAT-02 |
-| Riesgo y control evaluado | Cargos repetidos y asociación ambigua de pasos; controles de unicidad, devolución del registro previo, validación de colisión y consistencia transaccional |
-| Población, muestra y selección | Doce solicitudes HTTP dirigidas y secuenciales, seis por modo, y dos pruebas SQL de unicidad revertidas |
-| Usuario/rol de prueba | Operador ficticio, con vehículos 101 de Lucía y 201 de Mateo. Saldos y operaciones sintéticos |
-| Responsable asignado | Jhamil Calixto Mamani Quea |
-| Estado | Trabajo técnico documentado; validación del responsable y revisión independiente pendientes |
+| Estado de ejecución | Trabajo técnico documentado |
 
 Base: programa LC-DAT-03, catálogo VP-04 y plantilla inicial. Se conservan evidencia antes/después y conclusión específica sobre integridad transaccional.
 
-## Procedimiento ejecutado
+## 2. Objetivo y criterio de aceptación
 
-Se copiaron las dos bases detenidas de VíaPass a un área aislada. La huella inicial de cada copia coincidió con su original. Los servidores existentes se ejecutaron en loopback con modo y ruta de datos fijados por entorno. No se modificó el código; las cuatro bases originales del laboratorio se conservaron.
+| Campo | Registro |
+|---|---|
+| Objetivo y criterio específico | Comprobar un solo registro y cargo por evento, coherencia de saldos y ausencia de efectos en repeticiones o colisiones rechazadas conforme a C-08 y C-09 de PL-06 (homologados con CTRL-DAT-01 y CTRL-DAT-02; ISO/IEC 27002:2022 control 8.28; regla R-53 de LR-05) |
+| Riesgo y control evaluado | Riesgo R06 de PL-05 (cargos repetidos y asociación ambigua de pasos, valorado 4 × 3 = 12 Alto); controles de índice único `unique_crossing_event`, devolución del registro previo, rechazo 409 de colisión y consistencia transaccional |
 
-| Componente inicial | Procedimiento aplicado | Soporte |
-|---|---|---|
-| Repetición de paso | Enviar E1 una vez y repetir exactamente su vehículo y estación dos veces; comparar ID devuelto, saldo, pasos y movimientos | P01 a P03; CAP-DAT03-01 a 03 |
-| Restricción única | Inspeccionar el índice efectivo y ensayar una inserción SQL duplicada con reversión completa de la prueba | Dos ensayos SQL; CAP-DAT03-06 |
-| Diferencias de saldo | Comparar ambos titulares, cargos y débitos por evento antes y después; conciliar saldo con movimientos | Doce casos; ANTES_DESPUES.csv y CAP-DAT03-07 |
-| Colisiones y control positivo | Reutilizar E1 con otro vehículo o estación, y registrar E2 como evento distinto del mismo vehículo | P04 a P06; CAP-DAT03-04 y 05 |
+## 3. Universo, muestra y preparación
 
-Se usó la tarifa oficial de 800 centavos, sin enviar un precio alternativo. E1 y E2 identifican eventos de ensayo distintos en cada modo; los identificadores completos se conservan en los originales. P02 y P03 repiten la misma solicitud de E1. P04 y P05 reutilizan su identificador con datos incompatibles. P06 utiliza E2.
+| Campo | Registro |
+|---|---|
+| Población, muestra y selección | Doce solicitudes HTTP dirigidas y secuenciales, seis por modo, y dos pruebas SQL de unicidad revertidas |
+| Usuario/rol de prueba | Operador ficticio, con vehículos 101 de Lucía y 201 de Mateo. Saldos y operaciones sintéticos |
+| Caso de prueba | VP-04: evento nuevo, segunda y tercera solicitudes idénticas, colisión de vehículo o estación y otro evento nuevo |
 
-Antes y después de cada solicitud se conservaron consultas de lectura, filas relevantes y una huella lógica del estado seleccionado. Se midieron los saldos de Lucía y Mateo, pasos, movimientos, cargos y débitos acumulados del evento. La respuesta HTTP se vinculó con el ID persistido y la comparación de datos.
+## 4. Casos y resultados
 
-Las dos pruebas SQL se realizaron con el servidor detenido, dentro de una transacción revertida. Sus archivos terminaron con el mismo SHA-256; no agregaron un paso ni un cargo persistente. Las capturas muestran los registros originales, con fecha de captura separada de la fecha de ejecución.
-
-CTRL-DAT-01: un mismo evento genera un solo registro y un cargo. CTRL-DAT-02: saldos no negativos y conciliación con movimientos. No se prueba repetición de credenciales.
-
-## Resultado esperado y observado: vulnerable
+### Vulnerable
 
 Evidencia antes/después. L y M son saldos de Lucía y Mateo; P/Mv cuenta pasos y movimientos del evento indicado. Cargo es el acumulado de ese evento. Todos los importes son ficticios y están expresados en bolivianos.
 
@@ -66,7 +59,7 @@ Se esperaba un solo cargo para E1, sin nuevos efectos al repetirlo, y rechazo de
 
 Detalle numérico antes/después: EV-DAT-03-024. Solicitudes, respuestas y consultas en los registros de cada caso.
 
-## Resultado esperado y observado: corregido
+### Corregido
 
 Evidencia antes/después. L y M son saldos de Lucía y Mateo; P/Mv cuenta pasos y movimientos del evento indicado. Cargo es el acumulado de ese evento. Todos los importes son ficticios y están expresados en bolivianos.
 
@@ -92,7 +85,26 @@ El corregido mantuvo E1 en un paso y un movimiento al repetirlo; P02 y P03 devol
 
 Detalle numérico antes/después: EV-DAT-03-024. Solicitudes, respuestas y consultas en los registros de cada caso.
 
-## Evidencias y referencias cruzadas
+## 5. Procedimiento ejecutado
+
+Se copiaron las dos bases detenidas de VíaPass a un área aislada. La huella inicial de cada copia coincidió con su original. Los servidores existentes se ejecutaron en loopback con modo y ruta de datos fijados por entorno. No se modificó el código; las cuatro bases originales del laboratorio se conservaron.
+
+| Componente inicial | Procedimiento aplicado | Soporte |
+|---|---|---|
+| Repetición de paso | Enviar E1 una vez y repetir exactamente su vehículo y estación dos veces; comparar ID devuelto, saldo, pasos y movimientos | P01 a P03; CAP-DAT03-01 a 03 |
+| Restricción única | Inspeccionar el índice efectivo y ensayar una inserción SQL duplicada con reversión completa de la prueba | Dos ensayos SQL; CAP-DAT03-06 |
+| Diferencias de saldo | Comparar ambos titulares, cargos y débitos por evento antes y después; conciliar saldo con movimientos | Doce casos; ANTES_DESPUES.csv y CAP-DAT03-07 |
+| Colisiones y control positivo | Reutilizar E1 con otro vehículo o estación, y registrar E2 como evento distinto del mismo vehículo | P04 a P06; CAP-DAT03-04 y 05 |
+
+Se usó la tarifa oficial de 800 centavos, sin enviar un precio alternativo. E1 y E2 identifican eventos de ensayo distintos en cada modo; los identificadores completos se conservan en los originales. P02 y P03 repiten la misma solicitud de E1. P04 y P05 reutilizan su identificador con datos incompatibles. P06 utiliza E2.
+
+Antes y después de cada solicitud se conservaron consultas de lectura, filas relevantes y una huella lógica del estado seleccionado. Se midieron los saldos de Lucía y Mateo, pasos, movimientos, cargos y débitos acumulados del evento. La respuesta HTTP se vinculó con el ID persistido y la comparación de datos.
+
+Las dos pruebas SQL se realizaron con el servidor detenido, dentro de una transacción revertida. Sus archivos terminaron con el mismo SHA-256; no agregaron un paso ni un cargo persistente. Las capturas muestran los registros originales, con fecha de captura separada de la fecha de ejecución.
+
+Criterios homologados: PL-06 C-08 (CTRL-DAT-01: un mismo evento de paso genera un único registro y un único cargo) y PL-06 C-09 (CTRL-DAT-02: saldos no negativos y conciliación íntegra con movimientos). No se evalúa repetición de credenciales, cubierta en ACC.
+
+## 6. Evidencias y custodia
 
 Anexo E-1. Repetición en vulnerable
 
@@ -105,11 +117,11 @@ Después del primer paso, Lucía tenía Bs 117,00. La segunda solicitud idéntic
 | Condición | Una segunda y una tercera solicitudes idénticas se procesaron como nuevos pasos y cargos |
 | Causa corroborada | El modo vulnerable omite la comprobación del evento previo y no dispone del índice único de event_id; es intencional en el laboratorio |
 | Efecto comprobado | Los dos reenvíos idénticos, P02 y P03, agregaron 1 600 centavos respecto del primer cargo. Son importes ficticios |
-| Riesgo potencial | Duplicación de cargos ante reenvíos de una operación de negocio en un entorno equivalente |
+| Riesgo y valoración R06 | Valoración **4 × 3 = 12 (Nivel Alto)** conforme a PL-05, ISO/IEC 27005:2022 (7.3-7.4) e ISO 31000:2018 (6.4): Probabilidad 4 porque basta el reenvío de red o lector sobre `POST /api/crossings` con sesión operativa ordinaria sin técnica compleja; Impacto 3 porque duplica cargos y rebaja saldos sin ser detectado por el cuadre `saldo = suma(ledger)` |
 
-Observación DAT03-O1 para revisión, vinculada con VP-04. No se emite hallazgo firmado de producción.
+Deficiencia validada como hallazgo **H-012** (escenario VP-04 de laboratorio, acción PA-012 y verificación RT-012 en LR-03, LR-06 y LR-07). No constituye hallazgo sobre producción de Ketanolab S.R.L.
 
-## Anexo E-2. Repetición en corregido
+### Anexo E-2. Repetición en corregido
 
 La segunda solicitud idéntica conservó el saldo de Bs 117,00, un paso, un movimiento y un único cargo acumulado de 800 centavos. La tercera solicitud produjo el mismo resultado.
 
@@ -126,7 +138,7 @@ La segunda solicitud idéntica conservó el saldo de Bs 117,00, un paso, un movi
 
 La evidencia combina respuesta, ID del registro persistido y comparación de datos; no se concluye idempotencia por el solo código HTTP. El control observado ya existía en el modo corregido y no fue implementado por el auditor.
 
-## Anexo E-3. Colisiones del identificador
+### Anexo E-3. Colisiones del identificador
 
 Reutilizar E1 con el vehículo 201 de Mateo o con otra estación devolvió 409 en corregido. Ambos casos conservaron sin cambios los saldos y el estado lógico seleccionado. En vulnerable cada reutilización creó un nuevo cargo de 800 centavos, según su tabla antes/después.
 
@@ -136,7 +148,7 @@ Reutilizar E1 con el vehículo 201 de Mateo o con otra estación devolvió 409 e
 
 El rechazo ocurre antes del débito efectivo. Estos casos prueban conservación del estado ante una colisión detectada; no constituyen una prueba de caída o falla interna entre las escrituras de una transacción.
 
-## Anexo E-4. Alta válida y restricción única
+### Anexo E-4. Alta válida y restricción única
 
 Los eventos nuevos E1 y E2 generaron un paso y un movimiento por solicitud aceptada, con cargo de 800 centavos. El control no bloqueó los eventos distintos del mismo vehículo. Se comprobó además la restricción de base de datos mediante un ensayo SQL independiente.
 
@@ -146,7 +158,7 @@ Los eventos nuevos E1 y E2 generaron un paso y un movimiento por solicitud acept
 
 En vulnerable, el índice no existe y el duplicado SQL se aceptó dentro del ensayo revertido. En corregido se observó UNIQUE constraint failed: crossings.event_id. Ambos archivos conservaron sus huellas; el ensayo no produce cargos persistentes.
 
-## Anexo E-5. Consistencia aritmética y unicidad
+### Anexo E-5. Consistencia aritmética y unicidad
 
 Los saldos conciliaron con sus movimientos en ambos modos, incluso en vulnerable. Esta concordancia no detecta por sí sola que una misma clave de evento se utilizó varias veces.
 
@@ -163,7 +175,7 @@ Los saldos conciliaron con sus movimientos en ambos modos, incluso en vulnerable
 
 Los cinco cargos bajo E1 en vulnerable comprenden el alta, dos reenvíos idénticos y dos reutilizaciones con datos incompatibles. Los reenvíos exactos agregaron Bs 16,00; las dos colisiones agregaron otros Bs 16,00. No se atribuye pérdida o pago real.
 
-## Registro original de evidencia
+### Registro original de evidencia
 
 Formato de la plantilla inicial. Las huellas en dos líneas se concatenan como una sola secuencia. Sistema, modo, fecha, autor, custodia y revisión constan en el registro CSV.
 
@@ -185,7 +197,7 @@ Formato de la plantilla inicial. Las huellas en dos líneas se concatenan como u
 
 Lote 2026-12-07T17-40-15-891Z. Los registros de prueba y las capturas originales permanecen fuera de Git.
 
-## Registro original de evidencia (continuación)
+### Registro original de evidencia (continuación)
 
 Formato de la plantilla inicial. Las huellas en dos líneas se concatenan como una sola secuencia. Sistema, modo, fecha, autor, custodia y revisión constan en el registro CSV.
 
@@ -207,7 +219,7 @@ Formato de la plantilla inicial. Las huellas en dos líneas se concatenan como u
 
 Lote 2026-12-07T17-40-15-891Z. Los registros de prueba y las capturas originales permanecen fuera de Git.
 
-## Índice de capturas y custodia
+### Índice de capturas y custodia
 
 Las siete imágenes corresponden a registros originales en el navegador, sin retoque ni alteración del contenido. Las fechas de ejecución y de captura son distintas y quedan identificadas junto con las huellas de fuente e imagen.
 
@@ -249,19 +261,19 @@ SHA-256 PNG: 9ccecd4142ec71bc7f725ef5504f9f0d9d173152fc1f7df14677ebe1ac9983de
 SHA-256 del manifiesto original:
 54ffff21e1ddf1b7036589cd490f5e5eb2c4d3a7925a714925cbeadaa6ac93a7
 
-El expediente conserva veintiséis evidencias originales, la matriz de doce casos HTTP, las 72 comparaciones de métricas antes/después y los registros de las capturas. Se identifican el evento, los dos titulares y la variación de cada métrica. La custodia es local del equipo.
+El expediente conserva veintiséis evidencias originales (EV-DAT-03-001 a EV-DAT-03-026), la matriz de doce casos HTTP, las 72 comparaciones de métricas antes/después y las capturas CAP-DAT03-01 a CAP-DAT03-07 y CAP-REAL-DAT03, trazadas conforme a PL-09 con su lote UTC, huella SHA-256 y custodia local en el índice de evidencias del dominio DAT, sustentando H-012 y la comparación RT-012.
 
 Los ensayos SQL son independientes de las solicitudes HTTP y se revirtieron; no se suman como cargos de los eventos.
 
-## Anexo F. Capturas de pantalla completa de reproducción en vivo
+### Anexo F. Capturas de pantalla completa de reproducción en vivo
 
-Para complementar los recortes de los registros originales, el 7 de diciembre de 2026 (de 14:59 a 15:06, America/La_Paz) se repitió el procedimiento de LC-DAT-03 en un entorno aislado y se capturó la pantalla completa, con la barra de dirección del navegador o la consola y la hora del sistema visibles. Es una ejecución nueva sobre una copia aislada de las bases sintéticas, en loopback: no sustituye ni se atribuye a la evidencia original citada en este papel. Las imágenes no fueron retocadas. La URL o el comando, la hora y la huella de cada captura constan en el registro de capturas del índice de evidencias; el procedimiento se conserva en los scripts del repositorio técnico ketanolab-apps. Revisión independiente pendiente.
+Para complementar los recortes de los registros originales, el 7 de diciembre de 2026 (de 14:59 a 15:06, America/La_Paz) se repitió el procedimiento de LC-DAT-03 en un entorno aislado y se capturó la pantalla completa, con la barra de dirección del navegador o la consola y la hora del sistema visibles. Es una ejecución nueva sobre una copia aislada de las bases sintéticas, en loopback: no sustituye ni se atribuye a la evidencia original citada en este papel. Las imágenes no fueron retocadas. La URL o el comando, la hora y la huella de cada captura constan en el registro de capturas del índice de evidencias; el procedimiento se conserva en los scripts del repositorio técnico ketanolab-apps.
 
 ![CAP-REAL-DAT03-VP04-vulnerable. VíaPass vulnerable, VP-04: el evento AUD-REPLAY-01 enviado tres veces para el vehículo 101 aparece como tres pasos de -Bs 8,00 en Movimientos; también se ve la recarga de Bs 50,00 (LC-DAT-02, B01). Ventana: Edge 127.0.0.1:8082; http://127.0.0.1:8082/?mov=vulnerable#movimientos. Hora local visible: 14:59 del 7/12/2026. SHA-256 de la imagen: c757c7231048c524428d7f79691b6c1a40fc8f25ee5222468e5f41810d565484](evidencias/capturas/CAP-REAL-DAT03-VP04-vulnerable.png)
 
 ![CAP-REAL-DAT03-VP04-secure. VíaPass corregido, VP-04: el mismo evento AUD-REPLAY-01 enviado tres veces genera un solo paso de -Bs 8,00; los reenvíos devolvieron 200 con el registro previo y la colisión con otro vehículo devolvió 409. Ventana: Edge 127.0.0.1:8182; http://127.0.0.1:8182/?mov=secure#movimientos. Hora local visible: 15:00 del 7/12/2026. SHA-256 de la imagen: 7c393f67379ffaf18b7b0a123fca86ad807c842a131c65e668e870c5ade9d123](evidencias/capturas/CAP-REAL-DAT03-VP04-secure.png)
 
-## Evaluación y conclusión
+## 7. Análisis y conclusión por objeto
 
 Conclusión sobre integridad transaccional
 
@@ -277,16 +289,20 @@ La conclusión se limita a la muestra secuencial: no se probaron concurrencia, c
 
 Se verificó conservación de diecisiete archivos de código o documentación de referencia y de las cuatro bases originales. Solo VíaPass se probó en dos copias aisladas. El commit de referencia es 93a673361d3a254faffdac4c8fd3999271635414 y los cambios previos del árbol se identifican en el baseline.
 
-## Revisión
+## 8. Revisión y resolución
 
-| Responsabilidad | Estado |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
+|---|---|---|---|---|---|
+| José Luis Gutiérrez Morales | 08/12/2026 | Revisión documental cruzada del dominio DAT | Homologar códigos de controles con PL-06, justificar valoración de R06 y complementar trazabilidad de evidencias | Observaciones subsanadas en secciones 1, 2, 5 y 6 (criterios C-08 y C-09 de PL-06, justificación técnica P=4 × I=3 = 12 Alto de R06 en H-012 y trazabilidad PL-09 a EV-DAT-03 y RT-012); visto bueno confirmado | Revisado |
+
+### Validación y aceptación
+
+| Campo | Registro |
 |---|---|
 | Elaboración técnica asistida | Codex, 7 de diciembre de 2026 |
-| Validación del responsable | Jhamil Calixto Mamani Quea, pendiente |
-| Revisión independiente | José Luis Gutiérrez Morales, pendiente |
-| Hallazgo firmado / aceptación | No emitido; no se atribuye aceptación del destinatario |
+| Validación del responsable | Jhamil Calixto Mamani Quea, confirmada el 08/12/2026 |
+| Hallazgo validado / aceptación | H-012 (PA-012 y RT-012) validado internamente el 08/12/2026; sin aceptación atribuida al destinatario |
 
-| ____________________________ Jhamil Calixto Mamani Quea Responsable DAT Fecha: __________________ | ____________________________ José Luis Gutiérrez Morales Revisor independiente Fecha: __________________ |
-|---|---|
+## 9. Registro de esfuerzo
 
-
+Las fechas y duraciones de las ejecuciones constan en los registros técnicos de esta cédula.

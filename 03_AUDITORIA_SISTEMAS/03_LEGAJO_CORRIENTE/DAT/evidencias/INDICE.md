@@ -14,4 +14,4 @@ Original o derivado: las imágenes `CAP-DATNN-nn` son recortes sin retoque de lo
 
 Verificación de huellas contra los originales: en ketanolab-apps, `npm run audit:dat-verify` (119 evidencias y 11 capturas). Procedimientos reproducibles: `npm run audit:dat01` a `audit:dat05`, en la rama `auditoria-dat-papeles` (PR 1 del fork del autor); no se ejecutan desde este repositorio documental.
 
-Estado: borradores técnicos con revisión independiente pendiente de José Luis Gutiérrez Morales. [Hallazgo propuesto DAT-H01](../../HALLAZGOS/DAT-H01_PROPUESTA.md) y [nueva prueba propuesta DAT-RT01](../../REPRUEBAS/DAT-RT01_PROPUESTA.md), sin correlativo H/RT asignado por Omar.
+Estado de las cédulas: revisión documental favorable con observaciones de José Luis Gutiérrez Morales. [Revisión en el PR n.º 1](https://github.com/OmarQV/auditoria-ketanolab-desarrollo-seguro/pull/1). [Hallazgo propuesto DAT-H01](../../HALLAZGOS/DAT-H01_PROPUESTA.md) y [nueva prueba propuesta DAT-RT01](../../REPRUEBAS/DAT-RT01_PROPUESTA.md), sin correlativo H/RT asignado por Omar.

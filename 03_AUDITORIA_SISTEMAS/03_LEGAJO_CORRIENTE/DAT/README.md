@@ -4,10 +4,14 @@ Responsable: **Jhamil Calixto Mamani Quea**. Revisor: **José Luis Gutiérrez Mo
 
 [Instrucciones individuales](../../../02_EQUIPO/04_JHAMIL_CALIXTO_MAMANI_QUEA.md) · [Guía de fase 3](../00_GUIA_FASE_3.md) · [PL-07](../../02_LEGAJO_PLANIFICACION/PL-07_PROGRAMAS.md)
 
-Crear al trabajar las cédulas `LC-DAT-01.md` a `LC-DAT-05.md` con la [plantilla común](../PLANTILLA_PAPEL_DE_TRABAJO.md). Documentar por separado sistema, modo, muestra, evidencia, conclusión y revisión. Las carpetas y asignaciones no acreditan ejecución.
+## Cédulas revisadas
 
-Guardar soportes publicables en `evidencias/` y registrar su índice con la [plantilla de evidencia](../PLANTILLA_INDICE_EVIDENCIAS.md). Los originales privados quedan en custodia restringida. Actualizar las cinco filas del dominio en el [control de ejecución](../CONTROL_EJECUCION.md) y entregar al revisor antes de marcar como revisado.
+| Referencia | Papel de trabajo |
+|---|---|
+| LC-DAT-01 | [Restricciones, relaciones y datos sintéticos de ambos esquemas](LC-DAT-01.md) |
+| LC-DAT-02 | [Inventario, saldos, total de pedido y movimiento transaccional](LC-DAT-02.md) |
+| LC-DAT-03 | [Repetición de paso, restricción única y diferencias de saldo](LC-DAT-03.md) |
+| LC-DAT-04 | [Copia consistente, integridad y hashes](LC-DAT-04.md) |
+| LC-DAT-05 | [Restauración aislada, conciliación y tiempo observado](LC-DAT-05.md) |
 
-## Estado del trabajo (7 de diciembre de 2026)
-
-Cédulas `LC-DAT-01` a `LC-DAT-05` ejecutadas en LAB-A y LAB-B, con Word y PDF carta generados desde sus fuentes Markdown (`python herramientas/generar_documentos.py --phase=LC`). Soportes en [evidencias](evidencias/INDICE.md); [revisión de cobertura](REVISION_COBERTURA.md) para el revisor. Pendiente: revisión independiente y asignación de correlativos H/RT.
+[Índice de evidencias](evidencias/INDICE.md) · [Control de ejecución](../CONTROL_EJECUCION.md) · [Índice de los 30 papeles](../INDICE_CEDULAS.md)
