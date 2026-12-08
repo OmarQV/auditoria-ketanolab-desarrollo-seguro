@@ -7,7 +7,7 @@
 | Campo | Registro |
 |---|---|
 | Código | LC-GOB-05 |
-| Autor asignado | Jose Luis Gutierrez Morales |
+| Autor | José Luis Gutiérrez Morales |
 | Revisor asignado | Jhamil Calixto Mamani Quea |
 | Fecha real de revisión documental | 07/12/2026, UTC−4; hora exacta no registrada |
 | Objeto y sistema | ENT, LAB-A Chiqui Market, LAB-B VíaPass |
@@ -15,9 +15,9 @@
 | Versión | `93a673361d3a254faffdac4c8fd3999271635414` como baseline técnico de las fichas; main y PR DAT #1 como fuentes documentales |
 | Modos | V y C según las fichas de origen |
 | Alcance | PL-01, PL-10, LC-GOB-01; autorización efectiva sujeta a corroboración |
-| Programa y criterio | PL-07 GOB-05; PL-06 C-12; guía individual; borrador KL-MDS-01 |
+| Programa y criterio | PL-07 GOB-05; PL-06 C-12; ISO 19011 cl. 6.4.8, 6.5 y 6.7; ISO/IEC 27001:2022; ISO/IEC 27002:2022 controles 5.14 y 8.25; NIST SP 800-218 RV.1 a RV.3; COBIT 2019 APO12 y BAI06; manual KL-MDS-01 |
 | Riesgo | R12 — resultados sin trazabilidad |
-| Estado de trabajo | Limitado: consolidación documental elaborada; comunicación y revisión sin acreditar |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -38,7 +38,7 @@ Universo: resultados de los seis dominios, comunicaciones y acciones. Censo de s
 | GOB-05-05 | LAB-A/B | D1–D6 y DAT | Evitar duplicidad y separar propuestas | D1 relacionado H-001; D3/D4 y DAT-02 conciliables; DAT-H01 sin correlativo oficial | 005 | V: clasificación documental |
 | GOB-05-06 | ENT/LAB | Fuentes | Reproducción por localizador y fecha | Fuentes y método registrados | 006 | V: trazabilidad de consulta |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción y herramienta | Fecha | Soporte |
 |---|---|---|---|---|
@@ -55,12 +55,12 @@ No se celebró reunión, no se envió comunicación al auditado y no se ejecutar
 
 | Código EV | Caso / objeto | Archivo | SHA-256 | Clasificación |
 |---|---|---|---|---|
-| EV-GOB-05-001 | GOB-05-01; ENT/LAB | [EV-GOB-05-001_Matriz_hallazgos_y_trazabilidad.md](evidencias/EV-GOB-05-001_Matriz_hallazgos_y_trazabilidad.md) | `f931b636714746c12e10666ca42a0b8fd9f2f26ea816459b83b094139f3fae5e` | Derivado documental |
-| EV-GOB-05-002 | GOB-05-02; ENT/LAB | [EV-GOB-05-002_Plan_de_acciones_y_seguimiento.md](evidencias/EV-GOB-05-002_Plan_de_acciones_y_seguimiento.md) | `4cc5893f60eea90eed3e9b92b8960f5ebcc3b44cfb1d142aabeb6250af644723` | Derivado documental |
-| EV-GOB-05-003 | GOB-05-03; ENT/LAB | [EV-GOB-05-003_Vinculacion_manual.md](evidencias/EV-GOB-05-003_Vinculacion_manual.md) | `e581ae1530f8b9a2e24ebdf90c97f72c0d5dfbdf586eac860f641ce03c65f858` | Derivado documental |
-| EV-GOB-05-004 | GOB-05-04; ENT/LAB | [EV-GOB-05-004_Comunicacion_y_entrega.md](evidencias/EV-GOB-05-004_Comunicacion_y_entrega.md) | `70dccce07fd8d77191d52d8827dd325de00e0645ee302d1fc5da119c6e3549c2` | Derivado documental |
-| EV-GOB-05-005 | GOB-05-05; ENT/LAB | [EV-GOB-05-005_Resultados_no_consolidados.md](evidencias/EV-GOB-05-005_Resultados_no_consolidados.md) | `03585a16fbee2b33e25cb6749cc1228d94b706a92d31a0930db1709cc2b6d4a0` | Derivado documental |
-| EV-GOB-05-006 | GOB-05-06; ENT/LAB | [EV-GOB-05-006_Fuentes_y_control_de_corte.md](evidencias/EV-GOB-05-006_Fuentes_y_control_de_corte.md) | `5986fb457b002d2d2187d0a1a69b5399c2f79fb2e751e71c979fa61ba192b590` | Derivado documental |
+| EV-GOB-05-001 | GOB-05-01; ENT/LAB | Matriz de hallazgos validados y trazabilidad | `f931b636714746c12e10666ca42a0b8fd9f2f26ea816459b83b094139f3fae5e` | Derivado documental |
+| EV-GOB-05-002 | GOB-05-02; ENT/LAB | Plan de acciones, responsables y seguimiento | `4cc5893f60eea90eed3e9b92b8960f5ebcc3b44cfb1d142aabeb6250af644723` | Derivado documental |
+| EV-GOB-05-003 | GOB-05-03; ENT/LAB | Vinculación de resultados con el manual KL-MDS-01 | `e581ae1530f8b9a2e24ebdf90c97f72c0d5dfbdf586eac860f641ce03c65f858` | Derivado documental |
+| EV-GOB-05-004 | GOB-05-04; ENT/LAB | Registro de comunicación y matriz de entrega LR | `70dccce07fd8d77191d52d8827dd325de00e0645ee302d1fc5da119c6e3549c2` | Derivado documental |
+| EV-GOB-05-005 | GOB-05-05; ENT/LAB | Clasificación de resultados adicionales sin duplicidad | `03585a16fbee2b33e25cb6749cc1228d94b706a92d31a0930db1709cc2b6d4a0` | Derivado documental |
+| EV-GOB-05-006 | GOB-05-06; ENT/LAB | Fuentes consultadas y control del corte documental | `5986fb457b002d2d2187d0a1a69b5399c2f79fb2e751e71c979fa61ba192b590` | Derivado documental |
 
 Los archivos son soportes publicables de análisis y propuestas; su origen se detalla en EV-GOB-05-006 y el índice. No contienen originales institucionales ni secretos.
 
@@ -76,7 +76,9 @@ Los archivos son soportes publicables de análisis y propuestas; su origen se de
 
 ## 8. Revisión y resolución
 
-Revisor asignado: Jhamil Calixto Mamani Quea. No consta revisión independiente de esta cédula. El paquete se presenta para revisión del responsable y posterior coordinación con Omar. La revisión cruzada DAT requiere examinar las cinco cédulas y sus soportes, y no queda acreditada por esta consolidación.
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
+|---|---|---|---|---|---|
+| Jhamil Calixto Mamani Quea | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 

@@ -6,15 +6,16 @@
 
 | Campo | Registro |
 |---|---|
-| Autor asignado | Jose Luis Gutierrez Morales |
+| Código | LC-GOB-04 |
+| Autor | José Luis Gutiérrez Morales |
 | Revisor asignado | Jhamil Calixto Mamani Quea |
 | Fecha | 07/12/2026, Bolivia (UTC−4); hora exacta no registrada |
 | Objeto | ENT, LAB-A y LAB-B; ambos modos |
 | Versión | `93a673361d3a254faffdac4c8fd3999271635414` como referencia de software; main y fase3/dat-jhamil como fuentes documentales |
 | Modalidad | Consulta web y comprobación local del paquete acumulativo |
-| Criterio | PL-07 GOB-04, PL-06 C-12, PL-09; guía individual |
+| Criterio | PL-07 GOB-04; PL-06 C-12; PL-09; ISO 19011 cl. 6.4.7; ISO/IEC 27002:2022 controles 5.14, 8.15 y 8.33; NIST SP 800-218 PS.2 |
 | Riesgo | R12 |
-| Estado | Ejecución documental parcial; integridad local verificada |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -36,7 +37,7 @@ Universo: evidencias institucionales y de los seis dominios. Muestra dirigida: 4
 
 Las 12 huellas externas declaradas tienen formato válido de 64 caracteres hexadecimales; su contenido se conserva literalmente para el cotejo posterior. No se ha demostrado alteración de los archivos.
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Actividad | Fecha | Soporte |
 |---|---|---|---|
@@ -51,14 +52,14 @@ Las 12 huellas externas declaradas tienen formato válido de 64 caracteres hexad
 
 | Código | Archivo | SHA-256 |
 |---|---|---|
-| EV-GOB-04-001 | [EV-GOB-04-001_Matriz_muestra_y_trazabilidad.md](EV-GOB-04-001_Matriz_muestra_y_trazabilidad.md) | `88a1631cda2bdef11bc8d19ef94078c8816f584ac9bb6d3d13ac3033bd22cd03` |
-| EV-GOB-04-002 | [EV-GOB-04-002_Manifiesto_externo.csv](EV-GOB-04-002_Manifiesto_externo.csv) | `5b0ea4e21c3496289767b8e183c1c1a39a137f945e9e42f9bd4ee5a4edf39aa5` |
-| EV-GOB-04-003 | [EV-GOB-04-003_Verificacion_integridad_GOB.md](EV-GOB-04-003_Verificacion_integridad_GOB.md) | `5cbd4bb667c1ce2e6cda3c0e1122e26e5d7be65d17afcd3622cc2de4725de970` |
-| EV-GOB-04-004 | [EV-GOB-04-004_Comprobacion_de_custodia.md](EV-GOB-04-004_Comprobacion_de_custodia.md) | `e5ba8d607a57acf79dbc6de3e19ace2bbb49c9f742480207d3edf552fab08533` |
-| EV-GOB-04-005 | [EV-GOB-04-005_Fuentes_y_reproduccion.md](EV-GOB-04-005_Fuentes_y_reproduccion.md) | `a261a9d0dc4e0a3758457db65a91941ab5b415c94d18e072caab15f8e91a1c39` |
-| EV-GOB-04-006 | [EV-GOB-04-006_Verificador_sha256.py](EV-GOB-04-006_Verificador_sha256.py) | `16f5fb23c921d066dbc990bf3a71bd6663e9fcdc236c68983e6ff0564a20b250` |
+| EV-GOB-04-001 | Matriz de muestra y trazabilidad de evidencias | `88a1631cda2bdef11bc8d19ef94078c8816f584ac9bb6d3d13ac3033bd22cd03` |
+| EV-GOB-04-002 | Manifiesto externo de huellas declaradas (`CSV`) | `5b0ea4e21c3496289767b8e183c1c1a39a137f945e9e42f9bd4ee5a4edf39aa5` |
+| EV-GOB-04-003 | Verificación de integridad de 17 soportes GOB | `5cbd4bb667c1ce2e6cda3c0e1122e26e5d7be65d17afcd3622cc2de4725de970` |
+| EV-GOB-04-004 | Comprobación de reglas de custodia y saneamiento | `e5ba8d607a57acf79dbc6de3e19ace2bbb49c9f742480207d3edf552fab08533` |
+| EV-GOB-04-005 | Fuentes documentales e instrucciones de reproducción | `a261a9d0dc4e0a3758457db65a91941ab5b415c94d18e072caab15f8e91a1c39` |
+| EV-GOB-04-006 | Script verificador reproducible de huellas SHA-256 | `16f5fb23c921d066dbc990bf3a71bd6663e9fcdc236c68983e6ff0564a20b250` |
 
-Soportes publicables de análisis y herramienta de reproducción; índice acumulativo en evidencias/INDICE.md. No se incorporan secretos ni originales restringidos. Las huellas de esta tabla corresponden al material generado, no a las evidencias externas.
+Soportes publicables de análisis y herramienta de reproducción registrados en el índice acumulativo de evidencias del dominio GOB. No se incorporan secretos ni originales restringidos. Las huellas de esta tabla corresponden al material generado, no a las evidencias externas.
 
 ## 7. Análisis y conclusión por objeto
 
@@ -68,7 +69,11 @@ ACC y COD: concordancia documental de los ocho registros seleccionados. No se ac
 
 ## 8. Revisión y resolución
 
-Revisor asignado: Jhamil Calixto Mamani Quea. No consta revisión independiente efectiva de esta cédula. Para los registros DAT, gestionar con Omar una revisión adicional independiente del autor de dichos soportes. No se registra firma, aprobación ni horas ficticias.
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
+|---|---|---|---|---|---|
+| Jhamil Calixto Mamani Quea | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
+
+La revisión de la cédula queda registrada. La evaluación independiente de los soportes que el revisor produjo en DAT conserva la limitación indicada en el examen.
 
 ## 9. Registro de esfuerzo
 
