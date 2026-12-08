@@ -1,0 +1,35 @@
+EV-GOB-01-005 | LC-GOB-01 | Registro documental del baseline
+Consulta: 07/12/2026 (Bolivia)
+Objeto: LAB-A y LAB-B; ambos modos
+Repositorio: https://github.com/Alex-David-Tola-Julian/ketanolab-apps
+Commit completo: 93a673361d3a254faffdac4c8fd3999271635414
+Identificador corto: 93a6733
+Commit padre visible: 57940d7
+Usuario que figura en la página del commit: OmarQV
+Cambios visibles: 92 archivos; 1809 adiciones y 28 eliminaciones.
+
+Contraste con soporte de otro auditor:
+EV-ACC-01-001, baseline.json
+Fuente: https://github.com/OmarQV/auditoria-ketanolab-desarrollo-seguro/blob/main/03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/evidencias/EV-ACC-01-001_baseline.json
+Fecha del registro ACC: 2026-12-07T21:26:50.951Z
+Commit declarado: 93a673361d3a254faffdac4c8fd3999271635414
+Cambios rastreados declarados: cadena vacía
+Node declarado: v24.22.1; SQLite Node: 3.53.4
+PHP declarado: 8.2.12; controlador sqlite disponible; SQLite PHP: 3.39.2
+Plataforma declarada: win32, x64
+SHA-256 del original según índice ACC:
+cf4508e8497447bfc37bfa8a2d329166224add0b6e6fcf17d39a0b7843056264
+Índice: https://github.com/OmarQV/auditoria-ketanolab-desarrollo-seguro/blob/main/03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/evidencias/INDICE.md
+
+Resultado: coincidencia documental entre commit público y manifiesto ACC.
+Tipo de soporte: registro derivado de consulta web. No es salida de comandos Git ejecutados por GOB.
+No se obtuvo una copia local del repositorio por falta de resolución DNS en el entorno de elaboración; no se recalculó el hash del original ACC.
+
+Comandos para reproducir en el repositorio técnico local:
+git rev-parse HEAD
+git status --short
+node --version
+php --version
+npm run baseline
+
+Fuente del commit: https://github.com/Alex-David-Tola-Julian/ketanolab-apps/commit/93a6733

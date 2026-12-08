@@ -1,0 +1,13 @@
+codigo,cedula,rama,ruta_o_localizador,sha256_declarado,sha256_calculado,resultado,custodio_declarado
+EV-ACC-01-001,LC-ACC-01,main,03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/evidencias/EV-ACC-01-001_baseline.json,cf4508e8497447bfc37bfa8a2d329166224add0b6e6fcf17d39a0b7843056264,,NO_COTEJADO,Omar Quispe Vargas
+EV-ACC-01-003,LC-ACC-01,main,03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/evidencias/EV-ACC-01-003_LAB-A_vulnerable_casos.json,39073436a048a9d24bb133ce93d4fb238c484741b81de5a298e418c8bcff83d4,,NO_COTEJADO,Omar Quispe Vargas
+EV-ACC-01-005,LC-ACC-01,main,03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/evidencias/EV-ACC-01-005_LAB-A_secure_casos.json,bd9f7f909cd3a03ab57cf029f94bcc155582e06b17ace14562b2dac094bc593d,,NO_COTEJADO,Omar Quispe Vargas
+EV-ACC-01-006,LC-ACC-01,main,03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/ACC/evidencias/EV-ACC-01-006_LAB-B_secure_casos.json,f1487f98ce0d03d5f028e01ca05b632c6e74759a7b0cb22b84171b9221f23966,,NO_COTEJADO,Omar Quispe Vargas
+EV-COD-01-001,LC-COD-01,main,03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/evidencias/EV-COD-01-001_baseline.json,05db4f2d7137b0ef66ca71c3b84fdb193df4f35b29404a6a971c00df7eccbfb4,,NO_COTEJADO,José Luis Quispe Vargas
+EV-COD-01-003,LC-COD-01,main,03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/evidencias/EV-COD-01-003_A-01-V_LAB-A_vulnerable.json,5037df960758458cbf030003da0a3c5dcb8be0b1a5c6704a0514ef61fa638ea8,,NO_COTEJADO,José Luis Quispe Vargas
+EV-COD-01-004,LC-COD-01,main,03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/evidencias/EV-COD-01-004_A-01-C_LAB-A_corregido.json,9922a0c67c2078aa6247bbacbf72f22fb4a653a4b55d1a9407b5275ed382d9c4,,NO_COTEJADO,José Luis Quispe Vargas
+EV-COD-01-010,LC-COD-01,main,03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/COD/evidencias/EV-COD-01-010_B-01-C_LAB-B_corregido.json,431e70fc53714aed2caed2c641e25467aacb10409d65a112257f470cab1a645f,,NO_COTEJADO,José Luis Quispe Vargas
+EV-DAT-01-001,LC-DAT-01,fase3/dat-jhamil,Original local DAT: baseline.json; obtener ruta exacta del custodio,0065f90abacf43578a7c05014462bb47e65d647c42f91bbeb5452dca50d5a607,,NO_COTEJADO,Jhamil Calixto Mamani Quea
+EV-DAT-01-006,LC-DAT-01,fase3/dat-jhamil,Original local DAT: LAB-A-secure.json; obtener ruta exacta del custodio,c0f8dca72f5258140e43c7c3b6651651d5c99df63d1341c3414145c3a4369780,,NO_COTEJADO,Jhamil Calixto Mamani Quea
+EV-DAT-01-007,LC-DAT-01,fase3/dat-jhamil,Original local DAT: LAB-B-secure.json; obtener ruta exacta del custodio,90a2dbe5728fc0bd3e6cac0353c33f6a47ad9cd48f92850779f83faa3ad6cde1,,NO_COTEJADO,Jhamil Calixto Mamani Quea
+CAP-DAT01-01,LC-DAT-01,fase3/dat-jhamil,Captura derivada; localizar con registro de capturas DAT-01,4e3ea141d8021dd44fd8bae57e26cc748c35baebe07b7a14fe8c66bcd27cd4b9,,NO_COTEJADO,Jhamil Calixto Mamani Quea
