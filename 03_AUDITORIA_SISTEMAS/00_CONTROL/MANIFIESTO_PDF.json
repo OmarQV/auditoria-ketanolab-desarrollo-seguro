@@ -139,6 +139,31 @@
       "sha256": "56825d76e7978e6d1af74f8d9312f1a2de226aba6aa1d5d6edaa02b98c3bf9df"
     },
     {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-01.pdf",
+      "pages": 12,
+      "sha256": "4f24223467d0d84a2a7be52a5fde1b7606333b67d473243856ce70f7011a48b6"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-02.pdf",
+      "pages": 16,
+      "sha256": "8910ce546bb9db6fa40f025381a5011cbf9c6ad08c914b5e107fce9ecffef95e"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-03.pdf",
+      "pages": 15,
+      "sha256": "33f1826a7e0aecf02a1a9f2e6f17c050aaec81f03a3aa0803990cd01509583a7"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-04.pdf",
+      "pages": 16,
+      "sha256": "0d85bba9ec164ce6ec2d521f6d79a1111eb45d85fc7edc3934ccafb8ac6cecd6"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-05.pdf",
+      "pages": 20,
+      "sha256": "627960099472ca8c064e2a66ba1f043c78cf09f67c92239ce87aac81a4d10f0c"
+    },
+    {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.pdf",
       "pages": 16,
       "sha256": "e4cf4115df0498382a81b42b632df9aa8910fbe775c32d1f64847107b50f58e8"
@@ -284,6 +309,31 @@
       "path": "03_AUDITORIA_SISTEMAS/02_LEGAJO_PLANIFICACION/PL-11_REVISION_DEL_PLAN.docx",
       "sections": 1,
       "sha256": "90b7027389a92d6b6e9144f342a289470f19ca86928ce2680c96dec95b8362e5"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-01.docx",
+      "sections": 1,
+      "sha256": "4f3214a771eea94befd387260aaacb6fb230a86f623f29a58ee27005987ca66c"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-02.docx",
+      "sections": 1,
+      "sha256": "be34eb22d95dc7cc1f81dbea93994f9d1396aff101230ef93f79762f45fd3f43"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-03.docx",
+      "sections": 1,
+      "sha256": "2cb780aae0d93c75327fb8e94405ed1298f1944c102ac93ce4c98eab96b65a4b"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-04.docx",
+      "sections": 1,
+      "sha256": "1b5ad69160d8af436584f673a103b0a580c8b6ddf79c940f6411b78ab63e293c"
+    },
+    {
+      "path": "03_AUDITORIA_SISTEMAS/03_LEGAJO_CORRIENTE/DAT/LC-DAT-05.docx",
+      "sections": 1,
+      "sha256": "7c0f0126af55dada6e22b403f4854e8747a35490d5393f982a22849e5e6069eb"
     },
     {
       "path": "03_AUDITORIA_SISTEMAS/01_LEGAJO_PERMANENTE/LEGAJO_PERMANENTE.docx",
