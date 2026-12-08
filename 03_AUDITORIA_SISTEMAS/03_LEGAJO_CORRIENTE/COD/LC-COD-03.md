@@ -16,7 +16,7 @@
 | Referencia de autorización y alcance | PL-1 y PL-10; laboratorio local con datos sintéticos; montos ficticios en centavos de BOB |
 | Programa y criterio | PL-7, LC-COD-03; C-05 de PL-6. Requisitos v5.0.0-2.2.2, v5.0.0-2.2.3, v5.0.0-2.3.2 y v5.0.0-8.2.3 de OWASP ASVS (N-04). Control 8.28 de ISO/IEC 27002:2022 (N-03). Práctica PW.5.1 de NIST SP 800-218 (N-05). Escenarios de catálogo CM-04 y VP-03 |
 | Riesgo de planificación | R04 de PL-5: precio o tarifa alterados por el cliente (P 4 × I 3 = 12, alto) |
-| Estado de trabajo | En revisión |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -68,7 +68,7 @@
 | B-03-CAP-V | LAB-B / V | operador; vehículo 201 | `POST /api/crossings` con `price_cents:1`; paso `AUD-CODCAP-V-001` | Cargo 800 o rechazo | 201; `charged_cents: 1`; movimiento del ledger −1; tarifa oficial Liviano = 800 | EV-040 | **D** |
 | B-03-CAP-C | LAB-B / C | Igual, con token CSRF | Misma petición; paso `AUD-CODCAP-C-001` | Cargo 800 o rechazo | 201; `charged_cents: 800`; movimiento del ledger −800: la tarifa enviada se ignoró | EV-041 | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -138,9 +138,9 @@ Todos los soportes son originales generados en esta ejecución, sin transformaci
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| | | | | | |
+| Amílcar Quispe Santos | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 

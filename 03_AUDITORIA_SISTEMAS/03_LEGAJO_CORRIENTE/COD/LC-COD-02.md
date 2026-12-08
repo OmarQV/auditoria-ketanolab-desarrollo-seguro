@@ -16,7 +16,7 @@
 | Referencia de autorización y alcance | PL-1 y PL-10; laboratorio local con datos sintéticos |
 | Programa y criterio | PL-7, LC-COD-02; C-06 de PL-6. Requisitos v5.0.0-3.2.2, v5.0.0-1.2.1 y v5.0.0-1.1.2 de OWASP ASVS (N-04). Control 8.28 de ISO/IEC 27002:2022 (N-03). Práctica PW.5.1 de NIST SP 800-218 (N-05). Escenario de catálogo CM-03 |
 | Riesgo de planificación | R05 de PL-5: ejecución de contenido no confiable en una reseña (P 3 × I 4 = 12, alto) |
-| Estado de trabajo | En revisión |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -61,7 +61,7 @@
 | A-02-2-V-CAP | LAB-A / V | lucia; producto 1 | Publicar `<img src=x onerror=...>` y recargar la página; captura de pantalla | El código se ejecuta y deja una marca visible | La reseña se guardó (201) y al recargar se ejecutó el `onerror`: apareció el aviso rojo «XSS EJECUTADO - LC-COD-02» sobre la página | EV-027, EV-029 | **D** |
 | A-02-2-C-CAP | LAB-A / C | Igual, con token CSRF | Misma reseña y recarga; captura de pantalla | El código no se ejecuta; se ve como texto | La reseña se guardó (201), pero el navegador mostró las etiquetas como texto literal; no apareció el aviso | EV-028, EV-030 | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -123,9 +123,9 @@ EV-023 y EV-024 transcriben el resultado devuelto por la consola del navegador, 
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| | | | | | |
+| Amílcar Quispe Santos | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 

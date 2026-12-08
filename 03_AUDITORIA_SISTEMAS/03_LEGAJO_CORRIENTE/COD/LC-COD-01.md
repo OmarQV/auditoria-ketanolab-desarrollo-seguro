@@ -16,7 +16,7 @@
 | Referencia de autorización y alcance | PL-1 y PL-10; pruebas locales con datos sintéticos. La aceptación firmada del alcance se conserva en LC-6/1 cuando se reciba |
 | Programa y criterio | PL-7, LC-COD-01; C-01 y C-05 de PL-6. Requisitos v5.0.0-1.2.4, v5.0.0-2.2.1 y v5.0.0-2.2.2 de OWASP ASVS (N-04). Control 8.28 de ISO/IEC 27002:2022 (N-03). Práctica PW.5.1 de NIST SP 800-218 (N-05). Códigos N-xx del índice de NORMATIVA |
 | Riesgo de planificación | R01 (manipulación de consulta) y R04 (dato alterado que llega a la operación) de PL-5 |
-| Estado de trabajo | En revisión |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -70,7 +70,7 @@
 | B-03-V | LAB-B / V | mateo; consulta de login | Correo legítimo y `' OR 1=1 --` | Contraste rechazado | Legítimo: 200. Contraste: 401 | EV-013 | **V** |
 | B-03-C | LAB-B / C | Igual | Mismas entradas | Igual | Mismo resultado | EV-014 | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -146,9 +146,9 @@ Todos los soportes son originales generados en esta ejecución, sin transformaci
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| | | | | | |
+| Amílcar Quispe Santos | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 

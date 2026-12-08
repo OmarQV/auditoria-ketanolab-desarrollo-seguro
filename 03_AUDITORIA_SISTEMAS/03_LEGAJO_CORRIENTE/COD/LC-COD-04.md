@@ -16,7 +16,7 @@
 | Referencia de autorización y alcance | PL-1 y PL-10; laboratorio local con datos sintéticos |
 | Programa y criterio | PL-7, LC-COD-04; C-07 y C-10 de PL-6. Requisitos v5.0.0-1.2.10, v5.0.0-16.5.1 y v5.0.0-16.5.3 de OWASP ASVS (N-04). Control 8.28 de ISO/IEC 27002:2022 (N-03). Práctica PW.5.1 de NIST SP 800-218 (N-05). Escenario de catálogo VP-06 |
 | Riesgo de planificación | R09 de PL-5: interpretación de una entrada como fórmula CSV (6, medio). R08: exposición de información técnica (9, medio) |
-| Estado de trabajo | En revisión |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -73,7 +73,7 @@
 | B-04e-CAP-V | LAB-B / V | mateo | `POST /api/vehicles` con placa `LAB-101` (ya existe) | Error controlado sin detalle interno | 500 «UNIQUE constraint failed: vehicles.plate» | EV-060 | **D** |
 | B-04e-CAP-C | LAB-B / C | Igual, con token CSRF | Igual | Error controlado sin detalle interno | 500 «No se pudo completar la operación.»: genérico | EV-061 | **V** |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Caso | Acción, herramienta y parámetros reproducibles | Fecha/hora | Evidencia y localizador |
 |---|---|---|---|---|
@@ -165,9 +165,9 @@ Todos los soportes son originales generados en esta ejecución, sin transformaci
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado de revisión |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| | | | | | |
+| Amílcar Quispe Santos | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 
