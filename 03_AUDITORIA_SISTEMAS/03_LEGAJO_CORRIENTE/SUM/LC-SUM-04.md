@@ -13,8 +13,8 @@
 | Instalación y modalidad | Inspección estática del baseline y consulta de solo lectura de bases SQLite locales; no se inició ningún servicio, build o contenedor |
 | Versión examinada | `ketanolab-apps`, rama `main`, commit `93a673361d3a254faffdac4c8fd3999271635414`; árbol Git rastreado limpio |
 | Modos | LAB-A/B en `secure` y `vulnerable`; configuraciones separadas. No se activó ningún modo |
-| Programa y criterio | PL-07, SUM-04; C-10 y C-11 de PL-06 |
-| Estado de trabajo | Preparado para revisión; aún no revisado |
+| Programa y criterio | PL-07, SUM-04; C-10 y C-11 de PL-06; ISO/IEC 27002:2022 controles 8.4, 8.9, 8.31 y 8.33; NIST SP 800-218 PS.1; OWASP ASVS 5.0.0; ISO 19011 |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -47,7 +47,7 @@
 | SUM04-COPIAS | LAB-A/B | Revisar scripts/documentación y presencia de respaldos | No existe `backups/` en el checkout. Los scripts declaran `VACUUM INTO`, destino `backups/<modo>/<marca-temporal>/` y manifiesto; la restauración exige una ruta bajo `backups/` y modo coincidente. No se generó, restauró ni validó una copia real | **No evaluado operativamente**; retención, permisos y cifrado no comprobados |
 | SUM04-CI | Workflow de entrega | Revisar `.github/workflows/ci.yml` | Permiso global `contents: read`; jobs para instalar, comprobar, probar y construir preview. No se observaron referencias a secretos en el workflow leído; no se verificó una ejecución CI | **Configuración estática revisada**; ejecución no evaluada |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Acción reproducible | Resultado / evidencia |
 |---|---|---|
@@ -66,7 +66,7 @@
 
 No se copiaron credenciales, correos individuales ni contenido de sesiones a la evidencia. La base heredada se registró por ruta, cantidad de filas y hash; no se extrajeron sus registros.
 
-## 7. Análisis y conclusión
+## 7. Análisis y conclusión por objeto
 
 Las reglas de Git y los filtros de Docker/preview separan las bases runtime, sesiones, respaldos y archivos de entorno de las entregas previstas. La demostración web estática se genera desde los recursos públicos; su salida no se construyó en esta revisión. La configuración Compose separa volúmenes por aplicación y modo y limita la publicación del host a loopback; el perfil vulnerable es explícito y no se activó.
 
@@ -74,13 +74,13 @@ Los seeds y agregados revisados corresponden a datos ficticios en la muestra. La
 
 **Observaciones que requieren seguimiento:** (1) el lanzador hereda todas las variables del proceso padre, no solo las necesarias para cada laboratorio; se recomienda reducirlas a una lista permitida antes de iniciar procesos desde entornos que puedan contener secretos. (2) existe estado local ignorado —incluida una sesión PHP de 61 bytes— y su contenido/ACL no fue examinado; mantenerlo fuera de entregas y decidir su limpieza solo después de preservar cualquier dato académico necesario. (3) no había respaldo real para comprobar permisos, retención, integridad o restauración. Estas observaciones no prueban divulgación de secretos ni pérdida de datos.
 
-**Conclusión global:** conforme en la muestra para exclusiones activas y carácter ficticio de los datos; parcial respecto a minimización del entorno y gestión del estado PHP residual; no evaluado respecto a respaldos/build/despliegue efectivos. Sin identificador H ni prueba RT asignados por este papel; revisión de José Luis Quispe Vargas pendiente.
+**Conclusión global:** conforme en la muestra para exclusiones activas y carácter ficticio de los datos; parcial respecto a minimización del entorno y gestión del estado PHP residual; no evaluado respecto a respaldos/build/despliegue efectivos. Sin identificador H ni prueba RT asignados por este papel.
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| Pendiente: José Luis Quispe Vargas | | | | | |
+| José Luis Quispe Vargas | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 

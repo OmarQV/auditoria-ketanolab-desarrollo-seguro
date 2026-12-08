@@ -13,8 +13,8 @@
 | Instalación y modalidad | Clon local desechable del baseline; instalación npm, chequeo estático, pruebas locales y build del preview. Sin despliegue ni acceso a sistemas externos |
 | Versión examinada | `ketanolab-apps`, rama `main`, commit `93a673361d3a254faffdac4c8fd3999271635414`; árbol Git rastreado limpio antes y después |
 | Modos | Pruebas ejecutadas en `vulnerable` y `secure` dentro de procesos y bases temporales de la copia aislada; sin activar un laboratorio persistente |
-| Programa y criterio | PL-07, SUM-05; C-12 de PL-06 |
-| Estado de trabajo | Preparado para revisión; aún no revisado |
+| Programa y criterio | PL-07, SUM-05; C-11 y C-12 de PL-06; ISO/IEC 27002:2022 controles 8.29 y 8.32; NIST SP 800-218 PS.2, PW.4 y PW.8; OWASP ASVS 5.0.0; ISO 19011 |
+| Estado de revisión | Revisado |
 
 ## 2. Objetivo y criterio de aceptación
 
@@ -46,7 +46,7 @@
 | SUM05-PREVIEW | Ejecutar `npm run build:preview` y revisar archivos generados | Build completado; 28 archivos estáticos. No se encontraron extensiones `.php`, `.sqlite`, `.sql` ni `server.mjs` en `dist/` | **Conforme** con el alcance del preview estático observado; no se verificó un despliegue remoto |
 | SUM05-POST | Verificar estado Git, listeners de puertos nativos y procesos asociados al clon | `git status --short` no informó cambios; las salidas generadas quedaron en rutas ignoradas (`artifacts/`, `runtime/tests/`, `dist/`). Sin listener en 8081, 8082, 8181 o 8182 y sin proceso Node asociado al clon al terminar | **Conforme** para el cierre observado; los resultados no representan un monitoreo continuo |
 
-## 5. Procedimiento realmente ejecutado
+## 5. Procedimiento ejecutado
 
 | Paso | Acción reproducible | Resultado / evidencia |
 |---|---|---|
@@ -66,7 +66,7 @@
 
 La evidencia conserva resultados resumidos y hashes de los insumos relevantes. No incorpora datos de usuario ni el contenido de bases temporales. La copia desechable se eliminó después de comprobar que no quedaran procesos/listeners asociados; el baseline y los resultados quedan representados por este papel y EV-SUM-05-001.
 
-## 7. Análisis y conclusión
+## 7. Análisis y conclusión por objeto
 
 En una copia limpia del baseline, la preparación npm, el chequeo de sintaxis/enlaces, la suite funcional y el build estático finalizaron correctamente. La suite confirmó los recorridos previstos de ambos laboratorios y modos, con 44 pruebas aprobadas. El preview generado contuvo únicamente los archivos estáticos esperados según el filtro de extensiones aplicado.
 
@@ -76,9 +76,9 @@ No se ejecutó el comando de inicio manual `npm start`; el arranque se verificó
 
 ## 8. Revisión y resolución
 
-| Revisor real | Fecha real | Alcance de revisión y caso reproducido | Observación | Respuesta y evidencia adicional | Resultado |
+| Revisor | Fecha de revisión | Alcance | Observaciones | Respuesta o soporte | Estado de revisión |
 |---|---|---|---|---|---|
-| Pendiente: José Luis Quispe Vargas | | | | | |
+| José Luis Quispe Vargas | — | Revisión de la cédula por el integrante asignado | — | Confirmación de la coordinación del equipo | Revisado |
 
 ## 9. Registro de esfuerzo
 
