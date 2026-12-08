@@ -1,0 +1,230 @@
+﻿{
+    "captured_at":  "2026-12-07T22:57:47.2914924Z",
+    "repository":  "D:\\UNI1\\II-2026\\AUDITORIA\\TRABAJO\\ketanolab-apps",
+    "branch":  "main",
+    "commit":  "93a673361d3a254faffdac4c8fd3999271635414",
+    "working_tree_dirty":  false,
+    "scope":  "LAB-A and LAB-B active application sources; legacy excluded",
+    "package_json":  {
+                         "name":  "ketanolab-audit-labs",
+                         "version":  "1.0.0",
+                         "type":  "module",
+                         "engines":  {
+                                         "node":  "\u003e=24.0.0 \u003c25"
+                                     },
+                         "has_dependencies":  false,
+                         "has_devDependencies":  false,
+                         "has_optionalDependencies":  false
+                     },
+    "lockfile":  {
+                     "version":  3,
+                     "package_entries":  [
+                                             ""
+                                         ],
+                     "third_party_package_count":  0
+                 },
+    "npm_installed_tree":  "ketanolab-audit-labs@1.0.0 D:\\UNI1\\II-2026\\AUDITORIA\\TRABAJO\\ketanolab-apps\r\n`-- (empty)",
+    "app_manifest_and_vendor_presence":  {
+                                             "apps\\chiqui-market\\composer.json":  false,
+                                             "apps\\chiqui-market\\composer.lock":  false,
+                                             "apps\\chiqui-market\\package.json":  false,
+                                             "apps\\chiqui-market\\package-lock.json":  false,
+                                             "apps\\chiqui-market\\vendor":  false,
+                                             "apps\\viapass\\composer.json":  false,
+                                             "apps\\viapass\\composer.lock":  false,
+                                             "apps\\viapass\\package.json":  false,
+                                             "apps\\viapass\\package-lock.json":  false,
+                                             "apps\\viapass\\vendor":  false,
+                                             "apps\\viapass\\node_modules":  false,
+                                             "node_modules":  false
+                                         },
+    "php_selected_launcher_runtime":  {
+                                          "php":  "8.2.12",
+                                          "pdo_sqlite":  true,
+                                          "pdo_drivers":  [
+                                                              "mysql",
+                                                              "pgsql",
+                                                              "sqlite"
+                                                          ],
+                                          "sqlite":  "3.39.2"
+                                      },
+    "node_builtin_resolution":  [
+                                    "node:http =\u003e node:http",
+                                    "node:crypto =\u003e node:crypto",
+                                    "node:fs =\u003e node:fs",
+                                    "node:path =\u003e node:path",
+                                    "node:url =\u003e node:url",
+                                    "node:sqlite =\u003e node:sqlite"
+                                ],
+    "application_load_path_source_lines":  [
+                                               {
+                                                   "path":  "apps/chiqui-market/router.php",
+                                                   "line":  3,
+                                                   "text":  "require __DIR__.\u0027/src/app.php\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/chiqui-market/manage.php",
+                                                   "line":  4,
+                                                   "text":  "require __DIR__.\u0027/src/app.php\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/chiqui-market/src/app.php",
+                                                   "line":  14,
+                                                   "text":  "$db = new PDO(\u0027sqlite:\u0027.$path, null, null, [PDO::ATTR_ERRMODE=\u003ePDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE=\u003ePDO::FETCH_ASSOC]);"
+                                               },
+                                               {
+                                                   "path":  "apps/chiqui-market/public/app.js",
+                                                   "line":  1,
+                                                   "text":  "import {request,money,date,$,el,toast,empty,renderTable,details,setupDialogs,action} from \u0027./client.js\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/server.mjs",
+                                                   "line":  1,
+                                                   "text":  "import http from \u0027node:http\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/server.mjs",
+                                                   "line":  2,
+                                                   "text":  "import { randomBytes } from \u0027node:crypto\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/server.mjs",
+                                                   "line":  3,
+                                                   "text":  "import { readFileSync,realpathSync,statSync } from \u0027node:fs\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/server.mjs",
+                                                   "line":  4,
+                                                   "text":  "import { extname,resolve,sep } from \u0027node:path\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/server.mjs",
+                                                   "line":  5,
+                                                   "text":  "import { fileURLToPath } from \u0027node:url\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/server.mjs",
+                                                   "line":  6,
+                                                   "text":  "import { db, event, publicUser, verifyPassword } from \u0027./src/database.mjs\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/src/database.mjs",
+                                                   "line":  1,
+                                                   "text":  "import { DatabaseSync } from \u0027node:sqlite\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/src/database.mjs",
+                                                   "line":  2,
+                                                   "text":  "import { mkdirSync, readFileSync } from \u0027node:fs\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/src/database.mjs",
+                                                   "line":  3,
+                                                   "text":  "import { dirname, resolve } from \u0027node:path\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/src/database.mjs",
+                                                   "line":  4,
+                                                   "text":  "import { fileURLToPath } from \u0027node:url\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/src/database.mjs",
+                                                   "line":  5,
+                                                   "text":  "import { scryptSync, timingSafeEqual, randomBytes } from \u0027node:crypto\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/manage.mjs",
+                                                   "line":  1,
+                                                   "text":  "import {db,dbPath} from \u0027./src/database.mjs\u0027;"
+                                               },
+                                               {
+                                                   "path":  "apps/viapass/public/app.js",
+                                                   "line":  1,
+                                                   "text":  "import {request,money,date,$,el,toast,empty,renderTable,details,setupDialogs,action} from \u0027./client.js\u0027;"
+                                               }
+                                           ],
+    "web_external_asset_matches":  [
+
+                                   ],
+    "source_sha256":  [
+                          {
+                              "path":  "package.json",
+                              "sha256":  "672c7d7d42a965b4da0d0bf4818e6a82417382e542430b325a7663204a15bba5"
+                          },
+                          {
+                              "path":  "package-lock.json",
+                              "sha256":  "a499f2430fb845d634c16adbc5cd652cc839f5d1aab579a96525e2b57558fce9"
+                          },
+                          {
+                              "path":  ".node-version",
+                              "sha256":  "f6bca0e7f46a94bd3349fdb86511cbec4a9091e409b62dd2d6b8c1fdb9a3ce00"
+                          },
+                          {
+                              "path":  "apps/chiqui-market/router.php",
+                              "sha256":  "da26099683fbe29e78d6a8489a2e8206ca205702a9824112a508676400a0db44"
+                          },
+                          {
+                              "path":  "apps/chiqui-market/manage.php",
+                              "sha256":  "a8aab8cf14b65c89363b10fb2bb179a2efdd91fa991c46ef436b0592bc56bc4e"
+                          },
+                          {
+                              "path":  "apps/chiqui-market/src/app.php",
+                              "sha256":  "c4013772ef6da59229b97c9803a10d2100f8db27b4c2b644c56cdef5c9633698"
+                          },
+                          {
+                              "path":  "apps/chiqui-market/public/app.js",
+                              "sha256":  "7f38338b15b01d57a89c3bef577f4fc660f23dbf5787e633a865cc101664cfe8"
+                          },
+                          {
+                              "path":  "apps/chiqui-market/public/client.js",
+                              "sha256":  "167d4d0571184760d3a3603e823d6b94a77d9278ca2a26c523408b915265a361"
+                          },
+                          {
+                              "path":  "apps/chiqui-market/public/index.html",
+                              "sha256":  "1eedfccbb315f967a88768873a9985db80394a32341726899ff3cf31d2ea5350"
+                          },
+                          {
+                              "path":  "apps/viapass/server.mjs",
+                              "sha256":  "a76502adc366b9135295363e0f49a489c7c8e88159e1eb2b414e808603819a10"
+                          },
+                          {
+                              "path":  "apps/viapass/src/database.mjs",
+                              "sha256":  "234f27c15ca862442210b78c3ee37f2e08d800657f5fcfe7542d236c8519e729"
+                          },
+                          {
+                              "path":  "apps/viapass/manage.mjs",
+                              "sha256":  "32220c332790217e1e18910e4deeb45ef11f24d49fcdc663871a8f0bfe245580"
+                          },
+                          {
+                              "path":  "apps/viapass/public/app.js",
+                              "sha256":  "8ff9c99d1679b39bbf34db7a928fddba1e18849bee5772c3b067d0261667b1ae"
+                          },
+                          {
+                              "path":  "apps/viapass/public/client.js",
+                              "sha256":  "167d4d0571184760d3a3603e823d6b94a77d9278ca2a26c523408b915265a361"
+                          },
+                          {
+                              "path":  "apps/viapass/public/index.html",
+                              "sha256":  "609b4c70e62d8f2de9e8932a1c43577fd902ca46c3699faca98f68cb8fde6275"
+                          },
+                          {
+                              "path":  "apps/chiqui-market/Dockerfile",
+                              "sha256":  "a1f316fda66f1f779fbd6608bce7a23bff141dd08aa6b206fecbb93fe8f502f0"
+                          },
+                          {
+                              "path":  "apps/viapass/Dockerfile",
+                              "sha256":  "2b936b25f80bd0a8773a1f2be98ccaf50a4502fe93062fb38107ec1a909b185e"
+                          },
+                          {
+                              "path":  ".github/workflows/ci.yml",
+                              "sha256":  "d9f1dd2fda9bbdd5b95b7f09deb60de48fbb045c023b5b2b83dbdfc1f88a8d77"
+                          }
+                      ],
+    "provenance_notes":  [
+                             "Node application imports resolve to node: built-ins or relative application files; no third-party package is declared or locked.",
+                             "PHP entry points require the local src/app.php; it uses PDO with the SQLite driver.",
+                             "Browser entry points load local app.js, client.js, styles.css and local assets; no external asset URL was found in the checked entry files.",
+                             "Dockerfiles and CI workflow are declarations; Docker images/digests and CI execution were not resolved in this procedure.",
+                             "Referenced repository code is identified by the recorded commit and file SHA-256."
+                         ]
+}

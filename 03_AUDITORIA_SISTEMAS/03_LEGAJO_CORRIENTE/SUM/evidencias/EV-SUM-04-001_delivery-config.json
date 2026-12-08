@@ -1,0 +1,251 @@
+{
+  "evidence_id": "EV-SUM-04-001",
+  "title": "Datos y configuración de entrega de LAB-A y LAB-B",
+  "captured_at": "2026-12-07T19:32:44-04:00",
+  "author": "Amílcar Quispe Santos",
+  "repository": {
+    "name": "ketanolab-apps",
+    "branch": "main",
+    "commit": "93a673361d3a254faffdac4c8fd3999271635414",
+    "tracked_working_tree_clean": true
+  },
+  "configuration_files": [
+    {
+      "path": ".gitignore",
+      "sha256": "88e194b33bec11260f11e29ea71d383c49d886c95080d1d9e909dc01f966bfd7",
+      "relevant_lines": "2-12,15",
+      "observation": "Ignores node_modules, runtime, backups, dist, artifacts, .env patterns and SQLite WAL/SHM; allows .env.example."
+    },
+    {
+      "path": ".dockerignore",
+      "sha256": "5dc38f3048643ffa79a6176d3b94873412689d9dd0b88e392e0e8732109d5fbd",
+      "relevant_lines": "1-8",
+      "observation": "Excludes .git, legacy, runtime, backups, artifacts, dist, node_modules and .env* from build context."
+    },
+    {
+      "path": ".vercelignore",
+      "sha256": "513befe096094f9cfe2184f898d4e3ea17ef24b532e8eaf42593f908a1f8c1d6",
+      "relevant_lines": "1-19",
+      "observation": "Excludes env/runtime/backup/artifact/legacy and active server/database source paths from preview deployment input."
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "0120c39da3dda9e689c35eeaca46654625af7950d449cf636d13bb3a10d75ab9",
+      "relevant_lines": "1-45",
+      "observation": "lab and secure profiles; loopback host ports; separate named volumes; read_only, tmpfs, cap_drop ALL and no-new-privileges. lab profile intentionally sets vulnerable mode and activation flag."
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "cfea39fec45e88a8c30098635df246d5ca5bf7a98cb6a33ba6cec153d6596300",
+      "relevant_lines": "1-8",
+      "observation": "Build command is npm run build:preview and outputDirectory is dist; response security headers are declared."
+    },
+    {
+      "path": "package.json",
+      "sha256": "672c7d7d42a965b4da0d0bf4818e6a82417382e542430b325a7663204a15bba5",
+      "relevant_lines": "1-20",
+      "observation": "npm start defaults to secure; lab script selects vulnerable; secure, backup and restore scripts are declared."
+    },
+    {
+      "path": "scripts/lab.mjs",
+      "sha256": "69044b860bbc9d90d026191c31b372e5f885a4a709d4ba9f51aa8fb23598af2b",
+      "relevant_lines": "9-18,26-40",
+      "observation": "Creates runtime/<mode>, copies process.env to child environment, selects LAB_DB_PATH, initializes services, and implements reset/backup/restore path checks."
+    },
+    {
+      "path": "scripts/build-preview.mjs",
+      "sha256": "b0a655bd3bc2258a81cb859ccb5d0dda75ea48fef8c9928f40c851dd9b0a5c75",
+      "relevant_lines": "1-10",
+      "observation": "Copies only public frontend folders and apps/preview into dist; declares output excludes PHP, databases, API and lab files."
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "d9f1dd2fda9bbdd5b95b7f09deb60de48fbb045c023b5b2b83dbdfc1f88a8d77",
+      "relevant_lines": "1-17",
+      "observation": "Workflow grants contents: read and runs install, check, tests and static preview build; no secret references observed. Workflow execution not checked."
+    },
+    {
+      "path": "apps/chiqui-market/src/app.php",
+      "sha256": "c4013772ef6da59229b97c9803a10d2100f8db27b4c2b644c56cdef5c9633698",
+      "relevant_lines": "5-23",
+      "observation": "Mode-specific database path and synthetic seed users/records."
+    },
+    {
+      "path": "apps/chiqui-market/router.php",
+      "sha256": "da26099683fbe29e78d6a8489a2e8206ca205702a9824112a508676400a0db44",
+      "relevant_lines": "4-16",
+      "observation": "Production guard, local host checks and PHP session directory alongside the selected mode database."
+    },
+    {
+      "path": "apps/chiqui-market/manage.php",
+      "sha256": "a8aab8cf14b65c89363b10fb2bb179a2efdd91fa991c46ef436b0592bc56bc4e",
+      "relevant_lines": "1-10",
+      "observation": "CLI init and SQLite VACUUM INTO backup command."
+    },
+    {
+      "path": "apps/viapass/src/database.mjs",
+      "sha256": "234f27c15ca862442210b78c3ee37f2e08d800657f5fcfe7542d236c8519e729",
+      "relevant_lines": "1-25",
+      "observation": "Mode-specific database path and synthetic seed data; seeded email domains use example.test."
+    },
+    {
+      "path": "apps/viapass/server.mjs",
+      "sha256": "a76502adc366b9135295363e0f49a489c7c8e88159e1eb2b414e808603819a10",
+      "relevant_lines": "8-13,30-50,120",
+      "observation": "Production/local guards; in-memory expiring sessions; binds loopback natively and 0.0.0.0 only inside configured container."
+    },
+    {
+      "path": "apps/viapass/manage.mjs",
+      "sha256": "32220c332790217e1e18910e4deeb45ef11f24d49fcdc663871a8f0bfe245580",
+      "relevant_lines": "1-8",
+      "observation": "CLI initialization and SQLite VACUUM INTO backup command."
+    },
+    {
+      "path": "README.md",
+      "sha256": "5ed5dfc98a9234347121e43b6a5adf32a1103bcfc1871b439e3654acc37d2443",
+      "observation": "Declares academic synthetic data and test accounts; documentation includes fixed demo credentials, not copied into this evidence."
+    },
+    {
+      "path": "apps/chiqui-market/README.md",
+      "sha256": "e116a284311be6130082881c0775cca908ed64519db4987c65693bec8c79ffe2",
+      "observation": "Describes the fictional market fixture and identifies public files, server routes, schema and database/session placement."
+    },
+    {
+      "path": "apps/viapass/README.md",
+      "sha256": "c5c0c5201a432ab58a28f1373548ef55282501017b7d8d9e379c2f7e53e541f1",
+      "observation": "Describes fictional vehicles, persistent SQLite data, in-memory sessions and fake account operations."
+    },
+    {
+      "path": "docs/OPERACION.md",
+      "sha256": "648111ee8be5c5cbcff0e983d125d040761962662db2a3b7d70dea525d75a5e5",
+      "observation": "Documents backup/restore under backups/<mode>, manifest, mode checks, and operational verification."
+    },
+    {
+      "path": "docs/DEMO_VERCEL.md",
+      "sha256": "0d588a7d6b7f48a2ae5cb968a1106bed96bf9733e29cec39eadf4dcd092f37de",
+      "observation": "Describes static demo-only deployment; does not establish an actual deployment."
+    },
+    {
+      "path": "legacy/catalogo-liberaciones/README.md",
+      "sha256": "e7805d5fe05b3ab96c7942f6175dbcd5735ad2ee6d8e7c283a4c4632cecc7b2a",
+      "observation": "Identifies legacy release-case records as fictional combinations, not historical company deliveries."
+    }
+  ],
+  "local_presence_and_ignores": {
+    "env_files_at_repository_root": [],
+    "tracked_env_files": [],
+    "tracked_sqlite_database_paths": [
+      "legacy/catalogo-liberaciones/data/releases.sqlite"
+    ],
+    "runtime_databases_tracked": false,
+    "runtime_and_baseline_artifacts_ignored_by": ".gitignore",
+    "ignored_check_examples": [
+      "runtime/secure/chiqui.sqlite",
+      "runtime/vulnerable/sessions",
+      "artifacts/baselines/2026-12-07T22-43-19-253Z.json"
+    ],
+    "session_state": {
+      "directory": "runtime/vulnerable/sessions",
+      "file_count": 1,
+      "total_bytes": 61,
+      "content_read": false,
+      "filename_recorded": false,
+      "active_listener_on_lab_ports": false,
+      "windows_acl_reviewed": false
+    },
+    "backup_directory_present": false,
+    "dist_directory_present": false,
+    "docker_engine_available": false
+  },
+  "runtime_database_aggregates": [
+    {
+      "path": "runtime/secure/chiqui.sqlite",
+      "bytes": 32768,
+      "sha256": "e7e2ac2bf9bd26f9b02b8131b685322aad8d003e07336e441ba4167543b909e4",
+      "table_rows": {
+        "audit_events": 0,
+        "order_items": 3,
+        "orders": 2,
+        "products": 12,
+        "reviews": 1,
+        "users": 4
+      },
+      "user_email_domains": {
+        "example_test": 4,
+        "other": 0
+      }
+    },
+    {
+      "path": "runtime/secure/viapass.sqlite",
+      "bytes": 45056,
+      "sha256": "d631e89f961e2fc0e19ba3b44e935d9d155df48923fa1e22cb1c9e62a2328bf4",
+      "table_rows": {
+        "audit_events": 0,
+        "crossings": 2,
+        "ledger": 5,
+        "tariffs": 3,
+        "users": 4,
+        "vehicles": 3
+      },
+      "user_email_domains": {
+        "example_test": 4,
+        "other": 0
+      }
+    },
+    {
+      "path": "runtime/vulnerable/chiqui.sqlite",
+      "bytes": 32768,
+      "sha256": "160b1612d0eb9957f9b153ec8606ee79e257a01c49038ef0dd2bef04cb8a4eee",
+      "table_rows": {
+        "audit_events": 4,
+        "order_items": 3,
+        "orders": 2,
+        "products": 12,
+        "reviews": 1,
+        "users": 4
+      },
+      "user_email_domains": {
+        "example_test": 4,
+        "other": 0
+      }
+    },
+    {
+      "path": "runtime/vulnerable/viapass.sqlite",
+      "bytes": 40960,
+      "sha256": "a1972b9f015888fba34c06be4d0608bdceb3a9b8d1628a0bff76a42c64c22d8f",
+      "table_rows": {
+        "audit_events": 0,
+        "crossings": 2,
+        "ledger": 5,
+        "tariffs": 3,
+        "users": 4,
+        "vehicles": 3
+      },
+      "user_email_domains": {
+        "example_test": 4,
+        "other": 0
+      }
+    }
+  ],
+  "tracked_legacy_database": {
+    "path": "legacy/catalogo-liberaciones/data/releases.sqlite",
+    "sha256": "2f96454219f5f23441f70024b51cb98b278a5bf2cd3ae932d44707e8b45791a4",
+    "table_rows": {
+      "releases": 128
+    },
+    "content_rows_read": false,
+    "documentation_describes_data_as_synthetic": true
+  },
+  "execution_status": {
+    "native_listener_ports_checked": [8081, 8082, 8181, 8182],
+    "listeners_found": [],
+    "build_run": false,
+    "backup_or_restore_run": false,
+    "docker_build_or_run": false,
+    "deployment_run": false,
+    "session_content_read": false,
+    "environment_variable_values_read": false,
+    "runtime_database_queries": "read-only aggregate counts and email-domain counts"
+  },
+  "scope_limit": "Static configuration and selected local file metadata as of 2026-12-07. No full-row review, session inspection, secrets scan, backup/restore, build, container run, deployment, or live-response test was performed."
+}

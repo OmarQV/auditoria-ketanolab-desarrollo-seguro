@@ -1,0 +1,44 @@
+﻿{
+    "captured_at":  "2026-12-07T22:45:36.7025769Z",
+    "repository":  "D:\\UNI1\\II-2026\\AUDITORIA\\TRABAJO\\ketanolab-apps",
+    "branch":  "main",
+    "commit":  "93a673361d3a254faffdac4c8fd3999271635414",
+    "working_tree_dirty":  false,
+    "host":  {
+                 "os":  "Microsoft Windows NT 10.0.26300.0",
+                 "architecture":  "AMD64"
+             },
+    "node":  "v24.23.0",
+    "node_sqlite":  "3.54.1",
+    "npm":  "11.21.3",
+    "lab_launcher_php":  {
+                             "executable":  "C:\\xampp\\php\\php.exe",
+                             "selected_runtime":  {
+                                                      "php":  "8.2.12",
+                                                      "pdo_drivers":  [
+                                                                          "mysql",
+                                                                          "pgsql",
+                                                                          "sqlite"
+                                                                      ],
+                                                      "pdo_sqlite_extension":  true,
+                                                      "sqlite":  "3.39.2"
+                                                  }
+                         },
+    "php_first_on_path":  {
+                              "executable":  "C:\\php\\php.exe",
+                              "runtime":  {
+                                              "php":  "8.3.31",
+                                              "pdo_drivers":  [
+                                                                  "mysql",
+                                                                  "pgsql"
+                                                              ],
+                                              "pdo_sqlite_extension":  false,
+                                              "sqlite":  null
+                                          }
+                          },
+    "npm_top_level":  "ketanolab-audit-labs@1.0.0 D:\\UNI1\\II-2026\\AUDITORIA\\TRABAJO\\ketanolab-apps\r\n`-- (empty)",
+    "docker_cli":  "Docker version 28.4.0, build d8eb465",
+    "docker_compose":  "Docker Compose version v2.39.2-desktop.1",
+    "docker_engine_accessible":  false,
+    "docker_limitation":  "docker compose ps -a and docker image ls --digests could not connect to //./pipe/dockerDesktopLinuxEngine; no local container image or digest verified."
+}
